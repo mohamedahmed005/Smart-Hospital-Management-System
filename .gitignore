@@ -1,0 +1,11 @@
+target/
+out/
+bin/
+*.class
+*.jar
+*.dat
+*.tmp
+.idea/
+*.iml
+.vscode/
+.DS_Store

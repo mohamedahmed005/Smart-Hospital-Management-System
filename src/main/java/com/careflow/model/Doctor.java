@@ -1,0 +1,43 @@
+package com.careflow.model;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+public class Doctor extends User {
+    private static final long serialVersionUID = 1L;
+
+    private String specialty;
+    private Department department;
+    private double consultationFee;
+    private int slotDurationMinutes;
+    private List<WorkingHours> workingSchedule;
+
+    public Doctor(String id, String fullName, String phone, String username, String passwordHash,
+                  String specialty, Department department, double consultationFee, int slotDurationMinutes) {
+        super(id, fullName, phone, username, passwordHash, UserRole.DOCTOR);
+        this.specialty = specialty;
+        this.department = department;
+        this.consultationFee = consultationFee;
+        this.slotDurationMinutes = slotDurationMinutes;
+        this.workingSchedule = new ArrayList<>();
+    }
+
+    public boolean isAvailableAt(LocalDateTime dateTime) {
+        throw new UnsupportedOperationException("Not implemented yet.");
+    }
+
+    public void addWorkingHours(WorkingHours hours) {
+        throw new UnsupportedOperationException("Not implemented yet.");
+    }
+
+    public void updateWorkingSchedule(List<WorkingHours> schedule, int slotDurationMinutes, double fee) {
+        throw new UnsupportedOperationException("Not implemented yet.");
+    }
+
+    @Override
+    public Set<Permission> getAllowedPermissions() {
+        throw new UnsupportedOperationException("Not implemented yet.");
+    }
+}
