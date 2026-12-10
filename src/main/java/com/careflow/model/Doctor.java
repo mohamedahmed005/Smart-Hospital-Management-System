@@ -1,24 +1,22 @@
 package com.careflow.model;
 
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
+import java.time.*;
+import java.util.*;
 
 public class Doctor extends User {
     private static final long serialVersionUID = 1L;
 
     private String specialty;
-    private Department department;
+    private String departmentId;
     private double consultationFee;
     private int slotDurationMinutes;
     private List<WorkingHours> workingSchedule;
 
     public Doctor(String id, String fullName, String phone, String username, String passwordHash,
-                  String specialty, Department department, double consultationFee, int slotDurationMinutes) {
+                  String specialty, String departmentId, double consultationFee, int slotDurationMinutes) {
         super(id, fullName, phone, username, passwordHash, UserRole.DOCTOR);
         this.specialty = specialty;
-        this.department = department;
+        this.departmentId = departmentId;
         this.consultationFee = consultationFee;
         this.slotDurationMinutes = slotDurationMinutes;
         this.workingSchedule = new ArrayList<>();
@@ -39,5 +37,9 @@ public class Doctor extends User {
     @Override
     public Set<Permission> getAllowedPermissions() {
         throw new UnsupportedOperationException("Not implemented yet.");
+    }
+
+    public String getDepartmentId() {
+        return departmentId;
     }
 }

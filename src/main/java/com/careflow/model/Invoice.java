@@ -1,15 +1,14 @@
 package com.careflow.model;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
+import java.io.*;
+import java.util.*;
 
 public class Invoice implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String invoiceId;
-    private Patient patient;
-    private Consultation consultation;
+    private String patientId;
+    private String consultationId;
     private List<InvoiceItem> items;
     private double subtotal;
     private double discountAmount;
@@ -18,11 +17,11 @@ public class Invoice implements Serializable {
     private InvoiceStatus status;
     private List<Payment> payments;
 
-    public Invoice(String invoiceId, Patient patient, Consultation consultation, List<InvoiceItem> items,
+    public Invoice(String invoiceId, String patientId, String consultationId, List<InvoiceItem> items,
                    double subtotal, double discountAmount, double totalAmount) {
         this.invoiceId = invoiceId;
-        this.patient = patient;
-        this.consultation = consultation;
+        this.patientId = patientId;
+        this.consultationId = consultationId;
         this.items = items != null ? items : new ArrayList<>();
         this.subtotal = subtotal;
         this.discountAmount = discountAmount;
@@ -54,5 +53,13 @@ public class Invoice implements Serializable {
 
     public void restoreFromSnapshot(InvoiceSnapshot snapshot) {
         throw new UnsupportedOperationException("Not implemented yet.");
+    }
+
+    public String getPatientId() {
+        return patientId;
+    }
+
+    public String getConsultationId() {
+        return consultationId;
     }
 }

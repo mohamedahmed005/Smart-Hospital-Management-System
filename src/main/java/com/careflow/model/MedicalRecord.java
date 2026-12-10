@@ -1,20 +1,19 @@
 package com.careflow.model;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
+import java.io.*;
+import java.util.*;
 
 public class MedicalRecord implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String recordId;
     private String patientId;
-    private List<Consultation> consultations;
+    private List<String> consultationIds;
 
     public MedicalRecord(String recordId, String patientId) {
         this.recordId = recordId;
         this.patientId = patientId;
-        this.consultations = new ArrayList<>();
+        this.consultationIds = new ArrayList<>();
     }
 
     public void addConsultation(Consultation consultation) {

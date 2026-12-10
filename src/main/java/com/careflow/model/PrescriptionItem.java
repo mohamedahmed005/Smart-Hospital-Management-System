@@ -1,11 +1,11 @@
 package com.careflow.model;
 
-import java.io.Serializable;
+import java.io.*;
 
 public class PrescriptionItem implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    private Medication medication;
+    private String medicationId;
     private String dosage;
     private String frequency;
     private String duration;
@@ -13,9 +13,9 @@ public class PrescriptionItem implements Serializable {
     private int prescribedQty;
     private int dispensedQty;
 
-    public PrescriptionItem(Medication medication, String dosage, String frequency, String duration,
+    public PrescriptionItem(String medicationId, String dosage, String frequency, String duration,
                             String instructions, int prescribedQty) {
-        this.medication = medication;
+        this.medicationId = medicationId;
         this.dosage = dosage;
         this.frequency = frequency;
         this.duration = duration;
@@ -34,5 +34,9 @@ public class PrescriptionItem implements Serializable {
 
     public double getDispensedCost() {
         throw new UnsupportedOperationException("Not implemented yet.");
+    }
+
+    public String getMedicationId() {
+        return medicationId;
     }
 }

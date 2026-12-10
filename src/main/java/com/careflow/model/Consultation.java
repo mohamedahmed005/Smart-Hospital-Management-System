@@ -1,37 +1,37 @@
 package com.careflow.model;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
-import java.util.List;
+import java.io.*;
+import java.time.*;
+import java.util.*;
 
 public class Consultation implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String consultationId;
-    private Appointment appointment;
-    private Doctor doctor;
-    private Patient patient;
+    private String appointmentId;
+    private String doctorId;
+    private String patientId;
     private VitalSigns vitalSigns;
     private String symptoms;
     private String diagnosis;
     private String clinicalNotes;
     private List<TestRequest> testRequests;
-    private Prescription prescription;
+    private String prescriptionId;
     private LocalDateTime completedAt;
 
-    public Consultation(String consultationId, Appointment appointment, Doctor doctor, Patient patient,
+    public Consultation(String consultationId, String appointmentId, String doctorId, String patientId,
                         VitalSigns vitalSigns, String symptoms, String diagnosis, String clinicalNotes,
-                        List<TestRequest> testRequests, Prescription prescription, LocalDateTime completedAt) {
+                        List<TestRequest> testRequests, String prescriptionId, LocalDateTime completedAt) {
         this.consultationId = consultationId;
-        this.appointment = appointment;
-        this.doctor = doctor;
-        this.patient = patient;
+        this.appointmentId = appointmentId;
+        this.doctorId = doctorId;
+        this.patientId = patientId;
         this.vitalSigns = vitalSigns;
         this.symptoms = symptoms;
         this.diagnosis = diagnosis;
         this.clinicalNotes = clinicalNotes;
         this.testRequests = testRequests;
-        this.prescription = prescription;
+        this.prescriptionId = prescriptionId;
         this.completedAt = completedAt;
     }
 
@@ -44,6 +44,22 @@ public class Consultation implements Serializable {
     }
 
     public boolean hasPrescription() {
-        return prescription != null;
+        return prescriptionId != null;
+    }
+
+    public String getAppointmentId() {
+        return appointmentId;
+    }
+
+    public String getDoctorId() {
+        return doctorId;
+    }
+
+    public String getPatientId() {
+        return patientId;
+    }
+
+    public String getPrescriptionId() {
+        return prescriptionId;
     }
 }

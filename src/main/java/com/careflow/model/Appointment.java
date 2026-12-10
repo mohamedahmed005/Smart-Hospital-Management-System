@@ -1,27 +1,27 @@
 package com.careflow.model;
 
-import com.careflow.pattern.state.AppointmentState;
-import java.io.Serializable;
-import java.time.LocalDateTime;
+import com.careflow.pattern.state.*;
+import java.io.*;
+import java.time.*;
 
 public class Appointment implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String appointmentId;
-    private Patient patient;
-    private Doctor doctor;
-    private Department department;
+    private String patientId;
+    private String doctorId;
+    private String departmentId;
     private LocalDateTime dateTime;
     private int durationMinutes;
     private AppointmentState state;
     private AppointmentStatus status;
 
-    public Appointment(String appointmentId, Patient patient, Doctor doctor, Department department,
+    public Appointment(String appointmentId, String patientId, String doctorId, String departmentId,
                        LocalDateTime dateTime, int durationMinutes, AppointmentState initialState) {
         this.appointmentId = appointmentId;
-        this.patient = patient;
-        this.doctor = doctor;
-        this.department = department;
+        this.patientId = patientId;
+        this.doctorId = doctorId;
+        this.departmentId = departmentId;
         this.dateTime = dateTime;
         this.durationMinutes = durationMinutes;
         this.state = initialState;
@@ -63,5 +63,17 @@ public class Appointment implements Serializable {
 
     public boolean conflictsWith(LocalDateTime dateTime, int durationMinutes) {
         throw new UnsupportedOperationException("Not implemented yet.");
+    }
+
+    public String getPatientId() {
+        return patientId;
+    }
+
+    public String getDoctorId() {
+        return doctorId;
+    }
+
+    public String getDepartmentId() {
+        return departmentId;
     }
 }

@@ -1,6 +1,6 @@
 # CareFlow — Smart Hospital Management System
 
-Project skeleton aligned 1-to-1 with the **CareFlow UML Design Plan** (Class Diagrams 2A & 2B, Package Diagram 7, Component Diagram 10, Sequence Diagrams 3, 4, & 13, Communication Diagram 8, Object Diagram 9, Activity Diagram 5, and State Machine Diagrams 6, 11, & 12).
+Work in progress: the persistence layer is implemented, most business logic and UI are still stubs. The skeleton is aligned 1-to-1 with the **CareFlow UML Design Plan** (Class Diagrams 2A & 2B, Package Diagram 7, Component Diagram 10, Sequence Diagrams 3, 4, & 13, Communication Diagram 8, Object Diagram 9, Activity Diagram 5, and State Machine Diagrams 6, 11, & 12).
 
 ## Layered Package Structure
 
@@ -43,20 +43,146 @@ CareFlow-Hospital-System/
 | Bonus | Structural | Protection Proxy | `com.careflow.pattern.proxy` |
 | Bonus | Behavioral | Strategy | `com.careflow.pattern.strategy` |
 
-## Compile & Verify (JDK 17+)
+## Build (JDK 17+, Maven)
 
-### Using javac directly
-```bash
-javac -d out $(find src/main/java -name "*.java")
-```
-
-### Using Windows PowerShell
-```powershell
-New-Item -ItemType Directory -Force -Path out | Out-Null
-javac -d out (Get-ChildItem -Recurse -Filter *.java src\main\java | ForEach-Object { $_.FullName })
-```
-
-### Using Maven
 ```bash
 mvn compile
 ```
+
+Gson 2.10.1 is declared in `pom.xml`, so plain `javac` needs the Gson jar on the classpath. The app does not run yet: `CareFlowApp.main` is a stub.
+
+## Done so far
+
+- `FileRepository`: in-memory cache, JSON load with corruption checks, temp-file-and-move writes, rollback on failed save or delete.
+- `JsonStorageConfig`: date/time adapters and `@type` handling for `User` subclasses and appointment states.
+- Models store IDs instead of object references (`Appointment`, `Consultation`, `Invoice`, `QueueEntry`, `PrescriptionItem`, `Doctor`, `MedicalRecord`); `Department` no longer holds a doctor list.
+- Wildcard imports in the edited files.
+
+Verified: main sources compile, and an `Appointment` and a `Doctor` survive a save and reload. The test classes are still empty.
+
+## Known limitations
+
+- `findById` returns the cached object, so a failed save does not undo changes made to it.
+- `extractId` is called from the constructor; it must not depend on subclass fields.
+- Use one repository instance per data file.
+- Class Diagram Part A and two sequence diagrams are updated to ID references.
+
+## Agree on these first (all four)
+
+- Getters and setters: most model fields have none yet. Each owner adds them early.
+- Dispense history has no repository. Person 3 decides where `DispenseRecord` is stored.
+- Methods that need another entity (for example `getDispensedCost`) must look it up by ID in a service. Changing their signatures needs team agreement.
+- `HospitalSystemFacade` and `HospitalAccessProxy` are shared files: use small, frequent pull requests.
+
+Suggested order: models, then repository queries, services, facade and proxy, GUI. Write tests alongside services. Person 4 delivers `DefaultEventPublisher` early because the panels listen to it.
+
+## Work split
+
+Effort points are a rough estimate (a screen method weighs more than a one-line delegation), so method counts differ while points stay close.
+
+| Owner | Methods | Test classes | Effort points |
+|---|---|---|---|
+| Person 1: Auth, users, doctors and departments | 96 | 2 | 148 |
+| Person 2: Appointments and live queue | 120 | 2 | 156 |
+| Person 3: Patients, consultations and pharmacy | 97 | 1 | 157 |
+| Person 4: Billing, reports, events and dashboard | 85 | 1 | 147 |
+
+### Person 1: Auth, users, doctors and departments
+
+- [ ] `User`: authenticate, hasPermission, updatePermissions
+- [ ] `Person`: validateContactInfo
+- [ ] `Doctor`: isAvailableAt, addWorkingHours, updateWorkingSchedule, getAllowedPermissions
+- [ ] `Department`: addDoctor, removeDoctor, getActiveDoctors
+- [ ] `WorkingHours`: contains, overlaps
+- [ ] `Administrator`: getAllowedPermissions
+- [ ] `Receptionist`: getAllowedPermissions
+- [ ] `Pharmacist`: getAllowedPermissions
+- [ ] `Accountant`: getAllowedPermissions
+- [ ] `Patient`: getAge, addAllergy, matchesSearch
+- [ ] `PatientRepository`: findByPhone, searchByKeyword
+- [ ] `UserRepository`: findByUsername, findDoctorsByDepartment, findAllDoctors
+- [ ] `DepartmentRepository`: findByName
+- [ ] `AuthService`: login, hasRole, hasPermission, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions
+- [ ] `DoctorDepartmentService`: addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors
+- [ ] `LoginFrame`: display, onLoginSubmit, showLoginError, openMainDashboard
+- [ ] `MainDashboardFrame`: configureRoleBasedNavigation, navigateToModule, onLogout, showNotification
+- [ ] `DoctorDepartmentPanel`: refreshDepartmentsAndDoctors, onAddDepartment, onUpdateDepartment, onAddDoctor, onEditDoctor, onDeactivateDoctor, onConfigureWorkingSchedule, onManageUsersAndPermissions
+- [ ] `CareFlowApp`: main
+- [ ] `HospitalSystemFacade`: login, logout, getCurrentUser, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions, addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors
+- [ ] `HospitalAccessProxy`: login, logout, getCurrentUser, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions, addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors, verifyRole, verifyPermission
+- [ ] Tests: AccessProxySecurityTest, PersistenceRollbackTest
+
+### Person 2: Appointments and live queue
+
+- [ ] `Appointment`: checkIn, startConsultation, complete, cancel, markNoShow, reschedule, conflictsWith
+- [ ] `QueueEntry`: markCalled, markInConsultation, markNoResponse, markCompleted, getWaitTimeMinutes
+- [ ] `BookedState`: checkIn, start, complete, cancel, markNoShow, reschedule
+- [ ] `CheckedInState`: checkIn, start, complete, cancel, markNoShow, reschedule
+- [ ] `InProgressState`: checkIn, start, complete, cancel, markNoShow, reschedule
+- [ ] `CompletedState`: checkIn, start, complete, cancel, markNoShow, reschedule
+- [ ] `CancelledState`: checkIn, start, complete, cancel, markNoShow, reschedule
+- [ ] `NoShowState`: checkIn, start, complete, cancel, markNoShow, reschedule
+- [ ] `FifoQueueStrategy`: selectNext, sortQueue
+- [ ] `PriorityFirstQueueStrategy`: selectNext, sortQueue
+- [ ] `WeightedWaitPriorityStrategy`: selectNext, sortQueue, computePriorityScore
+- [ ] `AppointmentRepository`: findByDoctorAndDate, findByDate, findByPatientId
+- [ ] `QueueRepository`: findActiveByDoctor, findAllActive, findByToken
+- [ ] `AppointmentService`: bookAppointment, rescheduleAppointment, cancelAppointment, checkInPatient, markNoShow, getAvailableSlots, getDoctorSchedule, getAppointmentsByDate, getAppointmentsByPatient, validateBookingRules
+- [ ] `QueueService`: enqueuePatient, callNextPatient, handleNoResponse, removeFromQueue, getLiveQueue, getAllActiveQueueEntries, getAverageWaitMinutes, generateToken
+- [ ] `AppointmentSchedulePanel`: refreshSchedule, switchViewMode, onBookAppointment, onRescheduleAppointment, onCancelAppointment, onCheckInPatient, onHospitalEvent
+- [ ] `LiveQueuePanel`: refreshQueueTable, renderQueueMetrics, onCallNextPatient, onMarkNoResponse, onChangeQueueStrategy, onHospitalEvent
+- [ ] `HospitalSystemFacade`: bookAppointment, rescheduleAppointment, cancelAppointment, markNoShow, getAvailableSlots, getDoctorSchedule, getAppointmentsByDate, getAppointmentsByPatient, checkInPatient, callNextPatient, handleNoResponsePatient, getLiveQueue, getAllActiveQueueEntries, setQueueOrderingStrategy
+- [ ] `HospitalAccessProxy`: bookAppointment, rescheduleAppointment, cancelAppointment, markNoShow, getAvailableSlots, getDoctorSchedule, getAppointmentsByDate, getAppointmentsByPatient, checkInPatient, callNextPatient, handleNoResponsePatient, getLiveQueue, getAllActiveQueueEntries, setQueueOrderingStrategy
+- [ ] Tests: AppointmentLifecycleTest, QueueStrategyTest
+
+### Person 3: Patients, consultations and pharmacy
+
+- [ ] `MedicalRecord`: addConsultation, getPastDiagnoses, getPastPrescriptions
+- [ ] `Consultation`: getTotalTestFees
+- [ ] `VitalSigns`: validate
+- [ ] `TestRequest`: validate
+- [ ] `Prescription`: addItem, isFullyDispensed, hasPendingItems, updateFulfillmentStatus, reject
+- [ ] `PrescriptionItem`: getRemainingQty, recordDispensed, getDispensedCost
+- [ ] `DispenseRecord`: formatSummary
+- [ ] `ConsultationBuilder`: build
+- [ ] `ConsultationRepository`: findByPatientId, findByAppointmentId
+- [ ] `PrescriptionRepository`: findByStatus, findByPatientId
+- [ ] `PatientService`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, validateUniquePatient
+- [ ] `ConsultationService`: startConsultation, completeConsultation, getPatientConsultations, getConsultationByAppointment
+- [ ] `PharmacyService`: addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
+- [ ] `PatientDirectoryPanel`: refreshTable, onSearch, onAddPatient, onEditPatient, onViewPatientHistory, showFeedback
+- [ ] `ConsultationPanel`: loadPatientWorkspace, renderPatientSummaryAndHistory, onStartConsultation, onAddTestRequest, onAddPrescriptionItem, onCompleteVisit, showValidationError
+- [ ] `PharmacyInventoryPanel`: refreshInventoryAndPrescriptions, onSearchMedication, onAddMedication, onAddStock, onDispensePrescription, onDispenseRemaining, onRejectPrescription, onHospitalEvent
+- [ ] `HospitalSystemFacade`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, startConsultation, completeConsultation, getPatientConsultations, addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
+- [ ] `HospitalAccessProxy`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, startConsultation, completeConsultation, getPatientConsultations, addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
+- [ ] Tests: PharmacyStockTest
+
+### Person 4: Billing, reports, events and dashboard
+
+- [ ] `Invoice`: addPayment, getRemainingBalance, updateStatus, captureSnapshot, restoreFromSnapshot
+- [ ] `Payment`: validateAgainst
+- [ ] `ActivityLogEntry`: formatEntry
+- [ ] `Medication`: hasSufficientStock, deductStock, restock, getStockStatus
+- [ ] `BaseConsultationCharge`: getDescription, getLineItems
+- [ ] `DiscountChargeDecorator`: getDescription, calculateCost, getLineItems
+- [ ] `MedicationChargeDecorator`: getDescription, calculateCost, getLineItems
+- [ ] `TestChargeDecorator`: getDescription, calculateCost, getLineItems
+- [ ] `DailyOperationsReport`: generateContent, exportSummaryRows
+- [ ] `DailyOperationsReportGenerator`: createReport
+- [ ] `InventoryReport`: generateContent, exportSummaryRows
+- [ ] `InventoryReportGenerator`: createReport
+- [ ] `RevenueReport`: generateContent, exportSummaryRows
+- [ ] `RevenueReportGenerator`: createReport
+- [ ] `DefaultEventPublisher`: subscribe, unsubscribe, notifyListeners
+- [ ] `InvoiceRepository`: findByPatientId, findByStatus
+- [ ] `ActivityLogRepository`: findLatest
+- [ ] `MedicationRepository`: findByName, findLowStock, searchByKeyword
+- [ ] `BillingService`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, calculateDailyRevenue, buildChargeChain
+- [ ] `ReportService`: generateReport, getDashboardMetrics
+- [ ] `ActivityLogService`: onHospitalEvent, getRecentActivities
+- [ ] `BillingPanel`: refreshInvoices, onGenerateInvoice, onProcessPayment, renderInvoiceDetails, renderPaymentHistory, showPaymentError, onHospitalEvent
+- [ ] `ReportsPanel`: onGenerateDailyOperationsReport, onGenerateRevenueReport, onGenerateInventoryReport, renderReportOutput, onFilterAndSort
+- [ ] `OverviewPanel`: refreshDashboard, renderMetricsCards, renderWeeklyAppointmentsChart, renderRecentActivity, renderTodaySchedule, onHospitalEvent
+- [ ] `HospitalSystemFacade`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, generateReport, getDashboardMetrics, getRecentActivities
+- [ ] `HospitalAccessProxy`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, generateReport, getDashboardMetrics, getRecentActivities
+- [ ] Tests: BillingDecoratorAndPaymentTest

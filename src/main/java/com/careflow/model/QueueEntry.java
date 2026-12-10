@@ -1,25 +1,25 @@
 package com.careflow.model;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
+import java.io.*;
+import java.time.*;
 
 public class QueueEntry implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String tokenNumber;
-    private Appointment appointment;
-    private Patient patient;
-    private Doctor doctor;
+    private String appointmentId;
+    private String patientId;
+    private String doctorId;
     private QueuePriority priority;
     private LocalDateTime checkInTime;
     private QueueStatus status;
     private int callAttempts;
 
-    public QueueEntry(String tokenNumber, Appointment appointment, Patient patient, Doctor doctor, QueuePriority priority) {
+    public QueueEntry(String tokenNumber, String appointmentId, String patientId, String doctorId, QueuePriority priority) {
         this.tokenNumber = tokenNumber;
-        this.appointment = appointment;
-        this.patient = patient;
-        this.doctor = doctor;
+        this.appointmentId = appointmentId;
+        this.patientId = patientId;
+        this.doctorId = doctorId;
         this.priority = priority;
         this.checkInTime = LocalDateTime.now();
         this.status = QueueStatus.WAITING;
@@ -48,5 +48,17 @@ public class QueueEntry implements Serializable {
 
     public long getWaitTimeMinutes() {
         throw new UnsupportedOperationException("Not implemented yet.");
+    }
+
+    public String getAppointmentId() {
+        return appointmentId;
+    }
+
+    public String getPatientId() {
+        return patientId;
+    }
+
+    public String getDoctorId() {
+        return doctorId;
     }
 }

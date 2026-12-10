@@ -1,8 +1,7 @@
 package com.careflow.model;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
+import java.io.*;
+import java.util.*;
 
 public class Department implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -10,13 +9,11 @@ public class Department implements Serializable {
     private String departmentId;
     private String name;
     private boolean active;
-    private List<Doctor> doctors;
 
     public Department(String departmentId, String name) {
         this.departmentId = departmentId;
         this.name = name;
         this.active = true;
-        this.doctors = new ArrayList<>();
     }
 
     public String getDepartmentId() {
