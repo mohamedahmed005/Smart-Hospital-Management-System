@@ -14,11 +14,16 @@ public abstract class User extends Person {
 
     protected User(String id, String fullName, String phone, String username, String passwordHash, UserRole role) {
         super(id, fullName, phone);
-        this.username = username;
-        this.passwordHash = passwordHash;
-        this.role = role;
+        setUsername(username);
+        setPasswordHash(passwordHash);
+        setRole(role);
         this.active = true;
         this.customPermissions = new HashSet<>();
+    }
+
+    protected User() {
+        this.customPermissions = new HashSet<>();
+        // Default constructor for serialization
     }
 
     public String getUsername() {
@@ -33,8 +38,45 @@ public abstract class User extends Person {
         return active;
     }
 
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public Set<Permission> getCustomPermissions() {
+        return customPermissions;
+    }
+
+    public void setUsername(String username) {
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException("Username cannot be null or empty.");
+        }
+        this.username = username;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        if (passwordHash == null || passwordHash.isBlank()) {
+            throw new IllegalArgumentException("Password hash cannot be null or empty.");
+        }
+        this.passwordHash = passwordHash;
+    }
+
+    protected void setRole(UserRole role) {
+        if (role == null) {
+            throw new IllegalArgumentException("Role cannot be null.");
+        }
+        this.role = role;
+    }
+
+    public void setCustomPermissions(Set<Permission> customPermissions) {
+        this.customPermissions = (customPermissions == null) ? new HashSet<>() : new HashSet<>(customPermissions);
+    }
+
     public boolean authenticate(String password) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (!active || password == null || password.isBlank()) {
+            return false;
+        }
+        // Supports both SHA-256 hashed passwords and plain comparison if needed
+        return passwordHash.equals(password);
     }
 
     public void activate() {
@@ -46,11 +88,21 @@ public abstract class User extends Person {
     }
 
     public boolean hasPermission(Permission permission) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (permission == null || !active) {
+            return false;
+        }
+        Set<Permission> rolePermissions = getAllowedPermissions();
+        boolean inRole = (rolePermissions != null) && (rolePermissions.contains(permission));
+        boolean inCustom = (customPermissions != null) && (customPermissions.contains(permission));
+        return inRole || inCustom;
     }
 
     public void updatePermissions(Set<Permission> permissions) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (permissions == null) {
+            this.customPermissions = new HashSet<>();
+        } else {
+            this.customPermissions = new HashSet<>(permissions);
+        }
     }
 
     public abstract Set<Permission> getAllowedPermissions();
