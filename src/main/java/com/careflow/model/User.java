@@ -47,11 +47,15 @@ public abstract class User extends Person {
     }
 
     public void setUsername(String username) {
-        if (username == null || username.isBlank()) {
-            throw new IllegalArgumentException("Username cannot be null or empty.");
-        }
-        this.username = username;
+    if (username == null || username.isBlank()) {
+        throw new IllegalArgumentException("Username cannot be null or empty.");
     }
+    String trimmed = username.trim();
+    if (trimmed.matches("\\d+")) {
+        throw new IllegalArgumentException("Username cannot consist of numbers only.");
+    }
+    this.username = trimmed;
+}
 
     public void setPasswordHash(String passwordHash) {
         if (passwordHash == null || passwordHash.isBlank()) {

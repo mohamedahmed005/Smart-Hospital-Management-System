@@ -31,11 +31,10 @@ public abstract class Person implements Serializable {
     }
 
     public void setFullName(String fullName) {
-        if (fullName == null || fullName.isBlank()) {
-            throw new IllegalArgumentException("Full name cannot be null or empty.");
+        if (fullName == null || fullName.trim().length() < 2 || !fullName.trim().matches("[a-zA-Z\\s]+")) {
+            throw new IllegalArgumentException("Full name must be at least 2 alphabetic characters.");
         }
-        this.fullName = fullName;
-        validateContactInfo(); // Validate contact info whenever full name is set
+        this.fullName = fullName.trim();
     }
 
     public String getFullName() {
@@ -44,10 +43,13 @@ public abstract class Person implements Serializable {
 
     public void setPhone(String phone) {
         if (phone == null || phone.isBlank()) {
-            throw new IllegalArgumentException("Phone cannot be null or empty.");
+            throw new IllegalArgumentException("Phone cannot be null or empty");
         }
-        this.phone = phone.trim().replaceAll("[\\s-]", ""); // Remove spaces and dashes
-        validateContactInfo(); // Validate contact info whenever phone is set
+        String cleanedPhone = phone.trim().replaceAll("[\\s-]", "");
+        if (!cleanedPhone.matches("^01[0125]\\d{8}$")) {
+            throw new IllegalArgumentException("Invalid Egyptian mobile number.");
+        }
+        this.phone = cleanedPhone;
     }
 
     public String getPhone() {
@@ -55,11 +57,7 @@ public abstract class Person implements Serializable {
     }
 
     public void validateContactInfo() {
-        if (fullName == null || fullName.trim().length() < 2) {
-            throw new IllegalArgumentException("Full name must be at least 2 characters long.");
-        }
-        if (phone == null || !phone.matches("^01[0125]\\d{8}$")) {
-            throw new IllegalArgumentException("Invalid Egyptian mobile number");
-        }
+        setFullName(this.fullName);
+        setPhone(this.phone);
     }
 }

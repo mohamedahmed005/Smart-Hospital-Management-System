@@ -1,5 +1,6 @@
 package com.careflow.model;
 
+import java.util.EnumSet;
 import java.util.Set;
 
 public class Administrator extends User {
@@ -7,8 +8,21 @@ public class Administrator extends User {
 
     private int adminLevel;
 
+
+
     public Administrator(String id, String fullName, String phone, String username, String passwordHash, int adminLevel) {
         super(id, fullName, phone, username, passwordHash, UserRole.ADMINISTRATOR);
+        setAdminLevel(adminLevel);
+    }
+
+    protected Administrator() {
+        // Default constructor for serialization
+    }
+
+    public void setAdminLevel(int adminLevel) {
+        if (adminLevel < 1 || adminLevel > 5) {
+            throw new IllegalArgumentException("Admin level must be between 1 and 5.");
+        }
         this.adminLevel = adminLevel;
     }
 
@@ -18,6 +32,6 @@ public class Administrator extends User {
 
     @Override
     public Set<Permission> getAllowedPermissions() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+       return EnumSet.allOf(Permission.class);
     }
 }

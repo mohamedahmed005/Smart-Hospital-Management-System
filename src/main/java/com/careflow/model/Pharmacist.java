@@ -7,17 +7,31 @@ public class Pharmacist extends User {
 
     private String licenseNumber;
 
+
+
     public Pharmacist(String id, String fullName, String phone, String username, String passwordHash, String licenseNumber) {
         super(id, fullName, phone, username, passwordHash, UserRole.PHARMACIST);
-        this.licenseNumber = licenseNumber;
+        setLicenseNumber(licenseNumber);
+    }
+    protected Pharmacist() {
+        // Default constructor for serialization
     }
 
     public String getLicenseNumber() {
         return licenseNumber;
     }
+    public void setLicenseNumber(String licenseNumber) {
+        if (licenseNumber == null || licenseNumber.isBlank() || !(licenseNumber.matches("\\d+"))) {
+            throw new IllegalArgumentException("License number must be non-empty and contain digits only");
+        }
+        this.licenseNumber = licenseNumber;
+    }
 
     @Override
     public Set<Permission> getAllowedPermissions() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        Set<Permission> permissions = new java.util.HashSet<>();
+        permissions.add(Permission.DISPENSE_MEDICATION);
+        permissions.add(Permission.MANAGE_INVENTORY);
+        return permissions;
     }
 }
