@@ -7,17 +7,31 @@ public class Accountant extends User {
 
     private String employeeCode;
 
+    
+
     public Accountant(String id, String fullName, String phone, String username, String passwordHash, String employeeCode) {
         super(id, fullName, phone, username, passwordHash, UserRole.ACCOUNTANT);
-        this.employeeCode = employeeCode;
+        setEmployeeCode(employeeCode);
+    }
+    protected Accountant() {
+        // Default constructor for serialization
     }
 
     public String getEmployeeCode() {
         return employeeCode;
     }
+    public void setEmployeeCode(String employeeCode) {
+        if (employeeCode == null || employeeCode.isBlank()) {
+            throw new IllegalArgumentException("Employee code cannot be null or empty.");
+        }
+        this.employeeCode = employeeCode;
+    }
 
     @Override
     public Set<Permission> getAllowedPermissions() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        Set<Permission> permissions = new java.util.HashSet<>();
+        permissions.add(Permission.MANAGE_BILLING);
+        permissions.add(Permission.VIEW_REPORTS);
+        return permissions;
     }
 }
