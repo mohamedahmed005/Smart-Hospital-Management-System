@@ -161,28 +161,28 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 
 - [done] `Invoice`: addPayment, getRemainingBalance, updateStatus, captureSnapshot, restoreFromSnapshot
 - [done] `Payment`: validateAgainst
-- [ ] `ActivityLogEntry`: formatEntry
+- [done] `ActivityLogEntry`: formatEntry
 - [done] `Medication`: hasSufficientStock, deductStock, restock, getStockStatus
 - [done] `BaseConsultationCharge`: getDescription, getLineItems
 - [done] `DiscountChargeDecorator`: getDescription, calculateCost, getLineItems
-- [ ] `MedicationChargeDecorator`: getDescription, calculateCost, getLineItems
-- [ ] `TestChargeDecorator`: getDescription, calculateCost, getLineItems
+- [done] `MedicationChargeDecorator`: getDescription, calculateCost, getLineItems
+- [done] `TestChargeDecorator`: getDescription, calculateCost, getLineItems
 - [done] `DailyOperationsReport`: generateContent, exportSummaryRows
 - [done] `DailyOperationsReportGenerator`: createReport
 - [done] `InventoryReport`: generateContent, exportSummaryRows
 - [done] `InventoryReportGenerator`: createReport
 - [done] `RevenueReport`: generateContent, exportSummaryRows
 - [done] `RevenueReportGenerator`: createReport
-- [ ] `DefaultEventPublisher`: subscribe, unsubscribe, notifyListeners
-- [ ] `InvoiceRepository`: findByPatientId, findByStatus
-- [ ] `ActivityLogRepository`: findLatest
-- [ ] `MedicationRepository`: findByName, findLowStock, searchByKeyword
-- [ ] `BillingService`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, calculateDailyRevenue, buildChargeChain
+- [done] `DefaultEventPublisher`: subscribe, unsubscribe, notifyListeners
+- [done] `InvoiceRepository`: findByPatientId, findByStatus
+- [done] `ActivityLogRepository`: findLatest
+- [done] `MedicationRepository`: findByName, findLowStock, searchByKeyword
+- [done] `BillingService`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, calculateDailyRevenue, buildChargeChain
 - [done] `ReportService`: generateReport, getDashboardMetrics
-- [ ] `ActivityLogService`: onHospitalEvent, getRecentActivities
+- [done] `ActivityLogService`: onHospitalEvent, getRecentActivities
 - [done] `BillingPanel`: refreshInvoices, onGenerateInvoice, onProcessPayment, renderInvoiceDetails, renderPaymentHistory, showPaymentError, onHospitalEvent
 - [done] `ReportsPanel`: onGenerateDailyOperationsReport, onGenerateRevenueReport, onGenerateInventoryReport, renderReportOutput, onFilterAndSort
 - [done] `OverviewPanel`: refreshDashboard, renderMetricsCards, renderWeeklyAppointmentsChart, renderRecentActivity, renderTodaySchedule, onHospitalEvent
-- [ ] `HospitalSystemFacade`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, generateReport, getDashboardMetrics, getRecentActivities
-- [ ] `HospitalAccessProxy`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, generateReport, getDashboardMetrics, getRecentActivities
+- [done] `HospitalSystemFacade`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, generateReport, getDashboardMetrics, getRecentActivities
+- [done] `HospitalAccessProxy`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, generateReport, getDashboardMetrics, getRecentActivities
 - [ ] Tests: BillingDecoratorAndPaymentTest
