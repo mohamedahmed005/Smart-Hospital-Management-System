@@ -1,0 +1,74 @@
+[
+  {
+    "departmentId": "DEPT-01",
+    "name": "Cardiology",
+    "active": true,
+    "doctors": []
+  },
+  {
+    "departmentId": "DEPT-02",
+    "name": "Pediatrics",
+    "active": true,
+    "doctors": []
+  },
+  {
+    "departmentId": "DEPT-03",
+    "name": "Dermatology",
+    "active": true,
+    "doctors": []
+  },
+  {
+    "departmentId": "DEPT-04",
+    "name": "Neurology",
+    "active": true,
+    "doctors": []
+  },
+  {
+    "departmentId": "DEPT-05",
+    "name": "Orthopedics",
+    "active": true,
+    "doctors": []
+  },
+  {
+    "departmentId": "DEPT-06",
+    "name": "General Medicine",
+    "active": true,
+    "doctors": []
+  },
+  {
+    "departmentId": "DEPT-07",
+    "name": "Dentistry",
+    "active": true,
+    "doctors": []
+  },
+  {
+    "departmentId": "DEPT-08",
+    "name": "Ophthalmology",
+    "active": true,
+    "doctors": []
+  },
+  {
+    "departmentId": "DEPT-09",
+    "name": "ENT",
+    "active": true,
+    "doctors": []
+  },
+  {
+    "departmentId": "DEPT-10",
+    "name": "Gynecology and Obstetrics",
+    "active": true,
+    "doctors": []
+  },
+  {
+    "departmentId": "DEPT-11",
+    "name": "Internal Medicine",
+    "active": true,
+    "doctors": []
+  },
+  {
+    "departmentId": "DEPT-12",
+    "name": "Urology",
+    "active": true,
+    "doctors": []
+  }
+]

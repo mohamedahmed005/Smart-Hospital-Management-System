@@ -1,8 +1,8 @@
 package com.careflow.model;
 
-import java.io.*;
-import java.time.*;
-import java.util.*;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.List;
 
 public class Consultation implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -39,10 +39,6 @@ public class Consultation implements Serializable {
         return consultationId;
     }
 
-    public double getTotalTestFees() {
-        throw new UnsupportedOperationException("Not implemented yet.");
-    }
-
     public boolean hasPrescription() {
         return prescriptionId != null;
     }
@@ -61,5 +57,20 @@ public class Consultation implements Serializable {
 
     public String getPrescriptionId() {
         return prescriptionId;
+    }
+    public List<TestRequest> getTestRequests() {
+        return testRequests;
+    }
+
+    public double getTotalTestFees() {
+        double total = 0.0;
+        if (testRequests != null) {
+            for (TestRequest test : testRequests) {
+                if (test != null) {
+                    total += test.getFee();
+                }
+            }
+        }
+        return total;
     }
 }

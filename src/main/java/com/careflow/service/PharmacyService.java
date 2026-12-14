@@ -1,12 +1,14 @@
 package com.careflow.service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.careflow.model.DispenseRecord;
 import com.careflow.model.Medication;
 import com.careflow.model.Prescription;
+import com.careflow.model.StockStatus;
 import com.careflow.pattern.observer.HospitalEventPublisher;
 import com.careflow.repository.Repository;
-import java.util.ArrayList;
-import java.util.List;
 
 public class PharmacyService {
     private final Repository<Medication, String> medicationRepo;
@@ -32,7 +34,7 @@ public class PharmacyService {
     }
 
     public List<Medication> getAllMedications() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return medicationRepo.findAll();
     }
 
     public List<Medication> searchMedications(String query) {
@@ -40,7 +42,16 @@ public class PharmacyService {
     }
 
     public List<Medication> getLowStockMedications() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        List<Medication> result = new ArrayList<>();
+        List<Medication> all = medicationRepo.findAll();
+        if (all != null) {
+            for (Medication med : all) {
+                if (med != null && med.getStockStatus() != StockStatus.IN_STOCK) {
+                    result.add(med);
+                }
+            }
+        }
+        return result;
     }
 
     public List<Prescription> getPendingPrescriptions() {

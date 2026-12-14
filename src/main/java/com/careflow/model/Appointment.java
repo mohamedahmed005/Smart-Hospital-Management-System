@@ -1,8 +1,9 @@
 package com.careflow.model;
 
-import com.careflow.pattern.state.*;
-import java.io.*;
-import java.time.*;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
+import com.careflow.pattern.state.AppointmentState;
 
 public class Appointment implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -17,7 +18,7 @@ public class Appointment implements Serializable {
     private AppointmentStatus status;
 
     public Appointment(String appointmentId, String patientId, String doctorId, String departmentId,
-                       LocalDateTime dateTime, int durationMinutes, AppointmentState initialState) {
+                    LocalDateTime dateTime, int durationMinutes, AppointmentState initialState) {
         this.appointmentId = appointmentId;
         this.patientId = patientId;
         this.doctorId = doctorId;
@@ -73,7 +74,21 @@ public class Appointment implements Serializable {
         return doctorId;
     }
 
-    public String getDepartmentId() {
-        return departmentId;
-    }
+
+
+public LocalDateTime getDateTime() {
+    return dateTime;
+}
+
+public int getDurationMinutes() {
+    return durationMinutes;
+}
+
+public AppointmentState getState() {
+    return state;
+}
+
+public AppointmentStatus getStatus() {
+    return status;
+}
 }

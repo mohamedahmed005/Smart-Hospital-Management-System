@@ -20,4 +20,11 @@ public class TestRequest implements Serializable {
     public void validate() {
         throw new UnsupportedOperationException("Not implemented yet.");
     }
+    public String getTestName() {
+        return testName;
+    }
+
+    public double getFee() {
+        return fee;
+    }
 }

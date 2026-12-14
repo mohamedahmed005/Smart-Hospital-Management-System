@@ -1,27 +1,32 @@
 package com.careflow.pattern.observer;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class DefaultEventPublisher implements HospitalEventPublisher {
-    private final List<HospitalEventListener> listeners;
-
-    public DefaultEventPublisher() {
-        this.listeners = new ArrayList<>();
-    }
+    private final List<HospitalEventListener> listeners = new CopyOnWriteArrayList<>();
 
     @Override
     public void subscribe(HospitalEventListener listener) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (listener != null && !listeners.contains(listener)) {
+            listeners.add(listener);
+        }
     }
 
     @Override
     public void unsubscribe(HospitalEventListener listener) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (listener != null) {
+            listeners.remove(listener);
+        }
     }
 
     @Override
     public void notifyListeners(HospitalEvent event) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (event == null) {
+            return;
+        }
+        for (HospitalEventListener listener : listeners) {
+            listener.onHospitalEvent(event);
+        }
     }
 }

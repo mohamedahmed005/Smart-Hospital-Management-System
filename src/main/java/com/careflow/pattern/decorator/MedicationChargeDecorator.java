@@ -1,8 +1,9 @@
 package com.careflow.pattern.decorator;
 
+import java.util.List;
+
 import com.careflow.model.InvoiceItem;
 import com.careflow.model.PrescriptionItem;
-import java.util.List;
 
 public class MedicationChargeDecorator extends ChargeDecorator {
     private final List<PrescriptionItem> prescriptionItems;

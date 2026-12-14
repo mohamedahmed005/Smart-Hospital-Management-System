@@ -1,20 +1,25 @@
 package com.careflow.pattern.decorator;
 
-import com.careflow.model.InvoiceItem;
+import java.util.ArrayList;
 import java.util.List;
+
+import com.careflow.model.InvoiceItem;
 
 public class BaseConsultationCharge implements BillableCharge {
     private final String doctorName;
     private final double consultationFee;
 
     public BaseConsultationCharge(String doctorName, double consultationFee) {
-        this.doctorName = doctorName;
+        if (consultationFee < 0) {
+            throw new IllegalArgumentException("Consultation fee cannot be negative.");
+        }
+        this.doctorName = (doctorName == null || doctorName.isBlank()) ? "Doctor" : doctorName;
         this.consultationFee = consultationFee;
     }
 
     @Override
     public String getDescription() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return "Consultation with " + doctorName;
     }
 
     @Override
@@ -24,6 +29,8 @@ public class BaseConsultationCharge implements BillableCharge {
 
     @Override
     public List<InvoiceItem> getLineItems() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        List<InvoiceItem> items = new ArrayList<>();
+        items.add(new InvoiceItem(getDescription(), 1, consultationFee));
+        return items;
     }
 }

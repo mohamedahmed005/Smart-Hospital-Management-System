@@ -1,0 +1,642 @@
+[
+  {
+    "medicationId": "MED-001",
+    "name": "Paracetamol 500mg",
+    "category": "Analgesic",
+    "stockQuantity": 320,
+    "reorderLevel": 50,
+    "unitPrice": 12.0
+  },
+  {
+    "medicationId": "MED-002",
+    "name": "Paracetamol Extra 500mg",
+    "category": "Analgesic",
+    "stockQuantity": 210,
+    "reorderLevel": 40,
+    "unitPrice": 18.0
+  },
+  {
+    "medicationId": "MED-003",
+    "name": "Ibuprofen 400mg",
+    "category": "NSAID",
+    "stockQuantity": 18,
+    "reorderLevel": 30,
+    "unitPrice": 16.0
+  },
+  {
+    "medicationId": "MED-004",
+    "name": "Ibuprofen 600mg",
+    "category": "NSAID",
+    "stockQuantity": 140,
+    "reorderLevel": 25,
+    "unitPrice": 22.0
+  },
+  {
+    "medicationId": "MED-005",
+    "name": "Diclofenac Sodium 50mg",
+    "category": "Orthopedics",
+    "stockQuantity": 130,
+    "reorderLevel": 30,
+    "unitPrice": 30.0
+  },
+  {
+    "medicationId": "MED-006",
+    "name": "Diclofenac Potassium 50mg",
+    "category": "NSAID",
+    "stockQuantity": 95,
+    "reorderLevel": 25,
+    "unitPrice": 34.0
+  },
+  {
+    "medicationId": "MED-007",
+    "name": "Celecoxib 200mg",
+    "category": "Orthopedics",
+    "stockQuantity": 80,
+    "reorderLevel": 20,
+    "unitPrice": 72.0
+  },
+  {
+    "medicationId": "MED-008",
+    "name": "Naproxen 500mg",
+    "category": "NSAID",
+    "stockQuantity": 65,
+    "reorderLevel": 20,
+    "unitPrice": 44.0
+  },
+  {
+    "medicationId": "MED-009",
+    "name": "Amoxicillin 500mg",
+    "category": "Antibiotic",
+    "stockQuantity": 145,
+    "reorderLevel": 35,
+    "unitPrice": 32.0
+  },
+  {
+    "medicationId": "MED-010",
+    "name": "Augmentin 1g",
+    "category": "Antibiotic",
+    "stockQuantity": 14,
+    "reorderLevel": 25,
+    "unitPrice": 118.0
+  },
+  {
+    "medicationId": "MED-011",
+    "name": "Augmentin 625mg",
+    "category": "Antibiotic",
+    "stockQuantity": 88,
+    "reorderLevel": 25,
+    "unitPrice": 86.0
+  },
+  {
+    "medicationId": "MED-012",
+    "name": "Azithromycin 500mg",
+    "category": "Antibiotic",
+    "stockQuantity": 92,
+    "reorderLevel": 20,
+    "unitPrice": 68.0
+  },
+  {
+    "medicationId": "MED-013",
+    "name": "Ciprofloxacin 500mg",
+    "category": "Antibiotic",
+    "stockQuantity": 78,
+    "reorderLevel": 20,
+    "unitPrice": 54.0
+  },
+  {
+    "medicationId": "MED-014",
+    "name": "Levofloxacin 500mg",
+    "category": "Antibiotic",
+    "stockQuantity": 11,
+    "reorderLevel": 20,
+    "unitPrice": 96.0
+  },
+  {
+    "medicationId": "MED-015",
+    "name": "Cefixime 400mg",
+    "category": "Antibiotic",
+    "stockQuantity": 64,
+    "reorderLevel": 20,
+    "unitPrice": 105.0
+  },
+  {
+    "medicationId": "MED-016",
+    "name": "Clindamycin 300mg",
+    "category": "Dentistry",
+    "stockQuantity": 70,
+    "reorderLevel": 20,
+    "unitPrice": 64.0
+  },
+  {
+    "medicationId": "MED-017",
+    "name": "Metronidazole 500mg",
+    "category": "Antibiotic",
+    "stockQuantity": 160,
+    "reorderLevel": 30,
+    "unitPrice": 20.0
+  },
+  {
+    "medicationId": "MED-018",
+    "name": "Nitrofurantoin 100mg",
+    "category": "Urology",
+    "stockQuantity": 58,
+    "reorderLevel": 15,
+    "unitPrice": 48.0
+  },
+  {
+    "medicationId": "MED-019",
+    "name": "Atorvastatin 20mg",
+    "category": "Cardiology",
+    "stockQuantity": 125,
+    "reorderLevel": 25,
+    "unitPrice": 120.0
+  },
+  {
+    "medicationId": "MED-020",
+    "name": "Rosuvastatin 10mg",
+    "category": "Cardiology",
+    "stockQuantity": 95,
+    "reorderLevel": 20,
+    "unitPrice": 135.0
+  },
+  {
+    "medicationId": "MED-021",
+    "name": "Amlodipine 5mg",
+    "category": "Cardiology",
+    "stockQuantity": 140,
+    "reorderLevel": 30,
+    "unitPrice": 45.0
+  },
+  {
+    "medicationId": "MED-022",
+    "name": "Bisoprolol 5mg",
+    "category": "Cardiology",
+    "stockQuantity": 105,
+    "reorderLevel": 25,
+    "unitPrice": 52.0
+  },
+  {
+    "medicationId": "MED-023",
+    "name": "Valsartan 160mg",
+    "category": "Cardiology",
+    "stockQuantity": 82,
+    "reorderLevel": 20,
+    "unitPrice": 110.0
+  },
+  {
+    "medicationId": "MED-024",
+    "name": "Losartan 50mg",
+    "category": "Cardiology",
+    "stockQuantity": 90,
+    "reorderLevel": 20,
+    "unitPrice": 62.0
+  },
+  {
+    "medicationId": "MED-025",
+    "name": "Aspirin Protect 100mg",
+    "category": "Cardiology",
+    "stockQuantity": 220,
+    "reorderLevel": 40,
+    "unitPrice": 28.0
+  },
+  {
+    "medicationId": "MED-026",
+    "name": "Clopidogrel 75mg",
+    "category": "Cardiology",
+    "stockQuantity": 15,
+    "reorderLevel": 20,
+    "unitPrice": 140.0
+  },
+  {
+    "medicationId": "MED-027",
+    "name": "Furosemide 40mg",
+    "category": "Cardiology",
+    "stockQuantity": 110,
+    "reorderLevel": 25,
+    "unitPrice": 24.0
+  },
+  {
+    "medicationId": "MED-028",
+    "name": "Nitroglycerin Sublingual",
+    "category": "Cardiology",
+    "stockQuantity": 0,
+    "reorderLevel": 15,
+    "unitPrice": 88.0
+  },
+  {
+    "medicationId": "MED-029",
+    "name": "Metformin 850mg",
+    "category": "Internal Medicine",
+    "stockQuantity": 180,
+    "reorderLevel": 35,
+    "unitPrice": 36.0
+  },
+  {
+    "medicationId": "MED-030",
+    "name": "Glimepiride 2mg",
+    "category": "Internal Medicine",
+    "stockQuantity": 96,
+    "reorderLevel": 20,
+    "unitPrice": 42.0
+  },
+  {
+    "medicationId": "MED-031",
+    "name": "Sitagliptin 100mg",
+    "category": "Internal Medicine",
+    "stockQuantity": 68,
+    "reorderLevel": 15,
+    "unitPrice": 210.0
+  },
+  {
+    "medicationId": "MED-032",
+    "name": "Insulin Glargine",
+    "category": "Diabetes",
+    "stockQuantity": 7,
+    "reorderLevel": 15,
+    "unitPrice": 340.0
+  },
+  {
+    "medicationId": "MED-033",
+    "name": "Insulin Aspart",
+    "category": "Diabetes",
+    "stockQuantity": 32,
+    "reorderLevel": 10,
+    "unitPrice": 310.0
+  },
+  {
+    "medicationId": "MED-034",
+    "name": "Levothyroxine 50mcg",
+    "category": "Internal Medicine",
+    "stockQuantity": 115,
+    "reorderLevel": 25,
+    "unitPrice": 40.0
+  },
+  {
+    "medicationId": "MED-035",
+    "name": "Allopurinol 300mg",
+    "category": "Internal Medicine",
+    "stockQuantity": 84,
+    "reorderLevel": 20,
+    "unitPrice": 38.0
+  },
+  {
+    "medicationId": "MED-036",
+    "name": "Ferrous Sulfate 200mg",
+    "category": "Internal Medicine",
+    "stockQuantity": 130,
+    "reorderLevel": 25,
+    "unitPrice": 32.0
+  },
+  {
+    "medicationId": "MED-037",
+    "name": "Omeprazole 20mg",
+    "category": "Gastro",
+    "stockQuantity": 0,
+    "reorderLevel": 25,
+    "unitPrice": 24.0
+  },
+  {
+    "medicationId": "MED-038",
+    "name": "Esomeprazole 40mg",
+    "category": "Gastro",
+    "stockQuantity": 98,
+    "reorderLevel": 25,
+    "unitPrice": 76.0
+  },
+  {
+    "medicationId": "MED-039",
+    "name": "Pantoprazole 40mg",
+    "category": "Gastro",
+    "stockQuantity": 112,
+    "reorderLevel": 25,
+    "unitPrice": 65.0
+  },
+  {
+    "medicationId": "MED-040",
+    "name": "Domperidone 10mg",
+    "category": "Gastro",
+    "stockQuantity": 86,
+    "reorderLevel": 20,
+    "unitPrice": 28.0
+  },
+  {
+    "medicationId": "MED-041",
+    "name": "Gaviscon Suspension",
+    "category": "Gastro",
+    "stockQuantity": 48,
+    "reorderLevel": 15,
+    "unitPrice": 92.0
+  },
+  {
+    "medicationId": "MED-042",
+    "name": "Hyoscine Butylbromide 10mg",
+    "category": "Gastro",
+    "stockQuantity": 10,
+    "reorderLevel": 20,
+    "unitPrice": 30.0
+  },
+  {
+    "medicationId": "MED-043",
+    "name": "Salbutamol Inhaler",
+    "category": "Respiratory",
+    "stockQuantity": 56,
+    "reorderLevel": 15,
+    "unitPrice": 95.0
+  },
+  {
+    "medicationId": "MED-044",
+    "name": "Budesonide Inhaler",
+    "category": "Respiratory",
+    "stockQuantity": 42,
+    "reorderLevel": 12,
+    "unitPrice": 245.0
+  },
+  {
+    "medicationId": "MED-045",
+    "name": "Montelukast 10mg",
+    "category": "Respiratory",
+    "stockQuantity": 74,
+    "reorderLevel": 20,
+    "unitPrice": 108.0
+  },
+  {
+    "medicationId": "MED-046",
+    "name": "Cetirizine 10mg",
+    "category": "Allergy",
+    "stockQuantity": 165,
+    "reorderLevel": 30,
+    "unitPrice": 24.0
+  },
+  {
+    "medicationId": "MED-047",
+    "name": "Loratadine 10mg",
+    "category": "Allergy",
+    "stockQuantity": 120,
+    "reorderLevel": 25,
+    "unitPrice": 28.0
+  },
+  {
+    "medicationId": "MED-048",
+    "name": "Mometasone Nasal Spray",
+    "category": "ENT",
+    "stockQuantity": 46,
+    "reorderLevel": 15,
+    "unitPrice": 115.0
+  },
+  {
+    "medicationId": "MED-049",
+    "name": "Xylometazoline Nasal Drops",
+    "category": "ENT",
+    "stockQuantity": 0,
+    "reorderLevel": 20,
+    "unitPrice": 26.0
+  },
+  {
+    "medicationId": "MED-050",
+    "name": "Ciprofloxacin Ear Drops",
+    "category": "ENT",
+    "stockQuantity": 12,
+    "reorderLevel": 15,
+    "unitPrice": 44.0
+  },
+  {
+    "medicationId": "MED-051",
+    "name": "Cetal Pediatric Syrup",
+    "category": "Pediatrics",
+    "stockQuantity": 110,
+    "reorderLevel": 25,
+    "unitPrice": 26.0
+  },
+  {
+    "medicationId": "MED-052",
+    "name": "Brufen Pediatric Syrup",
+    "category": "Pediatrics",
+    "stockQuantity": 88,
+    "reorderLevel": 20,
+    "unitPrice": 34.0
+  },
+  {
+    "medicationId": "MED-053",
+    "name": "Oral Rehydration Salts",
+    "category": "Pediatrics",
+    "stockQuantity": 210,
+    "reorderLevel": 40,
+    "unitPrice": 14.0
+  },
+  {
+    "medicationId": "MED-054",
+    "name": "Amoxicillin Pediatric Suspension",
+    "category": "Pediatrics",
+    "stockQuantity": 72,
+    "reorderLevel": 20,
+    "unitPrice": 42.0
+  },
+  {
+    "medicationId": "MED-055",
+    "name": "Zinc Sulfate Pediatric Syrup",
+    "category": "Pediatrics",
+    "stockQuantity": 64,
+    "reorderLevel": 15,
+    "unitPrice": 36.0
+  },
+  {
+    "medicationId": "MED-056",
+    "name": "Vitamin D3 Oral Drops",
+    "category": "Pediatrics",
+    "stockQuantity": 9,
+    "reorderLevel": 15,
+    "unitPrice": 68.0
+  },
+  {
+    "medicationId": "MED-057",
+    "name": "Hydrocortisone Cream 1%",
+    "category": "Dermatology",
+    "stockQuantity": 68,
+    "reorderLevel": 15,
+    "unitPrice": 35.0
+  },
+  {
+    "medicationId": "MED-058",
+    "name": "Betamethasone Cream",
+    "category": "Dermatology",
+    "stockQuantity": 52,
+    "reorderLevel": 15,
+    "unitPrice": 42.0
+  },
+  {
+    "medicationId": "MED-059",
+    "name": "Adapalene Gel 0.1%",
+    "category": "Dermatology",
+    "stockQuantity": 11,
+    "reorderLevel": 18,
+    "unitPrice": 85.0
+  },
+  {
+    "medicationId": "MED-060",
+    "name": "Ketoconazole Shampoo",
+    "category": "Dermatology",
+    "stockQuantity": 0,
+    "reorderLevel": 12,
+    "unitPrice": 92.0
+  },
+  {
+    "medicationId": "MED-061",
+    "name": "Clotrimazole Antifungal Cream",
+    "category": "Dermatology",
+    "stockQuantity": 76,
+    "reorderLevel": 15,
+    "unitPrice": 38.0
+  },
+  {
+    "medicationId": "MED-062",
+    "name": "Fusidic Acid Ointment",
+    "category": "Dermatology",
+    "stockQuantity": 62,
+    "reorderLevel": 15,
+    "unitPrice": 58.0
+  },
+  {
+    "medicationId": "MED-063",
+    "name": "Pregabalin 75mg",
+    "category": "Neurology",
+    "stockQuantity": 54,
+    "reorderLevel": 15,
+    "unitPrice": 145.0
+  },
+  {
+    "medicationId": "MED-064",
+    "name": "Sumatriptan 50mg",
+    "category": "Neurology",
+    "stockQuantity": 8,
+    "reorderLevel": 15,
+    "unitPrice": 95.0
+  },
+  {
+    "medicationId": "MED-065",
+    "name": "Levetiracetam 500mg",
+    "category": "Neurology",
+    "stockQuantity": 48,
+    "reorderLevel": 12,
+    "unitPrice": 195.0
+  },
+  {
+    "medicationId": "MED-066",
+    "name": "Carbamazepine 200mg",
+    "category": "Neurology",
+    "stockQuantity": 64,
+    "reorderLevel": 15,
+    "unitPrice": 68.0
+  },
+  {
+    "medicationId": "MED-067",
+    "name": "Betahistine 16mg",
+    "category": "Neurology",
+    "stockQuantity": 0,
+    "reorderLevel": 15,
+    "unitPrice": 84.0
+  },
+  {
+    "medicationId": "MED-068",
+    "name": "Vitamin D3 5000 IU",
+    "category": "Vitamins",
+    "stockQuantity": 145,
+    "reorderLevel": 30,
+    "unitPrice": 110.0
+  },
+  {
+    "medicationId": "MED-069",
+    "name": "Calcium Carbonate 500mg",
+    "category": "Orthopedics",
+    "stockQuantity": 118,
+    "reorderLevel": 25,
+    "unitPrice": 48.0
+  },
+  {
+    "medicationId": "MED-070",
+    "name": "Thiocolchicoside 4mg",
+    "category": "Orthopedics",
+    "stockQuantity": 74,
+    "reorderLevel": 20,
+    "unitPrice": 62.0
+  },
+  {
+    "medicationId": "MED-071",
+    "name": "Glucosamine Chondroitin",
+    "category": "Orthopedics",
+    "stockQuantity": 58,
+    "reorderLevel": 15,
+    "unitPrice": 185.0
+  },
+  {
+    "medicationId": "MED-072",
+    "name": "Chlorhexidine Mouthwash",
+    "category": "Dentistry",
+    "stockQuantity": 54,
+    "reorderLevel": 15,
+    "unitPrice": 55.0
+  },
+  {
+    "medicationId": "MED-073",
+    "name": "Benzocaine Oral Gel",
+    "category": "Dentistry",
+    "stockQuantity": 42,
+    "reorderLevel": 12,
+    "unitPrice": 46.0
+  },
+  {
+    "medicationId": "MED-074",
+    "name": "Tobramycin Eye Drops",
+    "category": "Ophthalmology",
+    "stockQuantity": 10,
+    "reorderLevel": 15,
+    "unitPrice": 42.0
+  },
+  {
+    "medicationId": "MED-075",
+    "name": "Artificial Tears Lubricant",
+    "category": "Ophthalmology",
+    "stockQuantity": 0,
+    "reorderLevel": 15,
+    "unitPrice": 78.0
+  },
+  {
+    "medicationId": "MED-076",
+    "name": "Olopatadine Eye Drops",
+    "category": "Ophthalmology",
+    "stockQuantity": 44,
+    "reorderLevel": 12,
+    "unitPrice": 96.0
+  },
+  {
+    "medicationId": "MED-077",
+    "name": "Folic Acid 5mg",
+    "category": "Gynecology",
+    "stockQuantity": 160,
+    "reorderLevel": 30,
+    "unitPrice": 18.0
+  },
+  {
+    "medicationId": "MED-078",
+    "name": "Prenatal Multivitamin",
+    "category": "Gynecology",
+    "stockQuantity": 12,
+    "reorderLevel": 20,
+    "unitPrice": 165.0
+  },
+  {
+    "medicationId": "MED-079",
+    "name": "Tamsulosin 0.4mg",
+    "category": "Urology",
+    "stockQuantity": 66,
+    "reorderLevel": 15,
+    "unitPrice": 130.0
+  },
+  {
+    "medicationId": "MED-080",
+    "name": "Potassium Citrate Granules",
+    "category": "Urology",
+    "stockQuantity": 0,
+    "reorderLevel": 15,
+    "unitPrice": 74.0
+  }
+]

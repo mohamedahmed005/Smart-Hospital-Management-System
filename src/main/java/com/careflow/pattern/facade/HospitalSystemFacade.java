@@ -1,9 +1,5 @@
 package com.careflow.pattern.facade;
 
-import com.careflow.model.*;
-import com.careflow.pattern.factory.Report;
-import com.careflow.pattern.factory.ReportGenerator;
-import com.careflow.pattern.strategy.QueueOrderingStrategy;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -11,7 +7,39 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-import com.careflow.service.*;
+import com.careflow.model.ActivityLogEntry;
+import com.careflow.model.Appointment;
+import com.careflow.model.Consultation;
+import com.careflow.model.DashboardSummary;
+import com.careflow.model.Department;
+import com.careflow.model.DispenseRecord;
+import com.careflow.model.Doctor;
+import com.careflow.model.Invoice;
+import com.careflow.model.Medication;
+import com.careflow.model.Patient;
+import com.careflow.model.PaymentMethod;
+import com.careflow.model.Permission;
+import com.careflow.model.Prescription;
+import com.careflow.model.PrescriptionItem;
+import com.careflow.model.QueueEntry;
+import com.careflow.model.QueuePriority;
+import com.careflow.model.TestRequest;
+import com.careflow.model.User;
+import com.careflow.model.VitalSigns;
+import com.careflow.model.WorkingHours;
+import com.careflow.pattern.factory.Report;
+import com.careflow.pattern.factory.ReportGenerator;
+import com.careflow.pattern.strategy.QueueOrderingStrategy;
+import com.careflow.service.ActivityLogService;
+import com.careflow.service.AppointmentService;
+import com.careflow.service.AuthService;
+import com.careflow.service.BillingService;
+import com.careflow.service.ConsultationService;
+import com.careflow.service.DoctorDepartmentService;
+import com.careflow.service.PatientService;
+import com.careflow.service.PharmacyService;
+import com.careflow.service.QueueService;
+import com.careflow.service.ReportService;
 
 public class HospitalSystemFacade implements IHospitalFacade {
     private final AuthService authService;
@@ -290,41 +318,49 @@ public class HospitalSystemFacade implements IHospitalFacade {
 
     @Override
     public Invoice generateInvoice(String consultationId, double discountAmount) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return billingService.generateInvoice(consultationId, discountAmount);
     }
 
     @Override
     public Invoice recordPayment(String invoiceId, double amount, PaymentMethod method) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        String recordedBy = "SYSTEM";
+        try {
+            Optional<User> current = getCurrentUser();
+            if (current != null && current.isPresent() && current.get().getId() != null) {
+                recordedBy = current.get().getId();
+            }
+        } catch (RuntimeException ignored) {
+        }
+        return billingService.recordPayment(invoiceId, amount, method, recordedBy);
     }
 
     @Override
     public List<Invoice> getInvoicesByPatient(String patientId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return billingService.getInvoicesByPatient(patientId);
     }
 
     @Override
     public List<Invoice> getUnpaidInvoices() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return billingService.getUnpaidInvoices();
     }
 
     @Override
     public List<Invoice> getAllInvoices() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return billingService.getAllInvoices();
     }
 
     @Override
     public Report generateReport(ReportGenerator generator) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return reportService.generateReport(generator);
     }
 
     @Override
     public DashboardSummary getDashboardMetrics(LocalDate date) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return reportService.getDashboardMetrics(date);
     }
 
     @Override
     public List<ActivityLogEntry> getRecentActivities(int limit) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return activityLogService.getRecentActivities(limit);
     }
 }

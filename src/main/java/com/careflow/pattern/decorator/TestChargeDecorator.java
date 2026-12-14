@@ -1,29 +1,47 @@
 package com.careflow.pattern.decorator;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import com.careflow.model.InvoiceItem;
 import com.careflow.model.TestRequest;
-import java.util.List;
 
 public class TestChargeDecorator extends ChargeDecorator {
     private final List<TestRequest> testRequests;
 
     public TestChargeDecorator(BillableCharge wrappedCharge, List<TestRequest> testRequests) {
         super(wrappedCharge);
-        this.testRequests = testRequests;
+        this.testRequests = testRequests != null ? testRequests : Collections.emptyList();
     }
 
     @Override
     public String getDescription() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (testRequests.isEmpty()) {
+            return wrappedCharge.getDescription();
+        }
+        return wrappedCharge.getDescription() + " + Diagnostic Tests (" + testRequests.size() + ")";
     }
 
     @Override
     public double calculateCost() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        double total = wrappedCharge.calculateCost();
+        for (TestRequest test : testRequests) {
+            if (test != null) {
+                total += test.getFee();
+            }
+        }
+        return total;
     }
 
     @Override
     public List<InvoiceItem> getLineItems() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        List<InvoiceItem> items = new ArrayList<>(wrappedCharge.getLineItems());
+        for (TestRequest test : testRequests) {
+            if (test != null) {
+                items.add(new InvoiceItem("Test: " + test.getTestName(), 1, test.getFee()));
+            }
+        }
+        return items;
     }
 }

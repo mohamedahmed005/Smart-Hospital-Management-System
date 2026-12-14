@@ -9,13 +9,13 @@ public class Invoice implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private String invoiceId;
-    private String patientId;
-    private String consultationId;
-    private List<InvoiceItem> items;
-    private double subtotal;
-    private double discountAmount;
-    private double totalAmount;
+    private final String invoiceId;
+    private final String patientId;
+    private final String consultationId;
+    private final List<InvoiceItem> items;
+    private final double subtotal;
+    private final double discountAmount;
+    private final double totalAmount;
     private double paidAmount;
     private InvoiceStatus status;
     private List<Payment> payments;
@@ -95,20 +95,14 @@ public class Invoice implements Serializable {
 
     // Updates invoice status according to the paid amount.
     public void updateStatus() {
-
-        if (paidAmount <= EPSILON) {
-
-            status = InvoiceStatus.UNPAID;
-
-        } else if (paidAmount + EPSILON >= totalAmount) {
-
-            status = InvoiceStatus.PAID;
-
-        } else {
-
-            status = InvoiceStatus.PARTIALLY_PAID;
-        }
+    if (paidAmount + EPSILON >= totalAmount) {
+        status = InvoiceStatus.PAID;
+    } else if (paidAmount <= EPSILON) {
+        status = InvoiceStatus.UNPAID;
+    } else {
+        status = InvoiceStatus.PARTIALLY_PAID;
     }
+}
 
     // Creates a snapshot of the current payment state.
     public InvoiceSnapshot captureSnapshot() {
