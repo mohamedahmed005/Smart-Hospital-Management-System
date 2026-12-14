@@ -89,16 +89,16 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 
 ### Person 1: Auth, users, doctors and departments
 
-- [ ] `User`: authenticate, hasPermission, updatePermissions
-- [ ] `Person`: validateContactInfo
-- [ ] `Doctor`: isAvailableAt, addWorkingHours, updateWorkingSchedule, getAllowedPermissions
-- [ ] `Department`: addDoctor, removeDoctor, getActiveDoctors
-- [ ] `WorkingHours`: contains, overlaps
-- [ ] `Administrator`: getAllowedPermissions
-- [ ] `Receptionist`: getAllowedPermissions
-- [ ] `Pharmacist`: getAllowedPermissions
-- [ ] `Accountant`: getAllowedPermissions
-- [ ] `Patient`: getAge, addAllergy, matchesSearch
+- [done] `User`: authenticate, hasPermission, updatePermissions
+- [done] `Person`: validateContactInfo
+- [done] `Doctor`: isAvailableAt, addWorkingHours, updateWorkingSchedule, getAllowedPermissions
+- [done] `Department`: addDoctor, removeDoctor, getActiveDoctors
+- [done] `WorkingHours`: contains, overlaps
+- [done] `Administrator`: getAllowedPermissions
+- [done] `Receptionist`: getAllowedPermissions
+- [done] `Pharmacist`: getAllowedPermissions
+- [done] `Accountant`: getAllowedPermissions
+- [done] `Patient`: getAge, addAllergy, matchesSearch
 - [ ] `PatientRepository`: findByPhone, searchByKeyword
 - [ ] `UserRepository`: findByUsername, findDoctorsByDepartment, findAllDoctors
 - [ ] `DepartmentRepository`: findByName
