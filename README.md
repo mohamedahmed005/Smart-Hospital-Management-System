@@ -163,8 +163,8 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 - [done] `Payment`: validateAgainst
 - [ ] `ActivityLogEntry`: formatEntry
 - [done] `Medication`: hasSufficientStock, deductStock, restock, getStockStatus
-- [ ] `BaseConsultationCharge`: getDescription, getLineItems
-- [ ] `DiscountChargeDecorator`: getDescription, calculateCost, getLineItems
+- [done] `BaseConsultationCharge`: getDescription, getLineItems
+- [done] `DiscountChargeDecorator`: getDescription, calculateCost, getLineItems
 - [ ] `MedicationChargeDecorator`: getDescription, calculateCost, getLineItems
 - [ ] `TestChargeDecorator`: getDescription, calculateCost, getLineItems
 - [done] `DailyOperationsReport`: generateContent, exportSummaryRows
@@ -178,7 +178,7 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 - [ ] `ActivityLogRepository`: findLatest
 - [ ] `MedicationRepository`: findByName, findLowStock, searchByKeyword
 - [ ] `BillingService`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, calculateDailyRevenue, buildChargeChain
-- [ ] `ReportService`: generateReport, getDashboardMetrics
+- [done] `ReportService`: generateReport, getDashboardMetrics
 - [ ] `ActivityLogService`: onHospitalEvent, getRecentActivities
 - [done] `BillingPanel`: refreshInvoices, onGenerateInvoice, onProcessPayment, renderInvoiceDetails, renderPaymentHistory, showPaymentError, onHospitalEvent
 - [done] `ReportsPanel`: onGenerateDailyOperationsReport, onGenerateRevenueReport, onGenerateInventoryReport, renderReportOutput, onFilterAndSort
