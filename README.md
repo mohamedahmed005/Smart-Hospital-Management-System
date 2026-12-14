@@ -180,9 +180,9 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 - [ ] `BillingService`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, calculateDailyRevenue, buildChargeChain
 - [ ] `ReportService`: generateReport, getDashboardMetrics
 - [ ] `ActivityLogService`: onHospitalEvent, getRecentActivities
-- [ ] `BillingPanel`: refreshInvoices, onGenerateInvoice, onProcessPayment, renderInvoiceDetails, renderPaymentHistory, showPaymentError, onHospitalEvent
-- [ ] `ReportsPanel`: onGenerateDailyOperationsReport, onGenerateRevenueReport, onGenerateInventoryReport, renderReportOutput, onFilterAndSort
-- [ ] `OverviewPanel`: refreshDashboard, renderMetricsCards, renderWeeklyAppointmentsChart, renderRecentActivity, renderTodaySchedule, onHospitalEvent
+- [done] `BillingPanel`: refreshInvoices, onGenerateInvoice, onProcessPayment, renderInvoiceDetails, renderPaymentHistory, showPaymentError, onHospitalEvent
+- [done] `ReportsPanel`: onGenerateDailyOperationsReport, onGenerateRevenueReport, onGenerateInventoryReport, renderReportOutput, onFilterAndSort
+- [done] `OverviewPanel`: refreshDashboard, renderMetricsCards, renderWeeklyAppointmentsChart, renderRecentActivity, renderTodaySchedule, onHospitalEvent
 - [ ] `HospitalSystemFacade`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, generateReport, getDashboardMetrics, getRecentActivities
 - [ ] `HospitalAccessProxy`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, generateReport, getDashboardMetrics, getRecentActivities
 - [ ] Tests: BillingDecoratorAndPaymentTest
