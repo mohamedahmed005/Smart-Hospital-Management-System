@@ -169,8 +169,8 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 - [ ] `TestChargeDecorator`: getDescription, calculateCost, getLineItems
 - [done] `DailyOperationsReport`: generateContent, exportSummaryRows
 - [done] `DailyOperationsReportGenerator`: createReport
-- [ ] `InventoryReport`: generateContent, exportSummaryRows
-- [ ] `InventoryReportGenerator`: createReport
+- [done] `InventoryReport`: generateContent, exportSummaryRows
+- [done] `InventoryReportGenerator`: createReport
 - [done] `RevenueReport`: generateContent, exportSummaryRows
 - [done] `RevenueReportGenerator`: createReport
 - [ ] `DefaultEventPublisher`: subscribe, unsubscribe, notifyListeners
