@@ -159,8 +159,8 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 
 ### Person 4: Billing, reports, events and dashboard
 
-- [ ] `Invoice`: addPayment, getRemainingBalance, updateStatus, captureSnapshot, restoreFromSnapshot
-- [ ] `Payment`: validateAgainst
+- [done ] `Invoice`: addPayment, getRemainingBalance, updateStatus, captureSnapshot, restoreFromSnapshot
+- [done] `Payment`: validateAgainst
 - [ ] `ActivityLogEntry`: formatEntry
 - [ ] `Medication`: hasSufficientStock, deductStock, restock, getStockStatus
 - [ ] `BaseConsultationCharge`: getDescription, getLineItems
