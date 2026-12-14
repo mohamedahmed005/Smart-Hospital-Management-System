@@ -159,20 +159,20 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 
 ### Person 4: Billing, reports, events and dashboard
 
-- [done ] `Invoice`: addPayment, getRemainingBalance, updateStatus, captureSnapshot, restoreFromSnapshot
+- [done] `Invoice`: addPayment, getRemainingBalance, updateStatus, captureSnapshot, restoreFromSnapshot
 - [done] `Payment`: validateAgainst
 - [ ] `ActivityLogEntry`: formatEntry
-- [ ] `Medication`: hasSufficientStock, deductStock, restock, getStockStatus
+- [done] `Medication`: hasSufficientStock, deductStock, restock, getStockStatus
 - [ ] `BaseConsultationCharge`: getDescription, getLineItems
 - [ ] `DiscountChargeDecorator`: getDescription, calculateCost, getLineItems
 - [ ] `MedicationChargeDecorator`: getDescription, calculateCost, getLineItems
 - [ ] `TestChargeDecorator`: getDescription, calculateCost, getLineItems
-- [ ] `DailyOperationsReport`: generateContent, exportSummaryRows
-- [ ] `DailyOperationsReportGenerator`: createReport
+- [done] `DailyOperationsReport`: generateContent, exportSummaryRows
+- [done] `DailyOperationsReportGenerator`: createReport
 - [ ] `InventoryReport`: generateContent, exportSummaryRows
 - [ ] `InventoryReportGenerator`: createReport
-- [ ] `RevenueReport`: generateContent, exportSummaryRows
-- [ ] `RevenueReportGenerator`: createReport
+- [done] `RevenueReport`: generateContent, exportSummaryRows
+- [done] `RevenueReportGenerator`: createReport
 - [ ] `DefaultEventPublisher`: subscribe, unsubscribe, notifyListeners
 - [ ] `InvoiceRepository`: findByPatientId, findByStatus
 - [ ] `ActivityLogRepository`: findLatest
