@@ -2,6 +2,8 @@ package com.careflow.model;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Consultation implements Serializable {
@@ -30,7 +32,7 @@ public class Consultation implements Serializable {
         this.symptoms = symptoms;
         this.diagnosis = diagnosis;
         this.clinicalNotes = clinicalNotes;
-        this.testRequests = testRequests;
+        this.testRequests = testRequests != null ? new ArrayList<>(testRequests) : new ArrayList<>();
         this.prescriptionId = prescriptionId;
         this.completedAt = completedAt;
     }
@@ -40,7 +42,7 @@ public class Consultation implements Serializable {
     }
 
     public boolean hasPrescription() {
-        return prescriptionId != null;
+        return prescriptionId != null && !prescriptionId.isBlank();
     }
 
     public String getAppointmentId() {
@@ -55,11 +57,36 @@ public class Consultation implements Serializable {
         return patientId;
     }
 
+    public VitalSigns getVitalSigns() {
+        return vitalSigns;
+    }
+
+    public String getSymptoms() {
+        return symptoms;
+    }
+
+    public String getDiagnosis() {
+        return diagnosis;
+    }
+
+    public String getClinicalNotes() {
+        return clinicalNotes;
+    }
+
     public String getPrescriptionId() {
         return prescriptionId;
     }
+
+    public LocalDateTime getCompletedAt() {
+        return completedAt;
+    }
+
+    public void setCompletedAt(LocalDateTime completedAt) {
+        this.completedAt = completedAt;
+    }
+
     public List<TestRequest> getTestRequests() {
-        return testRequests;
+        return testRequests != null ? Collections.unmodifiableList(testRequests) : Collections.emptyList();
     }
 
     public double getTotalTestFees() {

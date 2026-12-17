@@ -113,27 +113,27 @@ public class HospitalSystemFacade implements IHospitalFacade {
 
     @Override
     public Patient registerPatient(Patient patient) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return patientService.registerPatient(patient);
     }
 
     @Override
     public void updatePatient(Patient patient) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        patientService.updatePatient(patient);
     }
 
     @Override
     public Patient getPatientById(String patientId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return patientService.getPatientById(patientId);
     }
 
     @Override
     public List<Patient> searchPatients(String query) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return patientService.searchPatients(query);
     }
 
     @Override
     public List<Patient> getAllPatients() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return patientService.getAllPatients();
     }
 
     @Override
@@ -253,67 +253,70 @@ public class HospitalSystemFacade implements IHospitalFacade {
 
     @Override
     public Appointment startConsultation(String appointmentId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return consultationService.startConsultation(appointmentId);
     }
 
     @Override
-    public Consultation completeConsultation(String appointmentId, VitalSigns vitals, String symptoms, String diagnosis, String notes, List<TestRequest> tests, List<PrescriptionItem> rxItems) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public Consultation completeConsultation(String appointmentId, VitalSigns vitals, String symptoms,
+                                             String diagnosis, String notes, List<TestRequest> tests,
+                                             List<PrescriptionItem> rxItems) {
+        return consultationService.completeConsultation(
+                appointmentId, vitals, symptoms, diagnosis, notes, tests, rxItems);
     }
 
     @Override
     public List<Consultation> getPatientConsultations(String patientId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return consultationService.getPatientConsultations(patientId);
     }
 
     @Override
     public Medication addMedication(Medication med) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.addMedication(med);
     }
 
     @Override
     public void restockMedication(String medicationId, int qty) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        pharmacyService.restockMedication(medicationId, qty);
     }
 
     @Override
     public List<Medication> getAllMedications() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.getAllMedications();
     }
 
     @Override
     public List<Medication> searchMedications(String query) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.searchMedications(query);
     }
 
     @Override
     public List<Medication> getLowStockMedications() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.getLowStockMedications();
     }
 
     @Override
     public List<Prescription> getPendingPrescriptions() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.getPendingPrescriptions();
     }
 
     @Override
     public List<DispenseRecord> dispensePrescription(String prescriptionId, String pharmacistId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.dispensePrescription(prescriptionId, pharmacistId);
     }
 
     @Override
     public List<DispenseRecord> dispenseRemaining(String prescriptionId, String pharmacistId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.dispenseRemaining(prescriptionId, pharmacistId);
     }
 
     @Override
     public void rejectPrescription(String prescriptionId, String reason) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        pharmacyService.rejectPrescription(prescriptionId, reason);
     }
 
     @Override
     public List<DispenseRecord> getDispenseHistory() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.getDispenseHistory();
     }
 
     @Override

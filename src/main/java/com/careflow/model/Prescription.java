@@ -3,6 +3,7 @@ package com.careflow.model;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Prescription implements Serializable {
@@ -31,23 +32,110 @@ public class Prescription implements Serializable {
         return prescriptionId;
     }
 
+    public String getConsultationId() {
+        return consultationId;
+    }
+
+    public String getPatientId() {
+        return patientId;
+    }
+
+    public String getDoctorId() {
+        return doctorId;
+    }
+
+    public List<PrescriptionItem> getItems() {
+        if (items == null) {
+            items = new ArrayList<>();
+        }
+        return Collections.unmodifiableList(items);
+    }
+
+    public PrescriptionStatus getStatus() {
+        return status;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public String getRejectionReason() {
+        return rejectionReason;
+    }
+
     public void addItem(PrescriptionItem item) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (item == null) {
+            throw new IllegalArgumentException("Prescription item must not be null.");
+        }
+        if (status == PrescriptionStatus.REJECTED || status == PrescriptionStatus.DISPENSED) {
+            throw new IllegalStateException("Cannot add items to a " + status + " prescription.");
+        }
+        if (items == null) {
+            items = new ArrayList<>();
+        }
+        items.add(item);
+        updateFulfillmentStatus();
     }
 
     public boolean isFullyDispensed() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (items == null || items.isEmpty()) {
+            return false;
+        }
+        for (PrescriptionItem item : items) {
+            if (item != null && item.getRemainingQty() > 0) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public boolean hasPendingItems() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (items == null || items.isEmpty()) {
+            return false;
+        }
+        for (PrescriptionItem item : items) {
+            if (item != null && item.getRemainingQty() > 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void updateFulfillmentStatus() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (status == PrescriptionStatus.REJECTED) {
+            return;
+        }
+        if (items == null || items.isEmpty()) {
+            this.status = PrescriptionStatus.PENDING;
+            return;
+        }
+
+        if (isFullyDispensed()) {
+            this.status = PrescriptionStatus.DISPENSED;
+            return;
+        }
+
+        boolean anyDispensed = false;
+        for (PrescriptionItem item : items) {
+            if (item != null && item.getDispensedQty() > 0) {
+                anyDispensed = true;
+                break;
+            }
+        }
+
+        this.status = anyDispensed
+                ? PrescriptionStatus.PARTIALLY_DISPENSED
+                : PrescriptionStatus.PENDING;
     }
 
     public void reject(String reason) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (status == PrescriptionStatus.DISPENSED) {
+            throw new IllegalStateException("Cannot reject an already dispensed prescription.");
+        }
+        if (reason == null || reason.isBlank()) {
+            throw new IllegalArgumentException("Rejection reason must not be empty.");
+        }
+        this.status = PrescriptionStatus.REJECTED;
+        this.rejectionReason = reason.trim();
     }
 }

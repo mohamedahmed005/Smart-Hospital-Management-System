@@ -17,14 +17,28 @@ public class TestRequest implements Serializable {
         this.notes = notes;
     }
 
-    public void validate() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public String getTestId() {
+        return testId;
     }
+
     public String getTestName() {
         return testName;
     }
 
     public double getFee() {
         return fee;
+    }
+
+    public String getNotes() {
+        return notes;
+    }
+
+    public void validate() {
+        if (testName == null || testName.isBlank()) {
+            throw new IllegalArgumentException("Test name must not be empty.");
+        }
+        if (fee < 0) {
+            throw new IllegalArgumentException("Test fee cannot be negative.");
+        }
     }
 }

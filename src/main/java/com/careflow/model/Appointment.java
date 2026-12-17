@@ -8,12 +8,12 @@ import com.careflow.pattern.state.AppointmentState;
 public class Appointment implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    private String appointmentId;
-    private String patientId;
-    private String doctorId;
-    private String departmentId;
+    private final String appointmentId;
+    private final String patientId;
+    private final String doctorId;
+    private final String departmentId;
     private LocalDateTime dateTime;
-    private int durationMinutes;
+    private final int durationMinutes;
     private AppointmentState state;
     private AppointmentStatus status;
 
@@ -91,4 +91,5 @@ public AppointmentState getState() {
 public AppointmentStatus getStatus() {
     return status;
 }
+
 }

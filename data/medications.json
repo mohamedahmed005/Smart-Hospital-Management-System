@@ -19,7 +19,7 @@
     "medicationId": "MED-003",
     "name": "Ibuprofen 400mg",
     "category": "NSAID",
-    "stockQuantity": 18,
+    "stockQuantity": 15,
     "reorderLevel": 30,
     "unitPrice": 16.0
   },
@@ -571,7 +571,7 @@
     "medicationId": "MED-072",
     "name": "Chlorhexidine Mouthwash",
     "category": "Dentistry",
-    "stockQuantity": 54,
+    "stockQuantity": 51,
     "reorderLevel": 15,
     "unitPrice": 55.0
   },
@@ -611,7 +611,7 @@
     "medicationId": "MED-077",
     "name": "Folic Acid 5mg",
     "category": "Gynecology",
-    "stockQuantity": 160,
+    "stockQuantity": 159,
     "reorderLevel": 30,
     "unitPrice": 18.0
   },
@@ -619,7 +619,7 @@
     "medicationId": "MED-078",
     "name": "Prenatal Multivitamin",
     "category": "Gynecology",
-    "stockQuantity": 12,
+    "stockQuantity": 11,
     "reorderLevel": 20,
     "unitPrice": 165.0
   },

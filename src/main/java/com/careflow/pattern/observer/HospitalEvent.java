@@ -30,4 +30,5 @@ public class HospitalEvent {
     public LocalDateTime getTimestamp() {
         return timestamp;
     }
+
 }

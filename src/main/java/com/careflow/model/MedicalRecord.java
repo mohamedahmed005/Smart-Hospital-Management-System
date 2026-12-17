@@ -1,7 +1,9 @@
 package com.careflow.model;
 
-import java.io.*;
-import java.util.*;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class MedicalRecord implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -16,15 +18,40 @@ public class MedicalRecord implements Serializable {
         this.consultationIds = new ArrayList<>();
     }
 
+    public String getRecordId() {
+        return recordId;
+    }
+
+    public String getPatientId() {
+        return patientId;
+    }
+
+    public List<String> getConsultationIds() {
+        if (consultationIds == null) {
+            consultationIds = new ArrayList<>();
+        }
+        return Collections.unmodifiableList(consultationIds);
+    }
+
     public void addConsultation(Consultation consultation) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (consultation == null || consultation.getConsultationId() == null || consultation.getConsultationId().isBlank()) {
+            throw new IllegalArgumentException("Consultation and its ID must not be null or blank.");
+        }
+        if (consultationIds == null) {
+            consultationIds = new ArrayList<>();
+        }
+        if (!consultationIds.contains(consultation.getConsultationId())) {
+            consultationIds.add(consultation.getConsultationId());
+        }
     }
 
     public List<String> getPastDiagnoses() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        // Consultations are stored by ID only; resolve diagnoses via ConsultationService.
+        return Collections.emptyList();
     }
 
     public List<Prescription> getPastPrescriptions() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        // Prescriptions are stored by ID only; resolve prescriptions via ConsultationService / PrescriptionRepository.
+        return Collections.emptyList();
     }
 }

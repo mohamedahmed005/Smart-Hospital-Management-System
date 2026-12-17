@@ -1,7 +1,11 @@
 package com.careflow.gui;
 
 import java.awt.BorderLayout;
+import java.awt.CardLayout;
 import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.lang.reflect.Field;
 import java.lang.reflect.Proxy;
@@ -13,17 +17,22 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
@@ -40,12 +49,17 @@ import com.careflow.model.InvoiceItem;
 import com.careflow.model.InvoiceSnapshot;
 import com.careflow.model.InvoiceStatus;
 import com.careflow.model.Medication;
+import com.careflow.model.Patient;
 import com.careflow.model.Payment;
 import com.careflow.model.PaymentMethod;
 import com.careflow.model.Person;
+import com.careflow.model.PrescriptionItem;
 import com.careflow.model.QueueEntry;
+import com.careflow.model.TestRequest;
 import com.careflow.model.User;
+import com.careflow.model.VitalSigns;
 import com.careflow.pattern.facade.IHospitalFacade;
+import com.careflow.pattern.observer.DefaultEventPublisher;
 import com.careflow.pattern.observer.EventType;
 import com.careflow.pattern.observer.HospitalEvent;
 import com.careflow.repository.ActivityLogRepository;
@@ -58,6 +72,9 @@ import com.careflow.repository.PatientRepository;
 import com.careflow.repository.PrescriptionRepository;
 import com.careflow.repository.QueueRepository;
 import com.careflow.repository.UserRepository;
+import com.careflow.service.ConsultationService;
+import com.careflow.service.PatientService;
+import com.careflow.service.PharmacyService;
 
 public class RealDataOverviewBillingTestMain {
 
@@ -96,18 +113,43 @@ public class RealDataOverviewBillingTestMain {
             }
 
             final OverviewPanel[] overviewRef = new OverviewPanel[1];
+            final PatientDirectoryPanel[] patientRef = new PatientDirectoryPanel[1];
+            final PharmacyInventoryPanel[] pharmacyRef = new PharmacyInventoryPanel[1];
             final JLabel infoLabel = UiTheme.label("", Font.PLAIN, 12, UiTheme.MUTED);
 
             Runnable updateStatusBar = () -> infoLabel.setText(context.summaryBanner());
-            Consumer<HospitalEvent> broadcaster = event -> {
+            Consumer<HospitalEvent> broadcaster = event -> SwingUtilities.invokeLater(() -> {
                 updateStatusBar.run();
                 if (overviewRef[0] != null) {
                     overviewRef[0].onHospitalEvent(event);
                 }
-            };
+                if (pharmacyRef[0] != null) {
+                    pharmacyRef[0].onHospitalEvent(event);
+                }
+                if (patientRef[0] != null && event != null && event.getEventType() == EventType.PATIENT_REGISTERED) {
+                    patientRef[0].refreshTable();
+                }
+            });
+
+            context.eventPublisher.subscribe(broadcaster::accept);
 
             IHospitalFacade realDataFacade = createRealDataFacade(context, broadcaster);
             overviewRef[0] = new OverviewPanel(realDataFacade);
+            patientRef[0] = new PatientDirectoryPanel(realDataFacade);
+            ConsultationPanel consultationPanel = new ConsultationPanel(realDataFacade);
+            pharmacyRef[0] = new PharmacyInventoryPanel(realDataFacade);
+
+            // Center content with CardLayout
+            CardLayout cardLayout = new CardLayout();
+            JPanel contentPanel = new JPanel(cardLayout);
+            contentPanel.setBackground(UiTheme.BACKGROUND);
+            contentPanel.add(overviewRef[0], "OVERVIEW");
+            contentPanel.add(patientRef[0], "PATIENTS");
+            contentPanel.add(consultationPanel, "CONSULTATIONS");
+            contentPanel.add(pharmacyRef[0], "PHARMACY");
+
+            // Side Menu
+            JPanel sideMenu = buildSideMenu(cardLayout, contentPanel);
 
             JButton reloadBtn = UiTheme.button("Reload JSON", () -> {
                 try {
@@ -115,6 +157,8 @@ public class RealDataOverviewBillingTestMain {
                     updateStatusBar.run();
                     overviewRef[0].onHospitalEvent(new HospitalEvent(
                             EventType.PAYMENT_RECORDED, "Reloaded from JSON files", null));
+                    patientRef[0].refreshTable();
+                    pharmacyRef[0].refreshInventoryAndPrescriptions();
                 } catch (RuntimeException ex) {
                     JOptionPane.showMessageDialog(null, ex.getMessage(), "Reload Error", JOptionPane.ERROR_MESSAGE);
                 }
@@ -129,17 +173,90 @@ public class RealDataOverviewBillingTestMain {
             topBar.add(infoLabel, BorderLayout.WEST);
             topBar.add(reloadBtn, BorderLayout.EAST);
 
+            JPanel mainArea = new JPanel(new BorderLayout());
+            mainArea.add(topBar, BorderLayout.NORTH);
+            mainArea.add(contentPanel, BorderLayout.CENTER);
+
             JFrame frame = new JFrame("CareFlow — Real JSON Data Test");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setSize(1360, 820);
+            frame.setSize(1420, 840);
             frame.setLocationRelativeTo(null);
             frame.setLayout(new BorderLayout());
-            frame.add(topBar, BorderLayout.NORTH);
-            frame.add(overviewRef[0], BorderLayout.CENTER);
+            frame.add(sideMenu, BorderLayout.WEST);
+            frame.add(mainArea, BorderLayout.CENTER);
             frame.setVisible(true);
         });
     }
 
+    private static JPanel buildSideMenu(CardLayout cardLayout, JPanel contentPanel) {
+        JPanel sidebar = new JPanel();
+        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
+        sidebar.setBackground(Color.WHITE);
+        sidebar.setPreferredSize(new Dimension(220, 0));
+        sidebar.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 0, 1, UiTheme.BORDER),
+                new EmptyBorder(20, 14, 20, 14)));
+
+        JLabel brand = UiTheme.label("CareFlow", Font.BOLD, 20, UiTheme.TEAL);
+        brand.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel subtitle = UiTheme.label("Hospital System", Font.PLAIN, 12, UiTheme.MUTED);
+        subtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        sidebar.add(brand);
+        sidebar.add(Box.createVerticalStrut(2));
+        sidebar.add(subtitle);
+        sidebar.add(Box.createVerticalStrut(24));
+
+        Map<String, String> navItems = new LinkedHashMap<>();
+        navItems.put("OVERVIEW", "Overview & Billing");
+        navItems.put("PATIENTS", "Patients Directory");
+        navItems.put("CONSULTATIONS", "Consultations");
+        navItems.put("PHARMACY", "Pharmacy & Stock");
+
+        Map<String, JButton> buttons = new LinkedHashMap<>();
+
+        Runnable[] updateActive = new Runnable[1];
+        final String[] activeKey = {"OVERVIEW"};
+
+        updateActive[0] = () -> {
+            for (Map.Entry<String, JButton> entry : buttons.entrySet()) {
+                boolean selected = entry.getKey().equals(activeKey[0]);
+                JButton btn = entry.getValue();
+                btn.setBackground(selected ? UiTheme.TEAL_TINT : Color.WHITE);
+                btn.setForeground(selected ? UiTheme.TEAL : UiTheme.INK);
+                btn.setFont(UiTheme.font(selected ? Font.BOLD : Font.PLAIN, 13));
+            }
+        };
+
+        for (Map.Entry<String, String> item : navItems.entrySet()) {
+            String key = item.getKey();
+            JButton btn = new JButton(item.getValue());
+            btn.setHorizontalAlignment(SwingConstants.LEFT);
+            btn.setAlignmentX(Component.LEFT_ALIGNMENT);
+            btn.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
+            btn.setPreferredSize(new Dimension(190, 40));
+            btn.setFocusPainted(false);
+            btn.setBorderPainted(false);
+            btn.setOpaque(true);
+            btn.setBorder(new EmptyBorder(8, 12, 8, 12));
+            btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            btn.addActionListener(e -> {
+                activeKey[0] = key;
+                cardLayout.show(contentPanel, key);
+                updateActive[0].run();
+            });
+
+            buttons.put(key, btn);
+            sidebar.add(btn);
+            sidebar.add(Box.createVerticalStrut(6));
+        }
+
+        sidebar.add(Box.createVerticalGlue());
+        updateActive[0].run();
+        return sidebar;
+    }
+
+    @SuppressWarnings("unchecked")
     private static IHospitalFacade createRealDataFacade(
             RealJsonContext ctx, Consumer<HospitalEvent> broadcaster) {
         return (IHospitalFacade) Proxy.newProxyInstance(
@@ -152,6 +269,50 @@ public class RealDataOverviewBillingTestMain {
                         case "hashCode" -> System.identityHashCode(proxy);
                         case "equals" -> proxy == args[0];
 
+                        // --- Person 3: Patients ---
+                        case "registerPatient" -> ctx.patientService.registerPatient((Patient) args[0]);
+                        case "updatePatient" -> {
+                            ctx.patientService.updatePatient((Patient) args[0]);
+                            yield null;
+                        }
+                        case "getPatientById" -> ctx.patientService.getPatientById((String) args[0]);
+                        case "searchPatients" -> ctx.patientService.searchPatients((String) args[0]);
+                        case "getAllPatients" -> ctx.patientService.getAllPatients();
+
+                        // --- Person 3: Consultations ---
+                        case "startConsultation" -> ctx.consultationService.startConsultation((String) args[0]);
+                        case "completeConsultation" -> ctx.consultationService.completeConsultation(
+                                (String) args[0],
+                                (VitalSigns) args[1],
+                                (String) args[2],
+                                (String) args[3],
+                                (String) args[4],
+                                (List<TestRequest>) args[5],
+                                (List<PrescriptionItem>) args[6]
+                        );
+                        case "getPatientConsultations" -> ctx.consultationService.getPatientConsultations((String) args[0]);
+
+                        // --- Person 3: Pharmacy ---
+                        case "addMedication" -> ctx.pharmacyService.addMedication((Medication) args[0]);
+                        case "restockMedication" -> {
+                            ctx.pharmacyService.restockMedication((String) args[0], (Integer) args[1]);
+                            yield null;
+                        }
+                        case "getAllMedications" -> ctx.pharmacyService.getAllMedications();
+                        case "searchMedications" -> ctx.pharmacyService.searchMedications((String) args[0]);
+                        case "getLowStockMedications" -> ctx.pharmacyService.getLowStockMedications();
+                        case "getPendingPrescriptions" -> ctx.pharmacyService.getPendingPrescriptions();
+                        case "dispensePrescription" -> ctx.pharmacyService.dispensePrescription(
+                                (String) args[0], (String) args[1]);
+                        case "dispenseRemaining" -> ctx.pharmacyService.dispenseRemaining(
+                                (String) args[0], (String) args[1]);
+                        case "rejectPrescription" -> {
+                            ctx.pharmacyService.rejectPrescription((String) args[0], (String) args[1]);
+                            yield null;
+                        }
+                        case "getDispenseHistory" -> ctx.pharmacyService.getDispenseHistory();
+
+                        // --- Overview / Billing / Existing ---
                         case "getDashboardMetrics" -> {
                             LocalDate date = (args != null && args.length > 0 && args[0] instanceof LocalDate d)
                                     ? d : LocalDate.now();
@@ -172,11 +333,8 @@ public class RealDataOverviewBillingTestMain {
                             int limit = (args != null && args.length > 0 && args[0] instanceof Integer i) ? i : 10;
                             yield ctx.recentActivities(limit);
                         }
-                        case "getAllPatients" -> ctx.patientRepo.findAll();
                         case "getAllDoctors" -> ctx.allDoctors();
                         case "getAllDepartments" -> ctx.departmentRepo.findAll();
-                        case "getAllMedications" -> ctx.medicationRepo.findAll();
-                        case "getLowStockMedications" -> ctx.lowStockMedications();
                         case "getAllInvoices" -> ctx.invoiceRepo.findAll();
                         case "getUnpaidInvoices" -> ctx.unpaidInvoices();
                         case "getAllActiveQueueEntries", "getLiveQueue" -> ctx.activeQueueEntries();
@@ -237,6 +395,8 @@ public class RealDataOverviewBillingTestMain {
 
     private static final class RealJsonContext {
         private final Path dir;
+        final DefaultEventPublisher eventPublisher = new DefaultEventPublisher();
+
         UserRepository userRepo;
         PatientRepository patientRepo;
         DepartmentRepository departmentRepo;
@@ -247,6 +407,10 @@ public class RealDataOverviewBillingTestMain {
         PrescriptionRepository prescriptionRepo;
         InvoiceRepository invoiceRepo;
         ActivityLogRepository activityLogRepo;
+
+        PatientService patientService;
+        ConsultationService consultationService;
+        PharmacyService pharmacyService;
 
         RealJsonContext(Path dir) {
             this.dir = dir;
@@ -264,6 +428,11 @@ public class RealDataOverviewBillingTestMain {
             this.consultationRepo = new ConsultationRepository(dir.resolve("consultations.json"));
             this.invoiceRepo = new InvoiceRepository(dir.resolve("invoices.json"));
             this.activityLogRepo = new ActivityLogRepository(dir.resolve("activity_logs.json"));
+
+            this.patientService = new PatientService(patientRepo, eventPublisher);
+            this.consultationService = new ConsultationService(
+                    consultationRepo, appointmentRepo, patientRepo, prescriptionRepo, eventPublisher);
+            this.pharmacyService = new PharmacyService(medicationRepo, prescriptionRepo, eventPublisher);
         }
 
         String summaryBanner() {

@@ -12,8 +12,9 @@ public class Payment implements Serializable {
     private final String invoiceId;
     private final double amount;
     private final PaymentMethod method;
-    private final LocalDateTime paidAt;
+    private LocalDateTime paidAt;
     private final String recordedBy;
+    
 
     // Constructor
     public Payment(
@@ -78,4 +79,5 @@ public class Payment implements Serializable {
             );
         }
     }
+
 }

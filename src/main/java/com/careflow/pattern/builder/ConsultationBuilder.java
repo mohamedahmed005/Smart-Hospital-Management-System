@@ -1,12 +1,15 @@
 package com.careflow.pattern.builder;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
 import com.careflow.model.Appointment;
 import com.careflow.model.Consultation;
 import com.careflow.model.Prescription;
 import com.careflow.model.TestRequest;
 import com.careflow.model.VitalSigns;
-import java.util.ArrayList;
-import java.util.List;
 
 public class ConsultationBuilder {
     private Appointment appointment;
@@ -47,7 +50,9 @@ public class ConsultationBuilder {
     }
 
     public ConsultationBuilder addTestRequest(TestRequest test) {
-        this.testRequests.add(test);
+        if (test != null) {
+            this.testRequests.add(test);
+        }
         return this;
     }
 
@@ -57,6 +62,36 @@ public class ConsultationBuilder {
     }
 
     public Consultation build() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (appointment == null) {
+            throw new IllegalStateException("Appointment is required to build a consultation.");
+        }
+        if (vitalSigns != null) {
+            vitalSigns.validate();
+        }
+        if (diagnosis == null || diagnosis.isBlank()) {
+            throw new IllegalArgumentException("Diagnosis must not be empty.");
+        }
+        for (TestRequest test : testRequests) {
+            if (test != null) {
+                test.validate();
+            }
+        }
+
+        String consultationId = "CONS-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        String prescriptionId = (prescription != null) ? prescription.getPrescriptionId() : null;
+
+        return new Consultation(
+                consultationId,
+                appointment.getAppointmentId(),
+                appointment.getDoctorId(),
+                appointment.getPatientId(),
+                vitalSigns,
+                symptoms != null ? symptoms.trim() : "",
+                diagnosis.trim(),
+                clinicalNotes != null ? clinicalNotes.trim() : "",
+                new ArrayList<>(testRequests),
+                prescriptionId,
+                LocalDateTime.now()
+        );
     }
 }
