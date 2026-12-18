@@ -1,16 +1,41 @@
 package com.careflow.gui;
 
+import static com.careflow.gui.UiTheme.BACKGROUND;
+import static com.careflow.gui.UiTheme.INK;
+import static com.careflow.gui.UiTheme.MUTED;
+import static com.careflow.gui.UiTheme.RED;
+import static com.careflow.gui.UiTheme.button;
+import static com.careflow.gui.UiTheme.label;
+import static com.careflow.gui.UiTheme.money;
+import static com.careflow.gui.UiTheme.readOnlyModel;
+import static com.careflow.gui.UiTheme.secondaryButton;
+import static com.careflow.gui.UiTheme.styleField;
+import static com.careflow.gui.UiTheme.styleTable;
+import static com.careflow.gui.UiTheme.tableCard;
+
+import com.careflow.exception.HospitalException;
+import com.careflow.exception.ValidationException;
+import com.careflow.model.DispenseRecord;
+import com.careflow.model.Medication;
+import com.careflow.model.Prescription;
+import com.careflow.model.PrescriptionItem;
+import com.careflow.model.User;
+import com.careflow.pattern.facade.IHospitalFacade;
+import com.careflow.pattern.observer.EventType;
+import com.careflow.pattern.observer.HospitalEvent;
+import com.careflow.pattern.observer.HospitalEventListener;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.util.EnumSet;
 import java.util.List;
-import java.util.UUID;
-
+import java.util.Set;
+import java.util.function.Consumer;
+import java.util.stream.Collectors;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JSplitPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
@@ -18,269 +43,295 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 
-import com.careflow.model.DispenseRecord;
-import com.careflow.model.Medication;
-import com.careflow.model.Person;
-import com.careflow.model.Prescription;
-import com.careflow.pattern.facade.IHospitalFacade;
-import com.careflow.pattern.observer.HospitalEvent;
-import com.careflow.pattern.observer.HospitalEventListener;
-
 public class PharmacyInventoryPanel extends JPanel implements HospitalEventListener {
+    private static final int STATUS_COLUMN = 6;
+    private static final int PRESCRIPTION_STATUS_COLUMN = 3;
+    private static final Set<EventType> REFRESH_EVENTS = EnumSet.of(
+            EventType.PRESCRIPTION_CREATED, EventType.PRESCRIPTION_DISPENSED,
+            EventType.PRESCRIPTION_PARTIALLY_DISPENSED, EventType.PRESCRIPTION_REJECTED, EventType.LOW_STOCK_ALERT);
+
     private final IHospitalFacade facade;
     private String searchQuery;
 
-    private final JTextField searchField;
-    private final DefaultTableModel medModel;
-    private final JTable medTable;
-
-    private final DefaultTableModel rxModel;
-    private final JTable rxTable;
-    private final JLabel statusLabel;
+    private final JTextField searchField = UiTheme.textField("", 18, "Search by name or category");
+    private final DefaultTableModel inventoryModel = readOnlyModel(
+            "ID", "Name", "Category", "Stock", "Reorder Level", "Unit Price", "Status");
+    private final DefaultTableModel prescriptionModel = readOnlyModel(
+            "Prescription", "Patient", "Doctor", "Status", "Items (dispensed/prescribed)");
+    private final JTable inventoryTable = new JTable(inventoryModel);
+    private final JTable prescriptionTable = new JTable(prescriptionModel);
+    private final JLabel statusLabel = label(" ", Font.PLAIN, 12, MUTED);
 
     public PharmacyInventoryPanel(IHospitalFacade facade) {
         this.facade = facade;
         this.searchQuery = "";
-
-        setLayout(new BorderLayout(14, 14));
-        setBackground(UiTheme.BACKGROUND);
-        setBorder(new EmptyBorder(18, 18, 18, 18));
-
-        // Initialize tables and models first so lambdas can reference them safely
-        medModel = UiTheme.readOnlyModel("Med ID", "Name", "Stock", "Unit Price", "Status");
-        medTable = new JTable(medModel);
-        medTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        UiTheme.styleTable(medTable);
-        medTable.getColumnModel().getColumn(4).setCellRenderer(new UiTheme.StatusRenderer());
-
-        rxModel = UiTheme.readOnlyModel("Rx ID", "Patient ID", "Items", "Status");
-        rxTable = new JTable(rxModel);
-        rxTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        UiTheme.styleTable(rxTable);
-        rxTable.getColumnModel().getColumn(3).setCellRenderer(new UiTheme.StatusRenderer());
-
-        // Top bar card
-        JPanel topCard = new UiTheme.Card(UiTheme.GREEN);
-        JPanel topRow = new JPanel(new BorderLayout(12, 0));
-        topRow.setOpaque(false);
-
-        JPanel searchGroup = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-        searchGroup.setOpaque(false);
-        searchField = UiTheme.textField("", 20, "Search medication by ID or name");
-        searchField.addActionListener(e -> onSearchMedication(searchField.getText()));
-        searchGroup.add(UiTheme.label("Pharmacy & Inventory", Font.BOLD, 16, UiTheme.INK));
-        searchGroup.add(searchField);
-        searchGroup.add(UiTheme.button("Search", () -> onSearchMedication(searchField.getText())));
-        searchGroup.add(UiTheme.secondaryButton("Refresh", this::refreshInventoryAndPrescriptions));
-
-        JPanel invActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        invActions.setOpaque(false);
-        invActions.add(UiTheme.button("+ Add Medication", this::onAddMedication));
-        invActions.add(UiTheme.secondaryButton("Restock Selected", () -> {
-            String medId = getSelectedId(medTable, medModel);
-            if (medId == null) {
-                JOptionPane.showMessageDialog(this, "Select a medication first.");
-                return;
-            }
-            String input = JOptionPane.showInputDialog(this, "Quantity to add for " + medId + ":", "20");
-            if (input != null && !input.isBlank()) {
-                try {
-                    onAddStock(medId, Integer.parseInt(input.trim()));
-                } catch (NumberFormatException ex) {
-                    JOptionPane.showMessageDialog(this, "Invalid quantity.", "Error", JOptionPane.ERROR_MESSAGE);
-                }
-            }
-        }));
-
-        topRow.add(searchGroup, BorderLayout.WEST);
-        topRow.add(invActions, BorderLayout.EAST);
-        topCard.add(topRow, BorderLayout.CENTER);
-        add(topCard, BorderLayout.NORTH);
-
-        // Cards
-        JPanel medCard = UiTheme.tableCard(UiTheme.label("Medications", Font.BOLD, 14, UiTheme.INK), medTable);
-        JPanel rxCard = UiTheme.tableCard(UiTheme.label("Pending Prescriptions", Font.BOLD, 14, UiTheme.INK), rxTable);
-
-        JPanel rxActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
-        rxActions.setOpaque(false);
-        rxActions.add(UiTheme.button("Dispense", () -> {
-            String rxId = getSelectedId(rxTable, rxModel);
-            if (rxId != null) onDispensePrescription(rxId);
-        }));
-        rxActions.add(UiTheme.secondaryButton("Dispense Remaining", () -> {
-            String rxId = getSelectedId(rxTable, rxModel);
-            if (rxId != null) onDispenseRemaining(rxId);
-        }));
-        rxActions.add(UiTheme.secondaryButton("Reject", () -> {
-            String rxId = getSelectedId(rxTable, rxModel);
-            if (rxId == null) return;
-            String reason = JOptionPane.showInputDialog(this, "Rejection reason for " + rxId + ":");
-            if (reason != null && !reason.isBlank()) {
-                onRejectPrescription(rxId, reason);
-            }
-        }));
-        rxCard.add(rxActions, BorderLayout.SOUTH);
-
-        JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, medCard, rxCard);
-        split.setResizeWeight(0.55);
-        split.setBorder(null);
-        split.setOpaque(false);
-        add(split, BorderLayout.CENTER);
-
-        statusLabel = UiTheme.label(" ", Font.PLAIN, 12, UiTheme.MUTED);
-        add(statusLabel, BorderLayout.SOUTH);
-
-        SwingUtilities.invokeLater(this::refreshInventoryAndPrescriptions);
-    }
-
-    private String getSelectedId(JTable table, DefaultTableModel model) {
-        int viewRow = table.getSelectedRow();
-        if (viewRow < 0) return null;
-        int modelRow = table.convertRowIndexToModel(viewRow);
-        Object val = model.getValueAt(modelRow, 0);
-        return val != null ? val.toString() : null;
-    }
-
-    private String currentPharmacistId() {
-        try {
-            return facade.getCurrentUser().map(Person::getId).orElse("PHARM-01");
-        } catch (RuntimeException ex) {
-            return "PHARM-01";
-        }
+        buildLayout();
+        refreshInventoryAndPrescriptions();
     }
 
     public void refreshInventoryAndPrescriptions() {
         try {
-            List<Medication> meds = (searchQuery == null || searchQuery.isBlank())
+            List<Medication> medications = searchQuery.isBlank()
                     ? facade.getAllMedications()
                     : facade.searchMedications(searchQuery);
-            medModel.setRowCount(0);
-            if (meds != null) {
-                for (Medication m : meds) {
-                    if (m == null) continue;
-                    medModel.addRow(new Object[]{
-                            m.getMedicationId(),
-                            m.getName(),
-                            m.getStockQuantity(),
-                            UiTheme.money(m.getUnitPrice()),
-                            m.getStockStatus()
-                    });
-                }
+            inventoryModel.setRowCount(0);
+            for (Medication med : medications) {
+                inventoryModel.addRow(new Object[]{med.getMedicationId(), med.getName(), med.getCategory(),
+                        med.getStockQuantity(), med.getReorderLevel(), money(med.getUnitPrice()),
+                        med.getStockStatus()});
             }
-
-            List<Prescription> pending = facade.getPendingPrescriptions();
-            rxModel.setRowCount(0);
-            if (pending != null) {
-                for (Prescription rx : pending) {
-                    if (rx == null) continue;
-                    rxModel.addRow(new Object[]{
-                            rx.getPrescriptionId(),
-                            rx.getPatientId(),
-                            rx.getItems().size(),
-                            rx.getStatus()
-                    });
-                }
+            prescriptionModel.setRowCount(0);
+            for (Prescription prescription : facade.getPendingPrescriptions()) {
+                prescriptionModel.addRow(new Object[]{prescription.getPrescriptionId(), prescription.getPatientId(),
+                        prescription.getDoctorId(), prescription.getStatus(), describeItems(prescription)});
             }
-
-            statusLabel.setForeground(UiTheme.MUTED);
-            statusLabel.setText("Medications: " + medModel.getRowCount()
-                    + " | Pending Rx: " + rxModel.getRowCount());
-        } catch (RuntimeException ex) {
-            statusLabel.setForeground(UiTheme.RED);
-            statusLabel.setText("Refresh error: " + ex.getMessage());
+            setStatus(medications.size() + " medications, " + prescriptionModel.getRowCount()
+                    + " prescriptions awaiting dispensing", false);
+        } catch (RuntimeException e) {
+            setStatus("Could not load pharmacy data: " + e.getMessage(), true);
         }
     }
 
     public void onSearchMedication(String query) {
-        this.searchQuery = query != null ? query.trim() : "";
+        searchQuery = query == null ? "" : query.trim();
         refreshInventoryAndPrescriptions();
     }
 
     public void onAddMedication() {
-        JTextField nameField = UiTheme.textField("", 16, "Medication name");
-        JTextField categoryField = UiTheme.textField("General", 16, "Category");
-        JTextField stockField = UiTheme.textField("50", 16, "Initial stock");
-        JTextField reorderField = UiTheme.textField("10", 16, "Reorder level");
-        JTextField priceField = UiTheme.textField("25.0", 16, "Unit price (EGP)");
-
-        JPanel form = new JPanel(new GridLayout(0, 2, 8, 8));
-        form.add(UiTheme.label("Name:", Font.BOLD, 12, UiTheme.INK));
+        JTextField nameField = new JTextField();
+        JTextField categoryField = new JTextField();
+        JTextField stockField = new JTextField("0");
+        JTextField reorderField = new JTextField("10");
+        JTextField priceField = new JTextField("0.00");
+        JPanel form = new JPanel(new GridLayout(0, 2, 6, 6));
+        form.add(new JLabel("Name"));
         form.add(nameField);
-        form.add(UiTheme.label("Category:", Font.BOLD, 12, UiTheme.INK));
+        form.add(new JLabel("Category"));
         form.add(categoryField);
-        form.add(UiTheme.label("Initial Stock:", Font.BOLD, 12, UiTheme.INK));
+        form.add(new JLabel("Initial stock"));
         form.add(stockField);
-        form.add(UiTheme.label("Reorder Level:", Font.BOLD, 12, UiTheme.INK));
+        form.add(new JLabel("Reorder level"));
         form.add(reorderField);
-        form.add(UiTheme.label("Unit Price (EGP):", Font.BOLD, 12, UiTheme.INK));
+        form.add(new JLabel("Unit price"));
         form.add(priceField);
-
-        int res = JOptionPane.showConfirmDialog(
-                this, form, "Add Medication", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
-        if (res != JOptionPane.OK_OPTION) return;
-
-        try {
-            String id = "MED-" + UUID.randomUUID().toString().substring(0, 6).toUpperCase();
-            Medication med = new Medication(
-                    id,
-                    nameField.getText().trim(),
-                    categoryField.getText().trim(),
-                    Integer.parseInt(stockField.getText().trim()),
-                    Integer.parseInt(reorderField.getText().trim()),
-                    Double.parseDouble(priceField.getText().trim())
-            );
-            facade.addMedication(med);
-            refreshInventoryAndPrescriptions();
-        } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this, "Error adding medication: " + ex.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
+        if (JOptionPane.showConfirmDialog(this, form, "Add Medication",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) {
+            return;
         }
+        runAction(() -> {
+            Medication medication = new Medication(nextMedicationId(), nameField.getText().trim(),
+                    categoryField.getText().trim(), parseInt(stockField.getText(), "Initial stock"),
+                    parseInt(reorderField.getText(), "Reorder level"), parseDouble(priceField.getText(), "Unit price"));
+            facade.addMedication(medication);
+            refreshInventoryAndPrescriptions();
+            setStatus("Added " + medication.getName() + " (" + medication.getMedicationId() + ")", false);
+        });
     }
 
     public void onAddStock(String medicationId, int qty) {
-        try {
+        runAction(() -> {
             facade.restockMedication(medicationId, qty);
             refreshInventoryAndPrescriptions();
-        } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this, "Restock failed: " + ex.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
-        }
+            setStatus("Added " + qty + " units to " + medicationId, false);
+        });
     }
 
     public void onDispensePrescription(String prescriptionId) {
-        try {
+        runAction(() -> {
             List<DispenseRecord> records = facade.dispensePrescription(prescriptionId, currentPharmacistId());
             refreshInventoryAndPrescriptions();
-            JOptionPane.showMessageDialog(this, "Dispensed " + records.size() + " item(s) for " + prescriptionId);
-        } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this, "Dispense failed: " + ex.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
-        }
+            setStatus(summarize(records), false);
+        });
     }
 
     public void onDispenseRemaining(String prescriptionId) {
-        try {
+        runAction(() -> {
             List<DispenseRecord> records = facade.dispenseRemaining(prescriptionId, currentPharmacistId());
             refreshInventoryAndPrescriptions();
-            JOptionPane.showMessageDialog(this, "Dispensed remaining (" + records.size() + " item(s)) for " + prescriptionId);
-        } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this, "Dispense remaining failed: " + ex.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
-        }
+            setStatus(summarize(records), false);
+        });
     }
 
     public void onRejectPrescription(String prescriptionId, String reason) {
-        try {
+        runAction(() -> {
             facade.rejectPrescription(prescriptionId, reason);
             refreshInventoryAndPrescriptions();
-        } catch (RuntimeException ex) {
-            JOptionPane.showMessageDialog(this, "Reject failed: " + ex.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
-        }
+            setStatus("Prescription " + prescriptionId + " rejected", false);
+        });
     }
 
     @Override
     public void onHospitalEvent(HospitalEvent event) {
-        SwingUtilities.invokeLater(this::refreshInventoryAndPrescriptions);
+        if (!REFRESH_EVENTS.contains(event.getEventType())) {
+            return;
+        }
+        SwingUtilities.invokeLater(() -> {
+            refreshInventoryAndPrescriptions();
+            if (event.getEventType() == EventType.LOW_STOCK_ALERT) {
+                setStatus("Low stock alert: " + event.getMessage(), true);
+            }
+        });
+    }
+
+    private void buildLayout() {
+        setLayout(new BorderLayout(16, 16));
+        setBackground(BACKGROUND);
+        setBorder(new EmptyBorder(24, 26, 16, 26));
+
+        JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        actions.setOpaque(false);
+        actions.add(searchField);
+        actions.add(secondaryButton("Search", () -> onSearchMedication(searchField.getText())));
+        actions.add(secondaryButton("Clear", () -> {
+            searchField.setText("");
+            onSearchMedication("");
+        }));
+        actions.add(button("+ Add Medication", this::onAddMedication));
+        actions.add(secondaryButton("Add Stock", this::promptAddStock));
+
+        JPanel header = new JPanel(new BorderLayout());
+        header.setOpaque(false);
+        header.add(label("Pharmacy & Inventory", Font.BOLD, 28, INK), BorderLayout.WEST);
+        header.add(actions, BorderLayout.EAST);
+        add(header, BorderLayout.NORTH);
+
+        styleField(searchField);
+        styleTable(inventoryTable);
+        styleTable(prescriptionTable);
+        inventoryTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        prescriptionTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        inventoryTable.getColumnModel().getColumn(STATUS_COLUMN).setCellRenderer(new UiTheme.StatusRenderer());
+        prescriptionTable.getColumnModel().getColumn(PRESCRIPTION_STATUS_COLUMN)
+                .setCellRenderer(new UiTheme.StatusRenderer());
+
+        JPanel inventoryCard = tableCard(label("Medication inventory", Font.BOLD, 15, INK), inventoryTable);
+
+        JPanel prescriptionCard = tableCard(
+                label("Prescriptions awaiting dispensing", Font.BOLD, 15, INK), prescriptionTable);
+        JPanel prescriptionButtons = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        prescriptionButtons.setOpaque(false);
+        prescriptionButtons.add(button("Dispense", () -> withSelectedPrescription(this::onDispensePrescription)));
+        prescriptionButtons.add(secondaryButton("Dispense Remaining",
+                () -> withSelectedPrescription(this::onDispenseRemaining)));
+        prescriptionButtons.add(secondaryButton("Reject", () -> withSelectedPrescription(this::promptReject)));
+        prescriptionCard.add(prescriptionButtons, BorderLayout.SOUTH);
+
+        JPanel center = new JPanel(new GridLayout(2, 1, 0, 16));
+        center.setOpaque(false);
+        center.add(inventoryCard);
+        center.add(prescriptionCard);
+        add(center, BorderLayout.CENTER);
+        add(statusLabel, BorderLayout.SOUTH);
+    }
+
+    private void promptAddStock() {
+        String medicationId = selectedValue(inventoryTable);
+        if (medicationId == null) {
+            showError("Select a medication first.");
+            return;
+        }
+        String input = JOptionPane.showInputDialog(this, "Quantity to add to " + medicationId + ":",
+                "Add Stock", JOptionPane.PLAIN_MESSAGE);
+        if (input == null) {
+            return;
+        }
+        runAction(() -> onAddStock(medicationId, parseInt(input, "Quantity")));
+    }
+
+    private void promptReject(String prescriptionId) {
+        String reason = JOptionPane.showInputDialog(this, "Reason for rejecting " + prescriptionId + ":",
+                "Reject Prescription", JOptionPane.PLAIN_MESSAGE);
+        if (reason != null) {
+            onRejectPrescription(prescriptionId, reason);
+        }
+    }
+
+    private void withSelectedPrescription(Consumer<String> action) {
+        String prescriptionId = selectedValue(prescriptionTable);
+        if (prescriptionId == null) {
+            showError("Select a prescription first.");
+            return;
+        }
+        action.accept(prescriptionId);
+    }
+
+    private String currentPharmacistId() {
+        return facade.getCurrentUser().map(User::getId).orElse(null);
+    }
+
+    private String describeItems(Prescription prescription) {
+        return prescription.getItems().stream()
+                .map(this::describeItem)
+                .collect(Collectors.joining(", "));
+    }
+
+    private String describeItem(PrescriptionItem item) {
+        return medicationLabel(item) + " " + item.getDispensedQty() + "/" + item.getPrescribedQty();
+    }
+
+    private String medicationLabel(PrescriptionItem item) {
+        return facade.getAllMedications().stream()
+                .filter(med -> med.getMedicationId().equals(item.getMedicationId()))
+                .map(Medication::getName)
+                .findFirst()
+                .orElse(String.valueOf(item.getMedicationId()));
+    }
+
+    private String summarize(List<DispenseRecord> records) {
+        return records.stream().map(DispenseRecord::formatSummary).collect(Collectors.joining(" | "));
+    }
+
+    private String nextMedicationId() {
+        int next = facade.getAllMedications().size() + 1;
+        while (true) {
+            String candidate = String.format("MED-%03d", next);
+            boolean taken = facade.getAllMedications().stream()
+                    .anyMatch(med -> med.getMedicationId().equals(candidate));
+            if (!taken) {
+                return candidate;
+            }
+            next++;
+        }
+    }
+
+    private int parseInt(String text, String fieldName) {
+        try {
+            return Integer.parseInt(text.trim());
+        } catch (NumberFormatException e) {
+            throw new ValidationException(fieldName, fieldName + " must be a whole number.");
+        }
+    }
+
+    private double parseDouble(String text, String fieldName) {
+        try {
+            return Double.parseDouble(text.trim());
+        } catch (NumberFormatException e) {
+            throw new ValidationException(fieldName, fieldName + " must be a number.");
+        }
+    }
+
+    private String selectedValue(JTable table) {
+        int row = table.getSelectedRow();
+        return row < 0 ? null : String.valueOf(table.getValueAt(row, 0));
+    }
+
+    private void runAction(Runnable action) {
+        try {
+            action.run();
+        } catch (HospitalException e) {
+            showError(e.getMessage());
+        } catch (RuntimeException e) {
+            showError("Unexpected error: " + e.getMessage());
+        }
+    }
+
+    private void showError(String message) {
+        setStatus(message, true);
+        JOptionPane.showMessageDialog(this, message, "Pharmacy", JOptionPane.ERROR_MESSAGE);
+    }
+
+    private void setStatus(String message, boolean error) {
+        statusLabel.setForeground(error ? RED : MUTED);
+        statusLabel.setText(message);
     }
 }

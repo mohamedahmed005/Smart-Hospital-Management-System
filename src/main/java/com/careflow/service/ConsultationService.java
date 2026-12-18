@@ -1,11 +1,9 @@
 package com.careflow.service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-
+import com.careflow.exception.InvalidStateTransitionException;
+import com.careflow.exception.ValidationException;
 import com.careflow.model.Appointment;
+import com.careflow.model.AppointmentStatus;
 import com.careflow.model.Consultation;
 import com.careflow.model.Patient;
 import com.careflow.model.Prescription;
@@ -16,8 +14,12 @@ import com.careflow.pattern.builder.ConsultationBuilder;
 import com.careflow.pattern.observer.EventType;
 import com.careflow.pattern.observer.HospitalEvent;
 import com.careflow.pattern.observer.HospitalEventPublisher;
-import com.careflow.repository.ConsultationRepository;
 import com.careflow.repository.Repository;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class ConsultationService {
     private final Repository<Consultation, String> consultationRepo;
@@ -39,110 +41,105 @@ public class ConsultationService {
     }
 
     public Appointment startConsultation(String appointmentId) {
-        if (appointmentId == null || appointmentId.isBlank()) {
-            throw new IllegalArgumentException("Appointment ID must not be empty.");
-        }
-        Appointment appointment = appointmentRepo.findById(appointmentId)
-                .orElseThrow(() -> new IllegalArgumentException("Appointment not found: " + appointmentId));
-
+        Appointment appointment = findAppointment(appointmentId);
         appointment.startConsultation();
         appointmentRepo.save(appointment);
+        eventPublisher.notifyListeners(new HospitalEvent(EventType.CONSULTATION_STARTED,
+                "Consultation started for appointment " + appointmentId, appointment));
         return appointment;
     }
 
     public Consultation completeConsultation(String appointmentId, VitalSigns vitals, String symptoms,
                                              String diagnosis, String notes, List<TestRequest> tests,
                                              List<PrescriptionItem> rxItems) {
-        if (appointmentId == null || appointmentId.isBlank()) {
-            throw new IllegalArgumentException("Appointment ID must not be empty.");
+        Appointment appointment = findAppointment(appointmentId);
+        if (appointment.getStatus() != AppointmentStatus.IN_PROGRESS) {
+            throw new InvalidStateTransitionException(String.valueOf(appointment.getStatus()),
+                    "complete consultation");
         }
-        Appointment appointment = appointmentRepo.findById(appointmentId)
-                .orElseThrow(() -> new IllegalArgumentException("Appointment not found: " + appointmentId));
-
+        if (getConsultationByAppointment(appointmentId).isPresent()) {
+            throw new ValidationException("appointmentId",
+                    "A consultation already exists for appointment " + appointmentId + ".");
+        }
         Patient patient = patientRepo.findById(appointment.getPatientId())
-                .orElseThrow(() -> new IllegalArgumentException("Patient not found: " + appointment.getPatientId()));
+                .orElseThrow(() -> new ValidationException("patientId",
+                        "Patient not found: " + appointment.getPatientId()));
 
+        Prescription prescription = buildPrescription(appointment, rxItems);
         ConsultationBuilder builder = new ConsultationBuilder()
                 .forAppointment(appointment)
                 .withVitals(vitals)
                 .withSymptoms(symptoms)
-                .withDiagnosis(diagnosis)
-                .withClinicalNotes(notes);
-
-        if (tests != null) {
-            for (TestRequest test : tests) {
-                if (test != null) {
-                    builder.addTestRequest(test);
-                }
-            }
+                .withDiagnosis(diagnosis);
+        if (notes != null && !notes.isBlank()) {
+            builder.withClinicalNotes(notes);
         }
-
-        Prescription prescription = null;
-        if (rxItems != null && !rxItems.isEmpty()) {
-            String rxId = "RX-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-            prescription = new Prescription(rxId, null, appointment.getPatientId(), appointment.getDoctorId());
-            for (PrescriptionItem item : rxItems) {
-                if (item != null) {
-                    prescription.addItem(item);
-                }
-            }
+        if (tests != null) {
+            tests.forEach(builder::addTestRequest);
+        }
+        if (prescription != null) {
             builder.withPrescription(prescription);
         }
-
         Consultation consultation = builder.build();
-        consultationRepo.save(consultation);
 
+        appointment.complete();
         if (prescription != null) {
             prescriptionRepo.save(prescription);
         }
-
-        if (patient.getMedicalRecord() != null) {
-            patient.getMedicalRecord().addConsultation(consultation);
-            patientRepo.save(patient);
+        try {
+            consultationRepo.save(consultation);
+        } catch (RuntimeException e) {
+            if (prescription != null) {
+                prescriptionRepo.deleteById(prescription.getPrescriptionId());
+            }
+            throw e;
         }
-
-        appointment.complete();
         appointmentRepo.save(appointment);
+        patient.getMedicalRecord().addConsultation(consultation, prescription);
+        patientRepo.save(patient);
 
-        if (eventPublisher != null) {
-            eventPublisher.notifyListeners(new HospitalEvent(
-                    EventType.CONSULTATION_COMPLETED,
-                    "Completed consultation " + consultation.getConsultationId(),
-                    consultation
-            ));
+        if (prescription != null) {
+            eventPublisher.notifyListeners(new HospitalEvent(EventType.PRESCRIPTION_CREATED,
+                    "Prescription " + prescription.getPrescriptionId() + " created", prescription));
         }
-
+        eventPublisher.notifyListeners(new HospitalEvent(EventType.CONSULTATION_COMPLETED,
+                "Consultation " + consultation.getConsultationId() + " completed", consultation));
         return consultation;
     }
 
     public List<Consultation> getPatientConsultations(String patientId) {
-        if (consultationRepo instanceof ConsultationRepository repo) {
-            return repo.findByPatientId(patientId);
-        }
-        List<Consultation> result = new ArrayList<>();
         if (patientId == null || patientId.isBlank()) {
-            return result;
+            return new ArrayList<>();
         }
-        for (Consultation c : consultationRepo.findAll()) {
-            if (c != null && patientId.equals(c.getPatientId())) {
-                result.add(c);
-            }
-        }
-        return result;
+        return consultationRepo.findAll().stream()
+                .filter(consultation -> patientId.equals(consultation.getPatientId()))
+                .sorted(Comparator.comparing(Consultation::getCompletedAt,
+                        Comparator.nullsLast(Comparator.reverseOrder())))
+                .collect(Collectors.toList());
     }
 
     public Optional<Consultation> getConsultationByAppointment(String appointmentId) {
-        if (consultationRepo instanceof ConsultationRepository repo) {
-            return repo.findByAppointmentId(appointmentId);
+        return consultationRepo.findAll().stream()
+                .filter(consultation -> appointmentId != null && appointmentId.equals(consultation.getAppointmentId()))
+                .findFirst();
+    }
+
+    private Prescription buildPrescription(Appointment appointment, List<PrescriptionItem> rxItems) {
+        if (rxItems == null || rxItems.isEmpty()) {
+            return null;
         }
-        if (appointmentId == null || appointmentId.isBlank()) {
-            return Optional.empty();
+        Prescription prescription = new Prescription(ConsultationBuilder.prescriptionIdFor(appointment),
+                ConsultationBuilder.consultationIdFor(appointment), appointment.getPatientId(),
+                appointment.getDoctorId());
+        for (PrescriptionItem item : rxItems) {
+            prescription.addItem(item);
         }
-        for (Consultation c : consultationRepo.findAll()) {
-            if (c != null && appointmentId.equals(c.getAppointmentId())) {
-                return Optional.of(c);
-            }
-        }
-        return Optional.empty();
+        return prescription;
+    }
+
+    private Appointment findAppointment(String appointmentId) {
+        return appointmentRepo.findById(appointmentId)
+                .orElseThrow(() -> new ValidationException("appointmentId",
+                        "Appointment not found: " + appointmentId));
     }
 }

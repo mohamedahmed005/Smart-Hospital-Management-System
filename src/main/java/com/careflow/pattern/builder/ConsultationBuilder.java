@@ -1,15 +1,14 @@
 package com.careflow.pattern.builder;
 
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
-
+import com.careflow.exception.ValidationException;
 import com.careflow.model.Appointment;
 import com.careflow.model.Consultation;
 import com.careflow.model.Prescription;
 import com.careflow.model.TestRequest;
 import com.careflow.model.VitalSigns;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ConsultationBuilder {
     private Appointment appointment;
@@ -50,9 +49,7 @@ public class ConsultationBuilder {
     }
 
     public ConsultationBuilder addTestRequest(TestRequest test) {
-        if (test != null) {
-            this.testRequests.add(test);
-        }
+        this.testRequests.add(test);
         return this;
     }
 
@@ -61,37 +58,45 @@ public class ConsultationBuilder {
         return this;
     }
 
+    public static String consultationIdFor(Appointment appointment) {
+        return "CONS-" + suffixOf(appointment);
+    }
+
+    public static String prescriptionIdFor(Appointment appointment) {
+        return "RX-" + suffixOf(appointment);
+    }
+
     public Consultation build() {
         if (appointment == null) {
-            throw new IllegalStateException("Appointment is required to build a consultation.");
+            throw new ValidationException("appointment", "A consultation must be linked to an appointment.");
         }
-        if (vitalSigns != null) {
-            vitalSigns.validate();
+        if (vitalSigns == null) {
+            throw new ValidationException("vitalSigns", "Vital signs are required.");
+        }
+        vitalSigns.validate();
+        if (symptoms == null || symptoms.isBlank()) {
+            throw new ValidationException("symptoms", "Symptoms are required.");
         }
         if (diagnosis == null || diagnosis.isBlank()) {
-            throw new IllegalArgumentException("Diagnosis must not be empty.");
+            throw new ValidationException("diagnosis", "Diagnosis is required.");
         }
         for (TestRequest test : testRequests) {
-            if (test != null) {
-                test.validate();
+            if (test == null) {
+                throw new ValidationException("testRequest", "Test request cannot be null.");
             }
+            test.validate();
         }
+        return new Consultation(consultationIdFor(appointment), appointment.getAppointmentId(),
+                appointment.getDoctorId(), appointment.getPatientId(), vitalSigns, symptoms.trim(),
+                diagnosis.trim(), clinicalNotes == null ? "" : clinicalNotes.trim(),
+                new ArrayList<>(testRequests), prescription == null ? null : prescription.getPrescriptionId(),
+                LocalDateTime.now());
+    }
 
-        String consultationId = "CONS-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
-        String prescriptionId = (prescription != null) ? prescription.getPrescriptionId() : null;
-
-        return new Consultation(
-                consultationId,
-                appointment.getAppointmentId(),
-                appointment.getDoctorId(),
-                appointment.getPatientId(),
-                vitalSigns,
-                symptoms != null ? symptoms.trim() : "",
-                diagnosis.trim(),
-                clinicalNotes != null ? clinicalNotes.trim() : "",
-                new ArrayList<>(testRequests),
-                prescriptionId,
-                LocalDateTime.now()
-        );
+    private static String suffixOf(Appointment appointment) {
+        if (appointment == null || appointment.getAppointmentId() == null) {
+            throw new ValidationException("appointment", "Appointment is required.");
+        }
+        return appointment.getAppointmentId().replaceFirst("^APT-", "");
     }
 }

@@ -1,190 +1,300 @@
+
 package com.careflow.service;
 
-import com.careflow.model.DispenseRecord;
 import com.careflow.model.Medication;
 import com.careflow.model.Prescription;
 import com.careflow.model.PrescriptionItem;
+import com.careflow.model.DispenseRecord;
 import com.careflow.model.PrescriptionStatus;
 import com.careflow.model.StockStatus;
-import com.careflow.pattern.observer.EventType;
+
+import com.careflow.repository.Repository;
+import com.careflow.exception.InsufficientStockException;
+
 import com.careflow.pattern.observer.HospitalEvent;
 import com.careflow.pattern.observer.HospitalEventPublisher;
-import com.careflow.repository.Repository;
+import com.careflow.pattern.observer.EventType;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 import java.util.UUID;
 
 public class PharmacyService {
-    private final Repository<Medication, String> medicationRepo;
-    private final Repository<Prescription, String> prescriptionRepo;
-    private final List<DispenseRecord> dispenseRecords;
-    private final HospitalEventPublisher eventPublisher;
 
-    public PharmacyService(Repository<Medication, String> medicationRepo,
-                           Repository<Prescription, String> prescriptionRepo,
-                           HospitalEventPublisher eventPublisher) {
+    private Repository<Medication, String> medicationRepo;
+    private Repository<Prescription, String> prescriptionRepo;
+    private List<DispenseRecord> dispenseRecords;
+    private HospitalEventPublisher eventPublisher;
+
+    public PharmacyService(
+            Repository<Medication, String> medicationRepo,
+            Repository<Prescription, String> prescriptionRepo,
+            HospitalEventPublisher eventPublisher) {
+
+        if (medicationRepo == null || prescriptionRepo == null
+                || eventPublisher == null) {
+            throw new IllegalArgumentException(
+                    "Service dependencies cannot be null.");
+        }
+
         this.medicationRepo = medicationRepo;
         this.prescriptionRepo = prescriptionRepo;
-        this.dispenseRecords = new ArrayList<>();
         this.eventPublisher = eventPublisher;
+        this.dispenseRecords = new ArrayList<>();
     }
 
     public Medication addMedication(Medication med) {
-        if (med == null || med.getMedicationId() == null || med.getMedicationId().isBlank()) {
-            throw new IllegalArgumentException("Medication and its ID must not be null or blank.");
+
+        if (med == null) {
+            throw new IllegalArgumentException(
+                    "Medication cannot be null.");
         }
-        if (medicationRepo.findById(med.getMedicationId()).isPresent()) {
-            throw new IllegalArgumentException("Medication already exists: " + med.getMedicationId());
-        }
+
         medicationRepo.save(med);
+        publishLowStockAlert(med);
+
         return med;
     }
 
-    public synchronized void restockMedication(String medicationId, int qty) {
-        if (medicationId == null || medicationId.isBlank()) {
-            throw new IllegalArgumentException("Medication ID must not be empty.");
+    public void restockMedication(String medicationId, int qty) {
+
+        if (medicationId == null || medicationId.isBlank() || qty <= 0) {
+            throw new IllegalArgumentException(
+                    "Invalid medication ID or quantity.");
         }
-        Medication med = medicationRepo.findById(medicationId)
-                .orElseThrow(() -> new IllegalArgumentException("Medication not found: " + medicationId));
-        med.restock(qty);
-        medicationRepo.save(med);
+
+        Medication medication = medicationRepo.findById(medicationId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Medication not found: " + medicationId));
+
+        medication.restock(qty);
+        medicationRepo.save(medication);
+
+        publishLowStockAlert(medication);
     }
 
     public List<Medication> getAllMedications() {
-        return medicationRepo.findAll();
+        return new ArrayList<>(medicationRepo.findAll());
     }
 
     public List<Medication> searchMedications(String query) {
-        List<Medication> all = medicationRepo.findAll();
+
         if (query == null || query.isBlank()) {
-            return new ArrayList<>(all);
+            throw new IllegalArgumentException(
+                    "Search query cannot be empty.");
         }
-        String needle = query.trim().toLowerCase(Locale.ROOT);
-        List<Medication> matches = new ArrayList<>();
-        for (Medication med : all) {
-            if (med == null) continue;
-            boolean matchId = med.getMedicationId() != null && med.getMedicationId().toLowerCase(Locale.ROOT).contains(needle);
-            boolean matchName = med.getName() != null && med.getName().toLowerCase(Locale.ROOT).contains(needle);
-            if (matchId || matchName) {
-                matches.add(med);
+
+        String keyword = query.trim().toLowerCase();
+        List<Medication> result = new ArrayList<>();
+
+        for (Medication med : medicationRepo.findAll()) {
+            if (med.getName().toLowerCase().contains(keyword)) {
+                result.add(med);
             }
         }
-        return matches;
+
+        return result;
     }
 
     public List<Medication> getLowStockMedications() {
+
         List<Medication> result = new ArrayList<>();
-        List<Medication> all = medicationRepo.findAll();
-        if (all != null) {
-            for (Medication med : all) {
-                if (med != null && med.getStockStatus() != StockStatus.IN_STOCK) {
-                    result.add(med);
-                }
+
+        for (Medication med : medicationRepo.findAll()) {
+            if (med.getStockStatus() == StockStatus.LOW_STOCK
+                    || med.getStockStatus() == StockStatus.OUT_OF_STOCK) {
+                result.add(med);
             }
         }
+
         return result;
     }
 
     public List<Prescription> getPendingPrescriptions() {
-        List<Prescription> pending = new ArrayList<>();
-        for (Prescription rx : prescriptionRepo.findAll()) {
-            if (rx != null && (rx.getStatus() == PrescriptionStatus.PENDING
-                    || rx.getStatus() == PrescriptionStatus.PARTIALLY_DISPENSED)) {
-                pending.add(rx);
+
+        List<Prescription> result = new ArrayList<>();
+
+        for (Prescription prescription : prescriptionRepo.findAll()) {
+            if (prescription.getStatus() == PrescriptionStatus.PENDING) {
+                result.add(prescription);
             }
         }
-        return pending;
+
+        return result;
     }
 
-    public synchronized List<DispenseRecord> dispensePrescription(String prescriptionId, String pharmacistId) {
-        return dispenseInternal(prescriptionId, pharmacistId);
+    public List<DispenseRecord> dispensePrescription(
+            String prescriptionId, String pharmacistId) {
+
+        Prescription prescription = findPrescription(prescriptionId);
+        validatePharmacistId(pharmacistId);
+
+        if (prescription.getStatus() != PrescriptionStatus.PENDING) {
+            throw new IllegalStateException(
+                    "Only pending prescriptions can be dispensed initially.");
+        }
+
+        return dispenseItems(prescription, pharmacistId);
     }
 
-    public synchronized List<DispenseRecord> dispenseRemaining(String prescriptionId, String pharmacistId) {
-        return dispenseInternal(prescriptionId, pharmacistId);
+    public List<DispenseRecord> dispenseRemaining(
+            String prescriptionId, String pharmacistId) {
+
+        Prescription prescription = findPrescription(prescriptionId);
+        validatePharmacistId(pharmacistId);
+
+        if (prescription.getStatus()
+                != PrescriptionStatus.PARTIALLY_DISPENSED) {
+            throw new IllegalStateException(
+                    "Prescription has no remaining partial dispensing.");
+        }
+
+        return dispenseItems(prescription, pharmacistId);
     }
 
-    private List<DispenseRecord> dispenseInternal(String prescriptionId, String pharmacistId) {
-        if (prescriptionId == null || prescriptionId.isBlank()) {
-            throw new IllegalArgumentException("Prescription ID must not be empty.");
-        }
-        Prescription rx = prescriptionRepo.findById(prescriptionId)
-                .orElseThrow(() -> new IllegalArgumentException("Prescription not found: " + prescriptionId));
+    private List<DispenseRecord> dispenseItems(
+            Prescription prescription, String pharmacistId) {
 
-        if (rx.getStatus() == PrescriptionStatus.REJECTED) {
-            throw new IllegalStateException("Cannot dispense a rejected prescription.");
-        }
-        if (rx.isFullyDispensed()) {
-            throw new IllegalStateException("Prescription is already fully dispensed.");
-        }
+        List<PrescriptionItem> pendingItems = new ArrayList<>();
 
-        List<DispenseRecord> createdRecords = new ArrayList<>();
-        for (PrescriptionItem item : rx.getItems()) {
-            if (item == null || item.getRemainingQty() <= 0) {
+        // Check all required stock before changing anything.
+        for (PrescriptionItem item : prescription.getItems()) {
+
+            int remainingQty = item.getRemainingQty();
+
+            if (remainingQty <= 0) {
                 continue;
             }
-            Medication med = medicationRepo.findById(item.getMedicationId())
-                    .orElseThrow(() -> new IllegalArgumentException("Medication not found: " + item.getMedicationId()));
 
-            int available = med.getStockQuantity();
-            int toDispense = Math.min(item.getRemainingQty(), available);
-            if (toDispense <= 0) {
-                continue;
+            Medication medication = medicationRepo.findById(
+                    item.getMedicationId())
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "Medication not found: " + item.getMedicationId()));
+
+            if (!medication.hasSufficientStock(remainingQty)) {
+                throw new InsufficientStockException(
+                        medication.getName(),
+                        remainingQty,
+                        medication.getStockQuantity());
             }
 
-            med.deductStock(toDispense);
-            medicationRepo.save(med);
-            item.recordDispensed(toDispense);
+            pendingItems.add(item);
+        }
 
-            String dispenseId = "DSP-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        if (pendingItems.isEmpty()) {
+            throw new IllegalStateException(
+                    "Prescription has no remaining items to dispense.");
+        }
+
+        List<DispenseRecord> newRecords = new ArrayList<>();
+
+        for (PrescriptionItem item : pendingItems) {
+
+            int qty = item.getRemainingQty();
+
+            Medication medication = medicationRepo.findById(
+                    item.getMedicationId()).orElseThrow();
+
+            medication.deductStock(qty);
+            medicationRepo.save(medication);
+
+            item.recordDispensed(qty);
+
             DispenseRecord record = new DispenseRecord(
-                    dispenseId,
-                    rx.getPrescriptionId(),
+                    UUID.randomUUID().toString(),
+                    prescription.getPrescriptionId(),
                     pharmacistId,
-                    med.getMedicationId(),
-                    toDispense,
+                    item.getMedicationId(),
+                    qty,
                     LocalDateTime.now()
             );
+
+            newRecords.add(record);
             dispenseRecords.add(record);
-            createdRecords.add(record);
 
-            if (eventPublisher != null && med.getStockStatus() != StockStatus.IN_STOCK) {
-                eventPublisher.notifyListeners(new HospitalEvent(
-                        EventType.LOW_STOCK_ALERT,
-                        "Low stock for " + med.getName() + " (" + med.getStockQuantity() + " left)",
-                        med
-                ));
-            }
+            publishLowStockAlert(medication);
         }
 
-        rx.updateFulfillmentStatus();
-        prescriptionRepo.save(rx);
+        prescription.updateFulfillmentStatus();
+        prescriptionRepo.save(prescription);
 
-        if (eventPublisher != null && !createdRecords.isEmpty()) {
-            eventPublisher.notifyListeners(new HospitalEvent(
-                    EventType.PRESCRIPTION_DISPENSED,
-                    "Dispensed " + createdRecords.size() + " item(s) for " + rx.getPrescriptionId(),
-                    rx
-            ));
-        }
+        EventType eventType =
+                prescription.getStatus() == PrescriptionStatus.DISPENSED
+                ? EventType.PRESCRIPTION_DISPENSED
+                : EventType.PRESCRIPTION_PARTIALLY_DISPENSED;
 
-        return createdRecords;
+        publishEvent(
+                eventType,
+                "Prescription dispensing updated.",
+                prescription
+        );
+
+        return newRecords;
     }
 
     public void rejectPrescription(String prescriptionId, String reason) {
-        if (prescriptionId == null || prescriptionId.isBlank()) {
-            throw new IllegalArgumentException("Prescription ID must not be empty.");
+
+        if (reason == null || reason.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Rejection reason cannot be empty.");
         }
-        Prescription rx = prescriptionRepo.findById(prescriptionId)
-                .orElseThrow(() -> new IllegalArgumentException("Prescription not found: " + prescriptionId));
-        rx.reject(reason);
-        prescriptionRepo.save(rx);
+
+        Prescription prescription = findPrescription(prescriptionId);
+
+        prescription.reject(reason);
+        prescriptionRepo.save(prescription);
+
+        publishEvent(
+                EventType.PRESCRIPTION_REJECTED,
+                "Prescription rejected: " + reason,
+                prescription
+        );
     }
 
     public List<DispenseRecord> getDispenseHistory() {
-        return Collections.unmodifiableList(new ArrayList<>(dispenseRecords));
+        return new ArrayList<>(dispenseRecords);
+    }
+
+    private Prescription findPrescription(String prescriptionId) {
+
+        if (prescriptionId == null || prescriptionId.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Prescription ID cannot be empty.");
+        }
+
+        return prescriptionRepo.findById(prescriptionId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Prescription not found: " + prescriptionId));
+    }
+
+    private void validatePharmacistId(String pharmacistId) {
+
+        if (pharmacistId == null || pharmacistId.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Pharmacist ID cannot be empty.");
+        }
+    }
+
+    private void publishLowStockAlert(Medication medication) {
+
+        if (medication.getStockStatus() == StockStatus.LOW_STOCK
+                || medication.getStockStatus() == StockStatus.OUT_OF_STOCK) {
+
+            publishEvent(
+                    EventType.LOW_STOCK_ALERT,
+                    "Low stock alert: " + medication.getName(),
+                    medication
+            );
+        }
+    }
+
+    private void publishEvent(
+            EventType type, String message, Object payload) {
+
+        HospitalEvent event = new HospitalEvent(
+                type, message, payload, LocalDateTime.now());
+
+        eventPublisher.notifyListeners(event);
     }
 }

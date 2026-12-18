@@ -2,8 +2,9 @@ package com.careflow.model;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
+
+import com.careflow.exception.ValidationException;
 
 public class MedicalRecord implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -11,47 +12,64 @@ public class MedicalRecord implements Serializable {
     private String recordId;
     private String patientId;
     private List<String> consultationIds;
+    private List<String> diagnoses;
+    private List<Prescription> prescriptions;
 
     public MedicalRecord(String recordId, String patientId) {
         this.recordId = recordId;
         this.patientId = patientId;
         this.consultationIds = new ArrayList<>();
+        this.diagnoses = new ArrayList<>();
+        this.prescriptions = new ArrayList<>();
     }
 
-    public String getRecordId() {
-        return recordId;
-    }
+    public String getRecordId(){
+         return recordId;
+         }
 
     public String getPatientId() {
-        return patientId;
-    }
+         return patientId;
+         }
 
     public List<String> getConsultationIds() {
-        if (consultationIds == null) {
-            consultationIds = new ArrayList<>();
-        }
-        return Collections.unmodifiableList(consultationIds);
+        return consultationIds == null ? new ArrayList<>() : new ArrayList<>(consultationIds);
     }
 
     public void addConsultation(Consultation consultation) {
-        if (consultation == null || consultation.getConsultationId() == null || consultation.getConsultationId().isBlank()) {
-            throw new IllegalArgumentException("Consultation and its ID must not be null or blank.");
+        addConsultation(consultation, null);
+    }
+
+    public void addConsultation(Consultation consultation, Prescription prescription) {
+        if (consultation == null) {
+            throw new ValidationException("consultation", "Consultation cannot be null.");
         }
-        if (consultationIds == null) {
-            consultationIds = new ArrayList<>();
+        if (patientId != null && !patientId.equals(consultation.getPatientId())) {
+            throw new ValidationException("consultation", "Consultation belongs to a different patient.");
         }
-        if (!consultationIds.contains(consultation.getConsultationId())) {
-            consultationIds.add(consultation.getConsultationId());
+        ensureLists();
+        if (consultationIds.contains(consultation.getConsultationId())) {
+            return;
+        }
+        consultationIds.add(consultation.getConsultationId());
+        if (consultation.getDiagnosis() != null && !consultation.getDiagnosis().isBlank()) {
+            diagnoses.add(consultation.getDiagnosis());
+        }
+        if (prescription != null) {
+            prescriptions.add(prescription);
         }
     }
 
     public List<String> getPastDiagnoses() {
-        // Consultations are stored by ID only; resolve diagnoses via ConsultationService.
-        return Collections.emptyList();
+        return diagnoses == null ? new ArrayList<>() : new ArrayList<>(diagnoses);
     }
 
     public List<Prescription> getPastPrescriptions() {
-        // Prescriptions are stored by ID only; resolve prescriptions via ConsultationService / PrescriptionRepository.
-        return Collections.emptyList();
+        return prescriptions == null ? new ArrayList<>() : new ArrayList<>(prescriptions);
+    }
+
+    private void ensureLists() {
+        if (consultationIds == null) consultationIds = new ArrayList<>();
+        if (diagnoses == null) diagnoses = new ArrayList<>();
+        if (prescriptions == null) prescriptions = new ArrayList<>();
     }
 }

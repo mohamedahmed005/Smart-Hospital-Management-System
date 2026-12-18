@@ -1,27 +1,32 @@
 package com.careflow.model;
-
 import java.io.Serializable;
 
 public class PrescriptionItem implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String medicationId;
-    private Medication medication; // For deserializing legacy/seed JSON that embeds medication object
     private String dosage;
     private String frequency;
     private String duration;
     private String instructions;
     private int prescribedQty;
     private int dispensedQty;
+    private double unitPrice;
 
-    public PrescriptionItem(String medicationId, String dosage, String frequency, String duration,
-                            String instructions, int prescribedQty) {
-        if (medicationId == null || medicationId.isBlank()) {
-            throw new IllegalArgumentException("Medication ID must not be empty.");
+    public PrescriptionItem(String medicationId, String dosage,
+                            String frequency, String duration,
+                            String instructions, int prescribedQty,
+                            double unitPrice) {
+
+        if (medicationId == null || medicationId.isBlank()
+                || dosage == null || dosage.isBlank()
+                || frequency == null || frequency.isBlank()
+                || duration == null || duration.isBlank()
+                || prescribedQty <= 0 || unitPrice < 0){
+
+            throw new IllegalArgumentException("Invalid prescription item information");
         }
-        if (prescribedQty <= 0) {
-            throw new IllegalArgumentException("Prescribed quantity must be greater than zero.");
-        }
+
         this.medicationId = medicationId;
         this.dosage = dosage;
         this.frequency = frequency;
@@ -29,65 +34,26 @@ public class PrescriptionItem implements Serializable {
         this.instructions = instructions;
         this.prescribedQty = prescribedQty;
         this.dispensedQty = 0;
+        this.unitPrice = unitPrice;
     }
 
-    public String getMedicationId() {
-        if (medicationId != null && !medicationId.isBlank()) {
-            return medicationId;
-        }
-        return medication != null ? medication.getMedicationId() : null;
+    public int getRemainingQty(){
+        return prescribedQty -dispensedQty;
     }
 
-    public String getDosage() {
-        return dosage;
-    }
 
-    public String getFrequency() {
-        return frequency;
-    }
+    public void recordDispensed(int qty){
 
-    public String getDuration() {
-        return duration;
-    }
-
-    public String getInstructions() {
-        return instructions;
-    }
-
-    public int getPrescribedQty() {
-        return prescribedQty;
-    }
-
-    public int getDispensedQty() {
-        return dispensedQty;
-    }
-
-    public int getRemainingQty() {
-        return Math.max(0, prescribedQty - dispensedQty);
-    }
-
-    public void recordDispensed(int qty) {
         if (qty <= 0) {
-            throw new IllegalArgumentException("Dispensed quantity must be greater than zero.");
+            throw new IllegalArgumentException("Dispensed quantity must be positive.");
         }
-        if (qty > getRemainingQty()) {
-            throw new IllegalArgumentException(
-                    "Cannot dispense " + qty + " units; only " + getRemainingQty() + " remaining.");
+        if (qty > getRemainingQty()){
+            throw new IllegalArgumentException("Dispensed quantity exceeds remaining quantity");
         }
-        this.dispensedQty += qty;
+        dispensedQty +=qty;
     }
 
-    public double getDispensedCost() {
-        if (medication != null) {
-            return dispensedQty * medication.getUnitPrice();
-        }
-        return 0.0;
-    }
-
-    public double getDispensedCost(double unitPrice) {
-        if (unitPrice < 0) {
-            throw new IllegalArgumentException("Unit price cannot be negative.");
-        }
-        return dispensedQty * unitPrice;
+    public double getDispensedCost(){
+        return dispensedQty *unitPrice;
     }
 }

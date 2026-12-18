@@ -2,8 +2,6 @@ package com.careflow.model;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Consultation implements Serializable {
@@ -32,62 +30,34 @@ public class Consultation implements Serializable {
         this.symptoms = symptoms;
         this.diagnosis = diagnosis;
         this.clinicalNotes = clinicalNotes;
-        this.testRequests = testRequests != null ? new ArrayList<>(testRequests) : new ArrayList<>();
+        this.testRequests = testRequests;
         this.prescriptionId = prescriptionId;
         this.completedAt = completedAt;
     }
 
-    public String getConsultationId() {
-        return consultationId;
-    }
+    public String getConsultationId() { return consultationId; }
 
-    public boolean hasPrescription() {
-        return prescriptionId != null && !prescriptionId.isBlank();
-    }
+    public boolean hasPrescription() { return prescriptionId != null; }
 
-    public String getAppointmentId() {
-        return appointmentId;
-    }
+    public String getAppointmentId() { return appointmentId; }
 
-    public String getDoctorId() {
-        return doctorId;
-    }
+    public String getDoctorId() { return doctorId; }
 
-    public String getPatientId() {
-        return patientId;
-    }
+    public String getPatientId() { return patientId; }
 
-    public VitalSigns getVitalSigns() {
-        return vitalSigns;
-    }
+    public String getPrescriptionId() { return prescriptionId; }
 
-    public String getSymptoms() {
-        return symptoms;
-    }
+    public VitalSigns getVitalSigns() { return vitalSigns; }
 
-    public String getDiagnosis() {
-        return diagnosis;
-    }
+    public String getSymptoms() { return symptoms; }
 
-    public String getClinicalNotes() {
-        return clinicalNotes;
-    }
+    public String getDiagnosis() { return diagnosis; }
 
-    public String getPrescriptionId() {
-        return prescriptionId;
-    }
+    public String getClinicalNotes() { return clinicalNotes; }
 
-    public LocalDateTime getCompletedAt() {
-        return completedAt;
-    }
+    public LocalDateTime getCompletedAt() { return completedAt; }
 
-    public void setCompletedAt(LocalDateTime completedAt) {
-        this.completedAt = completedAt;
-    }
-
-    public List<TestRequest> getTestRequests() {
-        return testRequests != null ? Collections.unmodifiableList(testRequests) : Collections.emptyList();
-    }
+    public List<TestRequest> getTestRequests() { return testRequests; }
 
     public double getTotalTestFees() {
         double total = 0.0;

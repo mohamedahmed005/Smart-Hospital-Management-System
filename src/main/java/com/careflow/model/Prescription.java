@@ -1,12 +1,13 @@
+
 package com.careflow.model;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Prescription implements Serializable {
+
     private static final long serialVersionUID = 1L;
 
     private String prescriptionId;
@@ -18,7 +19,16 @@ public class Prescription implements Serializable {
     private LocalDateTime createdAt;
     private String rejectionReason;
 
-    public Prescription(String prescriptionId, String consultationId, String patientId, String doctorId) {
+    public Prescription(String prescriptionId, String consultationId,
+                        String patientId, String doctorId){
+
+        if (prescriptionId == null || prescriptionId.isBlank()
+                || consultationId == null || consultationId.isBlank()
+                || patientId == null || patientId.isBlank()
+                || doctorId == null || doctorId.isBlank())
+                {
+            throw new IllegalArgumentException("Invalid prescription information");
+        }
         this.prescriptionId = prescriptionId;
         this.consultationId = consultationId;
         this.patientId = patientId;
@@ -28,114 +38,83 @@ public class Prescription implements Serializable {
         this.createdAt = LocalDateTime.now();
     }
 
-    public String getPrescriptionId() {
+    public String getPrescriptionId(){
         return prescriptionId;
     }
 
-    public String getConsultationId() {
-        return consultationId;
-    }
-
-    public String getPatientId() {
-        return patientId;
-    }
-
-    public String getDoctorId() {
-        return doctorId;
-    }
-
-    public List<PrescriptionItem> getItems() {
-        if (items == null) {
-            items = new ArrayList<>();
-        }
-        return Collections.unmodifiableList(items);
-    }
-
-    public PrescriptionStatus getStatus() {
-        return status;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public String getRejectionReason() {
-        return rejectionReason;
-    }
-
-    public void addItem(PrescriptionItem item) {
+    public void addItem(PrescriptionItem item){
         if (item == null) {
-            throw new IllegalArgumentException("Prescription item must not be null.");
+            throw new IllegalArgumentException("Item cannot be null");
         }
-        if (status == PrescriptionStatus.REJECTED || status == PrescriptionStatus.DISPENSED) {
-            throw new IllegalStateException("Cannot add items to a " + status + " prescription.");
+
+        if (status != PrescriptionStatus.PENDING){
+            throw new IllegalStateException("Cannot add items to a non-pending prescription");
         }
-        if (items == null) {
-            items = new ArrayList<>();
-        }
-        items.add(item);
-        updateFulfillmentStatus();
+       items.add(item);
     }
 
-    public boolean isFullyDispensed() {
-        if (items == null || items.isEmpty()) {
-            return false;
-        }
-        for (PrescriptionItem item : items) {
-            if (item != null && item.getRemainingQty() > 0) {
-                return false;
-            }
-        }
-        return true;
+    //reusability
+    public boolean isFullyDispensed(){
+
+    if (items.isEmpty()) {
+        return false;
     }
 
-    public boolean hasPendingItems() {
-        if (items == null || items.isEmpty()) {
-            return false;
+    return !hasPendingItems();
+    }
+
+    //added
+    private boolean hasDispensedItems(){
+    for (PrescriptionItem item : items) {
+        if (item.getRemainingQty() < item.getQuantity()) {
+            return true;
         }
-        for (PrescriptionItem item : items) {
-            if (item != null && item.getRemainingQty() > 0) {
+    }
+    return false;
+    }
+
+    public boolean hasPendingItems(){
+        for (PrescriptionItem item : items){
+            if (item.getRemainingQty() > 0){
                 return true;
             }
         }
         return false;
     }
+public void updateFulfillmentStatus(){
 
-    public void updateFulfillmentStatus() {
-        if (status == PrescriptionStatus.REJECTED) {
-            return;
-        }
-        if (items == null || items.isEmpty()) {
-            this.status = PrescriptionStatus.PENDING;
-            return;
-        }
-
-        if (isFullyDispensed()) {
-            this.status = PrescriptionStatus.DISPENSED;
-            return;
-        }
-
-        boolean anyDispensed = false;
-        for (PrescriptionItem item : items) {
-            if (item != null && item.getDispensedQty() > 0) {
-                anyDispensed = true;
-                break;
-            }
-        }
-
-        this.status = anyDispensed
-                ? PrescriptionStatus.PARTIALLY_DISPENSED
-                : PrescriptionStatus.PENDING;
+    if (status == PrescriptionStatus.REJECTED) {
+        throw new IllegalStateException(
+                "Cannot update a rejected prescription."
+        );
     }
 
-    public void reject(String reason) {
-        if (status == PrescriptionStatus.DISPENSED) {
-            throw new IllegalStateException("Cannot reject an already dispensed prescription.");
-        }
+    if (isFullyDispensed()) {
+        status = PrescriptionStatus.DISPENSED;
+    }
+    else if (hasDispensedItems()) {
+        status =PrescriptionStatus.PARTIALLY_DISPENSED;
+    }
+    else {
+        status =PrescriptionStatus.PENDING;
+    }
+    }
+
+    public void reject(String reason){
         if (reason == null || reason.isBlank()) {
-            throw new IllegalArgumentException("Rejection reason must not be empty.");
+            throw new IllegalArgumentException(
+                    "Rejection reason cannot be empty."
+            );
         }
-        this.status = PrescriptionStatus.REJECTED;
-        this.rejectionReason = reason.trim();
+
+        if (status == PrescriptionStatus.DISPENSED
+                || status == PrescriptionStatus.REJECTED) {
+            throw new IllegalStateException(
+                    "Cannot reject this prescription."
+            );
+        }
+
+        this.rejectionReason =reason;
+        this.status =PrescriptionStatus.REJECTED;
     }
 }
