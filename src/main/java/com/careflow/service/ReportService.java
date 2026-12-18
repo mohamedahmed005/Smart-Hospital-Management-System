@@ -64,14 +64,13 @@ public class ReportService {
                 }
 
                 AppointmentStatus status = appt.getStatus();
-                if (status == AppointmentStatus.BOOKED) {
-                    awaitingCheckIn++;
-                } else if (status == AppointmentStatus.CHECKED_IN || status == AppointmentStatus.IN_PROGRESS) {
-                    activeInDay++;
-                } else if (status == AppointmentStatus.COMPLETED) {
-                    completedCount++;
-                } else if (status == AppointmentStatus.CANCELLED || status == AppointmentStatus.NO_SHOW) {
-                    cancelledCount++;
+                if (null != status) switch (status) {
+                    case BOOKED -> awaitingCheckIn++;
+                    case CHECKED_IN, IN_PROGRESS -> activeInDay++;
+                    case COMPLETED -> completedCount++;
+                    case CANCELLED, NO_SHOW -> cancelledCount++;
+                    default -> {
+                    }
                 }
             }
         }

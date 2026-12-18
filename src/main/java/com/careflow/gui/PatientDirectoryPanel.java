@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.HeadlessException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
@@ -219,7 +220,7 @@ public class PatientDirectoryPanel extends JPanel {
             facade.updatePatient(existing);
             refreshTable();
             showFeedback("Updated patient " + patientId + ".", false);
-        } catch (Exception ex) {
+        } catch (HeadlessException ex) {
             showFeedback("Update error: " + ex.getMessage(), true);
         }
     }
@@ -254,7 +255,7 @@ public class PatientDirectoryPanel extends JPanel {
             area.setForeground(UiTheme.INK);
             JOptionPane.showMessageDialog(
                     this, new JScrollPane(area), "Medical History — " + patientId, JOptionPane.INFORMATION_MESSAGE);
-        } catch (Exception ex) {
+        } catch (HeadlessException ex) {
             showFeedback("Error loading history: " + ex.getMessage(), true);
         }
     }

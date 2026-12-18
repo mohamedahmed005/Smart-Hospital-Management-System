@@ -5,6 +5,7 @@ import com.careflow.model.UserRole;
 import com.careflow.pattern.facade.IHospitalFacade;
 import com.careflow.pattern.observer.HospitalEventListener;
 import com.careflow.pattern.observer.HospitalEventPublisher;
+
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -12,9 +13,11 @@ import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.lang.reflect.InvocationTargetException;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -200,7 +203,7 @@ public class MainDashboardFrame extends JFrame {
                 panel = (JPanel) clazz.getConstructor().newInstance();
             }
             registerModule(key, label, panel);
-        } catch (Exception ignored) {
+        } catch (ClassNotFoundException | IllegalAccessException | IllegalArgumentException | InstantiationException | NoSuchMethodException | InvocationTargetException ignored) {
         }
     }
 

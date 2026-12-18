@@ -9,16 +9,16 @@ import java.util.List;
 public class Consultation implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    private String consultationId;
-    private String appointmentId;
-    private String doctorId;
-    private String patientId;
-    private VitalSigns vitalSigns;
-    private String symptoms;
-    private String diagnosis;
-    private String clinicalNotes;
-    private List<TestRequest> testRequests;
-    private String prescriptionId;
+    private final String consultationId;
+    private final String appointmentId;
+    private final String doctorId;
+    private final String patientId;
+    private final VitalSigns vitalSigns;
+    private final String symptoms;
+    private final String diagnosis;
+    private final String clinicalNotes;
+    private final List<TestRequest> testRequests;
+    private final String prescriptionId;
     private LocalDateTime completedAt;
 
     public Consultation(String consultationId, String appointmentId, String doctorId, String patientId,

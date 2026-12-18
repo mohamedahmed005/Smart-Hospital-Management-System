@@ -24,7 +24,6 @@ import javax.swing.table.DefaultTableModel;
 import com.careflow.model.Doctor;
 import com.careflow.model.Patient;
 import com.careflow.model.QueueEntry;
-import com.careflow.model.QueueStatus;
 import com.careflow.pattern.facade.IHospitalFacade;
 import com.careflow.pattern.observer.HospitalEvent;
 import com.careflow.pattern.observer.HospitalEventListener;
@@ -228,15 +227,17 @@ public class LiveQueuePanel extends JPanel implements HospitalEventListener {
 
                     long waitMin = q.getWaitTimeMinutes();
                     totalWait += waitMin;
-                    if (q.getStatus() == QueueStatus.WAITING) {
-                        waiting++;
-                        if (firstWaitingRow < 0) {
-                            firstWaitingRow = queueModel.getRowCount();
+                    if (null != q.getStatus()) switch (q.getStatus()) {
+                        case WAITING -> {
+                            waiting++;
+                            if (firstWaitingRow < 0) {
+                                firstWaitingRow = queueModel.getRowCount();
+                            }
                         }
-                    } else if (q.getStatus() == QueueStatus.CALLED) {
-                        called++;
-                    } else if (q.getStatus() == QueueStatus.IN_CONSULTATION) {
-                        inConsult++;
+                        case CALLED -> called++;
+                        case IN_CONSULTATION -> inConsult++;
+                        default -> {
+                        }
                     }
 
                     queueModel.addRow(new Object[]{

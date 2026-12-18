@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.HeadlessException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -222,7 +223,7 @@ public class ConsultationPanel extends JPanel {
             List<Consultation> history = facade.getPatientConsultations(patient.getId());
             renderPatientSummaryAndHistory(patient, history);
             JOptionPane.showMessageDialog(this, "Consultation started for " + appointmentId);
-        } catch (Exception ex) {
+        } catch (HeadlessException ex) {
             showValidationError("Could not start consultation: " + ex.getMessage());
         }
     }
@@ -252,7 +253,7 @@ public class ConsultationPanel extends JPanel {
             test.validate();
             pendingTests.add(test);
             testsListModel.addElement(test.getTestName() + " — " + UiTheme.money(test.getFee()));
-        } catch (Exception ex) {
+        } catch (NumberFormatException ex) {
             showValidationError("Invalid test request: " + ex.getMessage());
         }
     }
@@ -296,7 +297,7 @@ public class ConsultationPanel extends JPanel {
             );
             pendingRxItems.add(item);
             rxListModel.addElement(item.getMedicationId() + " (" + item.getDosage() + ") x" + item.getPrescribedQty());
-        } catch (Exception ex) {
+        } catch (NumberFormatException ex) {
             showValidationError("Invalid prescription item: " + ex.getMessage());
         }
     }
@@ -338,7 +339,7 @@ public class ConsultationPanel extends JPanel {
             activeAppointmentId = null;
 
             JOptionPane.showMessageDialog(this, "Consultation completed: " + completed.getConsultationId());
-        } catch (Exception ex) {
+        } catch (HeadlessException | NumberFormatException ex) {
             showValidationError("Could not complete visit: " + ex.getMessage());
         }
     }

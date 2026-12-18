@@ -1,11 +1,13 @@
 package com.careflow;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
 
 import com.careflow.gui.LoginFrame;
 import com.careflow.pattern.facade.HospitalSystemFacade;
@@ -41,7 +43,7 @@ public class CareFlowApp {
         SwingUtilities.invokeLater(() -> {
             try {
                 UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-            } catch (Exception ignored) {
+            } catch (ClassNotFoundException | IllegalAccessException | InstantiationException | UnsupportedLookAndFeelException ignored) {
             }
 
             try {
@@ -95,8 +97,7 @@ public class CareFlowApp {
 
                 LoginFrame loginFrame = new LoginFrame(proxyFacade, eventPublisher);
                 loginFrame.display();
-            } catch (Exception ex) {
-                ex.printStackTrace();
+            } catch (IOException ex) {
                 JOptionPane.showMessageDialog(
                         null,
                         "Failed to start CareFlow:\n" + ex.getMessage(),
