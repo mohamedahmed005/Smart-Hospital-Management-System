@@ -99,17 +99,17 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 - [done] `Pharmacist`: getAllowedPermissions
 - [done] `Accountant`: getAllowedPermissions
 - [done] `Patient`: getAge, addAllergy, matchesSearch
-- [ ] `PatientRepository`: findByPhone, searchByKeyword
-- [ ] `UserRepository`: findByUsername, findDoctorsByDepartment, findAllDoctors
-- [ ] `DepartmentRepository`: findByName
-- [ ] `AuthService`: login, hasRole, hasPermission, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions
-- [ ] `DoctorDepartmentService`: addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors
-- [ ] `LoginFrame`: display, onLoginSubmit, showLoginError, openMainDashboard
-- [ ] `MainDashboardFrame`: configureRoleBasedNavigation, navigateToModule, onLogout, showNotification
+- [done] `PatientRepository`: findByPhone, searchByKeyword
+- [done] `UserRepository`: findByUsername, findDoctorsByDepartment, findAllDoctors
+- [done] `DepartmentRepository`: findByName
+- [done] `AuthService`: login, hasRole, hasPermission, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions
+- [done] `DoctorDepartmentService`: addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors
+- [done] `LoginFrame`: display, onLoginSubmit, showLoginError, openMainDashboard
+- [done] `MainDashboardFrame`: configureRoleBasedNavigation, navigateToModule, onLogout, showNotification
 - [ ] `DoctorDepartmentPanel`: refreshDepartmentsAndDoctors, onAddDepartment, onUpdateDepartment, onAddDoctor, onEditDoctor, onDeactivateDoctor, onConfigureWorkingSchedule, onManageUsersAndPermissions
 - [ ] `CareFlowApp`: main
-- [ ] `HospitalSystemFacade`: login, logout, getCurrentUser, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions, addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors
-- [ ] `HospitalAccessProxy`: login, logout, getCurrentUser, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions, addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors, verifyRole, verifyPermission
+- [done] `HospitalSystemFacade`: login, logout, getCurrentUser, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions, addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors
+- [done] `HospitalAccessProxy`: login, logout, getCurrentUser, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions, addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors, verifyRole, verifyPermission
 - [ ] Tests: AccessProxySecurityTest, PersistenceRollbackTest
 
 ### Person 2: Appointments and live queue
