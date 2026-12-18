@@ -1,40 +1,44 @@
 package com.careflow.pattern.state;
 
+import java.time.LocalDateTime;
+
 import com.careflow.model.Appointment;
 import com.careflow.model.AppointmentStatus;
-import java.time.LocalDateTime;
 
 public class BookedState implements AppointmentState {
     private static final long serialVersionUID = 1L;
 
     @Override
     public void checkIn(Appointment appointment) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        appointment.setState(new CheckedInState());
     }
 
     @Override
     public void start(Appointment appointment) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        throw new IllegalStateException("Cannot start consultation before patient checks in.");
     }
 
     @Override
     public void complete(Appointment appointment) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        throw new IllegalStateException("Cannot complete a booked appointment that has not started.");
     }
 
     @Override
     public void cancel(Appointment appointment) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        appointment.setState(new CancelledState());
     }
 
     @Override
     public void markNoShow(Appointment appointment) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        appointment.setState(new NoShowState());
     }
 
     @Override
     public void reschedule(Appointment appointment, LocalDateTime newDateTime) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (newDateTime == null) {
+            throw new IllegalArgumentException("New appointment date and time must not be null.");
+        }
+        appointment.setDateTime(newDateTime);
     }
 
     @Override

@@ -1,9 +1,12 @@
 package com.careflow.repository;
 
-import com.careflow.model.QueueEntry;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
+import com.careflow.model.QueueEntry;
+import com.careflow.model.QueueStatus;
 
 public class QueueRepository extends FileRepository<QueueEntry, String> {
     public QueueRepository(Path filePath) {
@@ -15,15 +18,41 @@ public class QueueRepository extends FileRepository<QueueEntry, String> {
         return entity.getTokenNumber();
     }
 
+    private static boolean isActive(QueueEntry entry) {
+        if (entry == null || entry.getStatus() == null) {
+            return false;
+        }
+        QueueStatus s = entry.getStatus();
+        return s == QueueStatus.WAITING || s == QueueStatus.CALLED || s == QueueStatus.IN_CONSULTATION;
+    }
+
     public List<QueueEntry> findActiveByDoctor(String doctorId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        List<QueueEntry> result = new ArrayList<>();
+        if (doctorId == null || doctorId.isBlank()) {
+            return result;
+        }
+        for (QueueEntry entry : findAll()) {
+            if (isActive(entry) && doctorId.equals(entry.getDoctorId())) {
+                result.add(entry);
+            }
+        }
+        return result;
     }
 
     public List<QueueEntry> findAllActive() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        List<QueueEntry> result = new ArrayList<>();
+        for (QueueEntry entry : findAll()) {
+            if (isActive(entry)) {
+                result.add(entry);
+            }
+        }
+        return result;
     }
 
     public Optional<QueueEntry> findByToken(String token) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (token == null || token.isBlank()) {
+            return Optional.empty();
+        }
+        return findById(token);
     }
 }

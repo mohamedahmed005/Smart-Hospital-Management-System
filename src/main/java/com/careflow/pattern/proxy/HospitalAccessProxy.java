@@ -45,256 +45,283 @@ public class HospitalAccessProxy implements IHospitalFacade {
     }
 
     private void verifyRole(Set<UserRole> allowedRoles) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (!authService.hasRole(allowedRoles)) {
+            throw new SecurityException("Access denied: insufficient role.");
+        }
     }
 
     private void verifyPermission(Permission permission) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (!authService.hasPermission(permission)) {
+            throw new SecurityException("Access denied: missing permission " + permission);
+        }
     }
 
     @Override
     public User login(String username, String password) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.login(username, password);
     }
 
     @Override
     public void logout() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        realFacade.logout();
     }
 
     @Override
     public Optional<User> getCurrentUser() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.getCurrentUser();
     }
 
     @Override
     public void createUser(User user) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_USERS);
+        realFacade.createUser(user);
     }
 
     @Override
     public void updateUser(User user) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_USERS);
+        realFacade.updateUser(user);
     }
 
     @Override
     public void deactivateUser(String userId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_USERS);
+        realFacade.deactivateUser(userId);
     }
 
     @Override
     public List<User> getAllUsers() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_USERS);
+        return realFacade.getAllUsers();
     }
 
     @Override
     public void updateUserPermissions(String userId, Set<Permission> permissions) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_USERS);
+        realFacade.updateUserPermissions(userId, permissions);
     }
 
     @Override
     public Patient registerPatient(Patient patient) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_PATIENTS);
+        return realFacade.registerPatient(patient);
     }
 
     @Override
     public void updatePatient(Patient patient) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_PATIENTS);
+        realFacade.updatePatient(patient);
     }
 
     @Override
     public Patient getPatientById(String patientId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.getPatientById(patientId);
     }
 
     @Override
     public List<Patient> searchPatients(String query) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.searchPatients(query);
     }
 
     @Override
     public List<Patient> getAllPatients() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.getAllPatients();
     }
 
     @Override
     public Department addDepartment(Department dept) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.addDepartment(dept);
     }
 
     @Override
     public void updateDepartment(Department dept) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        realFacade.updateDepartment(dept);
     }
 
     @Override
     public List<Department> getAllDepartments() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.getAllDepartments();
     }
 
     @Override
     public Doctor addDoctor(Doctor doctor) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.addDoctor(doctor);
     }
 
     @Override
     public void updateDoctor(Doctor doctor) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        realFacade.updateDoctor(doctor);
     }
 
     @Override
     public void deactivateDoctor(String doctorId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        realFacade.deactivateDoctor(doctorId);
     }
 
     @Override
     public void configureWorkingSchedule(String doctorId, List<WorkingHours> schedule, int slotMin, double fee) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        realFacade.configureWorkingSchedule(doctorId, schedule, slotMin, fee);
     }
 
     @Override
     public List<Doctor> getDoctorsByDepartment(String deptId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.getDoctorsByDepartment(deptId);
     }
 
     @Override
     public List<Doctor> getAllDoctors() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.getAllDoctors();
     }
 
     @Override
     public Appointment bookAppointment(String patientId, String doctorId, LocalDateTime dateTime) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_APPOINTMENTS);
+        return realFacade.bookAppointment(patientId, doctorId, dateTime);
     }
 
     @Override
     public Appointment rescheduleAppointment(String appointmentId, LocalDateTime newDateTime) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_APPOINTMENTS);
+        return realFacade.rescheduleAppointment(appointmentId, newDateTime);
     }
 
     @Override
     public void cancelAppointment(String appointmentId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_APPOINTMENTS);
+        realFacade.cancelAppointment(appointmentId);
     }
 
     @Override
     public void markNoShow(String appointmentId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_APPOINTMENTS);
+        realFacade.markNoShow(appointmentId);
     }
 
     @Override
     public List<LocalTime> getAvailableSlots(String doctorId, LocalDate date) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_APPOINTMENTS);
+        return realFacade.getAvailableSlots(doctorId, date);
     }
 
     @Override
     public List<Appointment> getDoctorSchedule(String doctorId, LocalDate startDate, LocalDate endDate) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_APPOINTMENTS);
+        return realFacade.getDoctorSchedule(doctorId, startDate, endDate);
     }
 
     @Override
     public List<Appointment> getAppointmentsByDate(LocalDate date) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_APPOINTMENTS);
+        return realFacade.getAppointmentsByDate(date);
     }
 
     @Override
     public List<Appointment> getAppointmentsByPatient(String patientId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_APPOINTMENTS);
+        return realFacade.getAppointmentsByPatient(patientId);
     }
 
     @Override
     public QueueEntry checkInPatient(String appointmentId, QueuePriority priority) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_QUEUE);
+        return realFacade.checkInPatient(appointmentId, priority);
     }
 
     @Override
     public Optional<QueueEntry> callNextPatient(String doctorId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_QUEUE);
+        return realFacade.callNextPatient(doctorId);
     }
 
     @Override
     public void handleNoResponsePatient(String tokenNumber, boolean markNoShow) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_QUEUE);
+        realFacade.handleNoResponsePatient(tokenNumber, markNoShow);
     }
 
     @Override
     public List<QueueEntry> getLiveQueue(String doctorId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_QUEUE);
+        return realFacade.getLiveQueue(doctorId);
     }
 
     @Override
     public List<QueueEntry> getAllActiveQueueEntries() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.MANAGE_QUEUE);
+        return realFacade.getAllActiveQueueEntries();
     }
 
     @Override
     public void setQueueOrderingStrategy(QueueOrderingStrategy strategy) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        verifyPermission(Permission.CONFIGURE_QUEUE_POLICY);
+        realFacade.setQueueOrderingStrategy(strategy);
     }
 
     @Override
     public Appointment startConsultation(String appointmentId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.startConsultation(appointmentId);
     }
 
     @Override
-    public Consultation completeConsultation(String appointmentId, VitalSigns vitals, String symptoms, String diagnosis, String notes, List<TestRequest> tests, List<PrescriptionItem> rxItems) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public Consultation completeConsultation(String appointmentId, VitalSigns vitals, String symptoms,
+                                             String diagnosis, String notes, List<TestRequest> tests,
+                                             List<PrescriptionItem> rxItems) {
+        return realFacade.completeConsultation(appointmentId, vitals, symptoms, diagnosis, notes, tests, rxItems);
     }
 
     @Override
     public List<Consultation> getPatientConsultations(String patientId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.getPatientConsultations(patientId);
     }
 
     @Override
     public Medication addMedication(Medication med) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.addMedication(med);
     }
 
     @Override
     public void restockMedication(String medicationId, int qty) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        realFacade.restockMedication(medicationId, qty);
     }
 
     @Override
     public List<Medication> getAllMedications() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.getAllMedications();
     }
 
     @Override
     public List<Medication> searchMedications(String query) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.searchMedications(query);
     }
 
     @Override
     public List<Medication> getLowStockMedications() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.getLowStockMedications();
     }
 
     @Override
     public List<Prescription> getPendingPrescriptions() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.getPendingPrescriptions();
     }
 
     @Override
     public List<DispenseRecord> dispensePrescription(String prescriptionId, String pharmacistId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.dispensePrescription(prescriptionId, pharmacistId);
     }
 
     @Override
     public List<DispenseRecord> dispenseRemaining(String prescriptionId, String pharmacistId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.dispenseRemaining(prescriptionId, pharmacistId);
     }
 
     @Override
     public void rejectPrescription(String prescriptionId, String reason) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        realFacade.rejectPrescription(prescriptionId, reason);
     }
 
     @Override
     public List<DispenseRecord> getDispenseHistory() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return realFacade.getDispenseHistory();
     }
 
     @Override
@@ -326,7 +353,6 @@ public class HospitalAccessProxy implements IHospitalFacade {
         verifyPermission(Permission.MANAGE_BILLING);
         return realFacade.getAllInvoices();
     }
-
 
     @Override
     public Report generateReport(ReportGenerator generator) {
