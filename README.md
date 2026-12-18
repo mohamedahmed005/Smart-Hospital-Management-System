@@ -99,9 +99,9 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 - [done] `Pharmacist`: getAllowedPermissions
 - [done] `Accountant`: getAllowedPermissions
 - [done] `Patient`: getAge, addAllergy, matchesSearch
-- [ ] `PatientRepository`: findByPhone, searchByKeyword
-- [ ] `UserRepository`: findByUsername, findDoctorsByDepartment, findAllDoctors
-- [ ] `DepartmentRepository`: findByName
+- [done] `PatientRepository`: findByPhone, searchByKeyword
+- [done] `UserRepository`: findByUsername, findDoctorsByDepartment, findAllDoctors
+- [done] `DepartmentRepository`: findByName
 - [ ] `AuthService`: login, hasRole, hasPermission, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions
 - [ ] `DoctorDepartmentService`: addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors
 - [ ] `LoginFrame`: display, onLoginSubmit, showLoginError, openMainDashboard
