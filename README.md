@@ -155,7 +155,7 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 - [done] `PharmacyInventoryPanel`: refreshInventoryAndPrescriptions, onSearchMedication, onAddMedication, onAddStock, onDispensePrescription, onDispenseRemaining, onRejectPrescription, onHospitalEvent
 - [done] `HospitalSystemFacade`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, startConsultation, completeConsultation, getPatientConsultations, addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
 - [done] `HospitalAccessProxy`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, startConsultation, completeConsultation, getPatientConsultations, addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
-- [] Tests: PharmacyStockTest
+- [ ] Tests: PharmacyStockTest
 
 ### Person 4: Billing, reports, events and dashboard
 
