@@ -8,42 +8,66 @@ public class Consultation implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String consultationId;
-    private Appointment appointment;
-    private Doctor doctor;
-    private Patient patient;
+    private String appointmentId;
+    private String doctorId;
+    private String patientId;
     private VitalSigns vitalSigns;
     private String symptoms;
     private String diagnosis;
     private String clinicalNotes;
     private List<TestRequest> testRequests;
-    private Prescription prescription;
+    private String prescriptionId;
     private LocalDateTime completedAt;
 
-    public Consultation(String consultationId, Appointment appointment, Doctor doctor, Patient patient,
+    public Consultation(String consultationId, String appointmentId, String doctorId, String patientId,
                         VitalSigns vitalSigns, String symptoms, String diagnosis, String clinicalNotes,
-                        List<TestRequest> testRequests, Prescription prescription, LocalDateTime completedAt) {
+                        List<TestRequest> testRequests, String prescriptionId, LocalDateTime completedAt) {
         this.consultationId = consultationId;
-        this.appointment = appointment;
-        this.doctor = doctor;
-        this.patient = patient;
+        this.appointmentId = appointmentId;
+        this.doctorId = doctorId;
+        this.patientId = patientId;
         this.vitalSigns = vitalSigns;
         this.symptoms = symptoms;
         this.diagnosis = diagnosis;
         this.clinicalNotes = clinicalNotes;
         this.testRequests = testRequests;
-        this.prescription = prescription;
+        this.prescriptionId = prescriptionId;
         this.completedAt = completedAt;
     }
 
-    public String getConsultationId() {
-        return consultationId;
-    }
+    public String getConsultationId() { return consultationId; }
+
+    public boolean hasPrescription() { return prescriptionId != null; }
+
+    public String getAppointmentId() { return appointmentId; }
+
+    public String getDoctorId() { return doctorId; }
+
+    public String getPatientId() { return patientId; }
+
+    public String getPrescriptionId() { return prescriptionId; }
+
+    public VitalSigns getVitalSigns() { return vitalSigns; }
+
+    public String getSymptoms() { return symptoms; }
+
+    public String getDiagnosis() { return diagnosis; }
+
+    public String getClinicalNotes() { return clinicalNotes; }
+
+    public LocalDateTime getCompletedAt() { return completedAt; }
+
+    public List<TestRequest> getTestRequests() { return testRequests; }
 
     public double getTotalTestFees() {
-        throw new UnsupportedOperationException("Not implemented yet.");
-    }
-
-    public boolean hasPrescription() {
-        return prescription != null;
+        double total = 0.0;
+        if (testRequests != null) {
+            for (TestRequest test : testRequests) {
+                if (test != null) {
+                    total += test.getFee();
+                }
+            }
+        }
+        return total;
     }
 }

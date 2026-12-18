@@ -1,9 +1,12 @@
+
 package com.careflow.pattern.facade;
 
+import com.careflow.service.*;
 import com.careflow.model.*;
-import com.careflow.pattern.factory.Report;
-import com.careflow.pattern.factory.ReportGenerator;
 import com.careflow.pattern.strategy.QueueOrderingStrategy;
+import com.careflow.pattern.decorator.BillableCharge;
+import com.careflow.pattern.factory.ReportGenerator;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -11,9 +14,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-import com.careflow.service.*;
-
 public class HospitalSystemFacade implements IHospitalFacade {
+
     private final AuthService authService;
     private final PatientService patientService;
     private final DoctorDepartmentService doctorDepartmentService;
@@ -25,12 +27,18 @@ public class HospitalSystemFacade implements IHospitalFacade {
     private final ReportService reportService;
     private final ActivityLogService activityLogService;
 
-    public HospitalSystemFacade(AuthService authService, PatientService patientService,
-                                DoctorDepartmentService doctorDepartmentService,
-                                AppointmentService appointmentService, QueueService queueService,
-                                ConsultationService consultationService, PharmacyService pharmacyService,
-                                BillingService billingService, ReportService reportService,
-                                ActivityLogService activityLogService) {
+    public HospitalSystemFacade(
+            AuthService authService,
+            PatientService patientService,
+            DoctorDepartmentService doctorDepartmentService,
+            AppointmentService appointmentService,
+            QueueService queueService,
+            ConsultationService consultationService,
+            PharmacyService pharmacyService,
+            BillingService billingService,
+            ReportService reportService,
+            ActivityLogService activityLogService) {
+
         this.authService = authService;
         this.patientService = patientService;
         this.doctorDepartmentService = doctorDepartmentService;
@@ -43,288 +51,358 @@ public class HospitalSystemFacade implements IHospitalFacade {
         this.activityLogService = activityLogService;
     }
 
+    // ================= AUTH & USERS =================
+
     @Override
     public User login(String username, String password) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return authService.login(username, password);
     }
 
     @Override
     public void logout() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        authService.logout();
     }
 
     @Override
     public Optional<User> getCurrentUser() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return authService.getCurrentUser();
     }
 
     @Override
     public void createUser(User user) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        authService.createUser(user);
     }
 
     @Override
     public void updateUser(User user) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        authService.updateUser(user);
     }
 
     @Override
     public void deactivateUser(String userId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        authService.deactivateUser(userId);
     }
 
     @Override
     public List<User> getAllUsers() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return authService.getAllUsers();
     }
 
     @Override
-    public void updateUserPermissions(String userId, Set<Permission> permissions) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public void updateUserPermissions(
+            String userId, Set<Permission> permissions) {
+        authService.updateUserPermissions(userId, permissions);
     }
+
+    // ================= PATIENTS =================
 
     @Override
     public Patient registerPatient(Patient patient) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return patientService.registerPatient(patient);
     }
 
     @Override
     public void updatePatient(Patient patient) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        patientService.updatePatient(patient);
     }
 
     @Override
     public Patient getPatientById(String patientId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return patientService.getPatientById(patientId);
     }
 
     @Override
     public List<Patient> searchPatients(String query) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return patientService.searchPatients(query);
     }
 
     @Override
     public List<Patient> getAllPatients() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return patientService.getAllPatients();
     }
+
+    // ================= DEPARTMENTS & DOCTORS =================
 
     @Override
     public Department addDepartment(Department dept) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return doctorDepartmentService.addDepartment(dept);
     }
 
     @Override
     public void updateDepartment(Department dept) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        doctorDepartmentService.updateDepartment(dept);
     }
 
     @Override
     public List<Department> getAllDepartments() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return doctorDepartmentService.getAllDepartments();
     }
 
     @Override
     public Doctor addDoctor(Doctor doctor) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return doctorDepartmentService.addDoctor(doctor);
     }
 
     @Override
     public void updateDoctor(Doctor doctor) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        doctorDepartmentService.updateDoctor(doctor);
     }
 
     @Override
     public void deactivateDoctor(String doctorId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        doctorDepartmentService.deactivateDoctor(doctorId);
     }
 
     @Override
-    public void configureWorkingSchedule(String doctorId, List<WorkingHours> schedule, int slotMin, double fee) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public void configureWorkingSchedule(
+            String doctorId,
+            List<WorkingHours> schedule,
+            int slotMin,
+            double fee) {
+
+        doctorDepartmentService.configureWorkingSchedule(
+                doctorId, schedule, slotMin, fee);
     }
 
     @Override
     public List<Doctor> getDoctorsByDepartment(String deptId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return doctorDepartmentService.getDoctorsByDepartment(deptId);
     }
 
     @Override
     public List<Doctor> getAllDoctors() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return doctorDepartmentService.getAllDoctors();
+    }
+
+    // ================= APPOINTMENTS =================
+
+    @Override
+    public Appointment bookAppointment(
+            String patientId, String doctorId, LocalDateTime dateTime) {
+
+        return appointmentService.bookAppointment(
+                patientId, doctorId, dateTime);
     }
 
     @Override
-    public Appointment bookAppointment(String patientId, String doctorId, LocalDateTime dateTime) {
-        throw new UnsupportedOperationException("Not implemented yet.");
-    }
+    public Appointment rescheduleAppointment(
+            String appointmentId, LocalDateTime newDateTime) {
 
-    @Override
-    public Appointment rescheduleAppointment(String appointmentId, LocalDateTime newDateTime) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return appointmentService.rescheduleAppointment(
+                appointmentId, newDateTime);
     }
 
     @Override
     public void cancelAppointment(String appointmentId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        appointmentService.cancelAppointment(appointmentId);
     }
 
     @Override
     public void markNoShow(String appointmentId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        appointmentService.markNoShow(appointmentId);
     }
 
     @Override
-    public List<LocalTime> getAvailableSlots(String doctorId, LocalDate date) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public List<LocalTime> getAvailableSlots(
+            String doctorId, LocalDate date) {
+
+        return appointmentService.getAvailableSlots(doctorId, date);
     }
 
     @Override
-    public List<Appointment> getDoctorSchedule(String doctorId, LocalDate startDate, LocalDate endDate) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public List<Appointment> getDoctorSchedule(
+            String doctorId, LocalDate startDate, LocalDate endDate) {
+
+        return appointmentService.getDoctorSchedule(
+                doctorId, startDate, endDate);
     }
 
     @Override
     public List<Appointment> getAppointmentsByDate(LocalDate date) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return appointmentService.getAppointmentsByDate(date);
     }
 
     @Override
     public List<Appointment> getAppointmentsByPatient(String patientId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return appointmentService.getAppointmentsByPatient(patientId);
     }
 
+    // ================= QUEUE =================
+
     @Override
-    public QueueEntry checkInPatient(String appointmentId, QueuePriority priority) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public QueueEntry checkInPatient(
+            String appointmentId, QueuePriority priority) {
+
+        return appointmentService.checkInPatient(
+                appointmentId, priority);
     }
 
     @Override
     public Optional<QueueEntry> callNextPatient(String doctorId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return queueService.callNextPatient(doctorId);
     }
 
     @Override
-    public void handleNoResponsePatient(String tokenNumber, boolean markNoShow) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public void handleNoResponsePatient(
+            String tokenNumber, boolean markNoShow) {
+
+        queueService.handleNoResponse(tokenNumber, markNoShow);
     }
 
     @Override
     public List<QueueEntry> getLiveQueue(String doctorId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return queueService.getLiveQueue(doctorId);
     }
 
     @Override
     public List<QueueEntry> getAllActiveQueueEntries() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return queueService.getAllActiveQueueEntries();
     }
 
     @Override
-    public void setQueueOrderingStrategy(QueueOrderingStrategy strategy) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public void setQueueOrderingStrategy(
+            QueueOrderingStrategy strategy) {
+
+        queueService.setOrderingStrategy(strategy);
     }
+
+    // ================= CONSULTATIONS =================
 
     @Override
     public Appointment startConsultation(String appointmentId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return consultationService.startConsultation(appointmentId);
     }
 
     @Override
-    public Consultation completeConsultation(String appointmentId, VitalSigns vitals, String symptoms, String diagnosis, String notes, List<TestRequest> tests, List<PrescriptionItem> rxItems) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public Consultation completeConsultation(
+            String appointmentId,
+            VitalSigns vitals,
+            String symptoms,
+            String diagnosis,
+            String notes,
+            List<TestRequest> tests,
+            List<PrescriptionItem> rxItems) {
+
+        return consultationService.completeConsultation(
+                appointmentId, vitals, symptoms,
+                diagnosis, notes, tests, rxItems);
     }
 
     @Override
     public List<Consultation> getPatientConsultations(String patientId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return consultationService.getPatientConsultations(patientId);
     }
+
+    // ================= PHARMACY =================
 
     @Override
     public Medication addMedication(Medication med) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.addMedication(med);
     }
 
     @Override
     public void restockMedication(String medicationId, int qty) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        pharmacyService.restockMedication(medicationId, qty);
     }
 
     @Override
     public List<Medication> getAllMedications() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.getAllMedications();
     }
 
     @Override
     public List<Medication> searchMedications(String query) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.searchMedications(query);
     }
 
     @Override
     public List<Medication> getLowStockMedications() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.getLowStockMedications();
     }
 
     @Override
     public List<Prescription> getPendingPrescriptions() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.getPendingPrescriptions();
     }
 
     @Override
-    public List<DispenseRecord> dispensePrescription(String prescriptionId, String pharmacistId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public List<DispenseRecord> dispensePrescription(
+            String prescriptionId, String pharmacistId) {
+
+        return pharmacyService.dispensePrescription(
+                prescriptionId, pharmacistId);
     }
 
     @Override
-    public List<DispenseRecord> dispenseRemaining(String prescriptionId, String pharmacistId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public List<DispenseRecord> dispenseRemaining(
+            String prescriptionId, String pharmacistId) {
+
+        return pharmacyService.dispenseRemaining(
+                prescriptionId, pharmacistId);
     }
 
     @Override
     public void rejectPrescription(String prescriptionId, String reason) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        pharmacyService.rejectPrescription(prescriptionId, reason);
     }
 
     @Override
     public List<DispenseRecord> getDispenseHistory() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return pharmacyService.getDispenseHistory();
+    }
+
+    // ================= BILLING =================
+
+    @Override
+    public Invoice generateInvoice(
+            String consultationId, double discountAmount) {
+
+        return billingService.generateInvoice(
+                consultationId, discountAmount);
     }
 
     @Override
-    public Invoice generateInvoice(String consultationId, double discountAmount) {
-        throw new UnsupportedOperationException("Not implemented yet.");
-    }
+    public Invoice recordPayment(
+            String invoiceId, double amount, PaymentMethod method) {
 
-    @Override
-    public Invoice recordPayment(String invoiceId, double amount, PaymentMethod method) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        String recordedBy = authService.getCurrentUser()
+                .orElseThrow(() -> new SecurityException(
+                        "User must be logged in"))
+                .getUsername();
+
+        return billingService.recordPayment(
+                invoiceId, amount, method, recordedBy);
     }
 
     @Override
     public List<Invoice> getInvoicesByPatient(String patientId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return billingService.getInvoicesByPatient(patientId);
     }
 
     @Override
     public List<Invoice> getUnpaidInvoices() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return billingService.getUnpaidInvoices();
     }
 
     @Override
     public List<Invoice> getAllInvoices() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return billingService.getAllInvoices();
     }
+
+    // ================= REPORTS & ACTIVITY =================
 
     @Override
     public Report generateReport(ReportGenerator generator) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return reportService.generateReport(generator);
     }
 
     @Override
     public DashboardSummary getDashboardMetrics(LocalDate date) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return reportService.getDashboardMetrics(date);
     }
 
     @Override
     public List<ActivityLogEntry> getRecentActivities(int limit) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return activityLogService.getRecentActivities(limit);
     }
 }
