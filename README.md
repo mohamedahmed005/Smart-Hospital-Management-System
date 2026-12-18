@@ -1,188 +1,260 @@
 # CareFlow — Smart Hospital Management System
 
-Work in progress: the persistence layer is implemented, most business logic and UI are still stubs. The skeleton is aligned 1-to-1 with the **CareFlow UML Design Plan** (Class Diagrams 2A & 2B, Package Diagram 7, Component Diagram 10, Sequence Diagrams 3, 4, & 13, Communication Diagram 8, Object Diagram 9, Activity Diagram 5, and State Machine Diagrams 6, 11, & 12).
+[![Java](https://img.shields.io/badge/Java-17-orange)](https://www.oracle.com/java/)
+[![Maven](https://img.shields.io/badge/Build-Maven-blue)](https://maven.apache.org/)
+[![UI](https://img.shields.io/badge/UI-Java%20Swing-6f42c1)](https://docs.oracle.com/javase/tutorial/uiswing/)
 
-## Layered Package Structure
+CareFlow is a desktop hospital management system built with Java 17 and Swing. It brings administrative and clinical workflows into one application, from patient registration and appointment scheduling to consultations, pharmacy dispensing, billing, and operational reporting.
 
-```text
-CareFlow-Hospital-System/
-├── pom.xml
-├── README.md
-├── data/                                   # Local file-based persistence store
-├── docs/uml/                               # Exported draw.io UML diagrams
-└── src/
-    ├── main/java/com/careflow/
-    │   ├── CareFlowApp.java                # Application bootstrap entry point
-    │   ├── gui/                            # Presentation Layer (11 Swing screens)
-    │   ├── pattern/
-    │   │   ├── facade/                     # [Core] IHospitalFacade, HospitalSystemFacade
-    │   │   ├── factory/                    # [Core] Report, ReportGenerator & concrete reports
-    │   │   ├── decorator/                  # [Core] BillableCharge & dynamic invoice decorators
-    │   │   ├── state/                      # [Core] AppointmentState & 6 concrete states
-    │   │   ├── observer/                   # [Core] EventType, HospitalEvent, Publisher/Listener
-    │   │   ├── proxy/                      # [Bonus] HospitalAccessProxy (RBAC)
-    │   │   ├── builder/                    # [Bonus] ConsultationBuilder
-    │   │   └── strategy/                   # [Bonus] QueueOrderingStrategy & 3 policies
-    │   ├── service/                        # Business Logic Layer (10 services)
-    │   ├── model/                          # Domain Entities (26) & Enumerations (9)
-    │   ├── repository/                     # Generic Repository<T, ID> & 10 file repositories
-    │   └── exception/                      # HospitalException & 7 custom exceptions
-    └── test/java/com/careflow/             # Unit & edge-case test skeletons (6 classes)
+The project is organized around a layered architecture, JSON-based local persistence, role-based access control, and a set of object-oriented design patterns. It is suitable for academic demonstration, design-pattern study, and as a foundation for further development.
+
+## Contents
+
+- [Highlights](#highlights)
+- [User roles](#user-roles)
+- [Main workflows](#main-workflows)
+- [Technology stack](#technology-stack)
+- [Architecture](#architecture)
+- [Design patterns](#design-patterns)
+- [Data and persistence](#data-and-persistence)
+- [Requirements](#requirements)
+- [Build and run](#build-and-run)
+- [Tests](#tests)
+- [Project structure](#project-structure)
+- [UML documentation](#uml-documentation)
+- [Security and privacy](#security-and-privacy)
+- [License](#license)
+
+## Highlights
+
+- Staff login and permission-based access to system functions.
+- Patient directory, demographic information, allergies, and medical history.
+- Department and doctor management, including working hours and appointment availability.
+- Appointment scheduling with conflict checks, rescheduling, cancellation, check-in, and no-show handling.
+- Live queue management with interchangeable ordering policies.
+- Consultation records with symptoms, vital signs, diagnosis, notes, test requests, and prescriptions.
+- Medication catalog and stock management, prescription fulfillment, and low-stock monitoring.
+- Invoice generation, configurable charge composition, discounts, payment tracking, and balance calculation.
+- Operational, revenue, and inventory reporting with dashboard summaries.
+- Activity events that allow interested services and UI components to respond to system changes.
+- Local JSON persistence through a reusable repository layer.
+
+## User roles
+
+CareFlow models five staff roles. Access is controlled by user role and permissions.
+
+| Role | Typical responsibilities |
+|---|---|
+| Administrator | Manage users, staff, departments, system settings, and permissions. |
+| Receptionist | Register patients, schedule appointments, check patients in, and manage the waiting queue. |
+| Doctor | Review patient history, conduct consultations, record diagnoses and tests, and create prescriptions. |
+| Pharmacist | Review prescriptions, dispense medication, and maintain pharmacy inventory. |
+| Accountant | Generate invoices, record payments, and review billing and revenue information. |
+
+The exact actions available to a user are determined by the permissions granted to that account.
+
+## Main workflows
+
+### Patient visit
+
+1. A receptionist registers or finds a patient.
+2. An appointment is booked against an available doctor time slot.
+3. On arrival, the appointment is checked in and a queue entry is created.
+4. The doctor starts a consultation and records clinical information.
+5. Tests and prescriptions can be included in the consultation.
+6. Pharmacy staff fulfill the prescription and update stock.
+7. Billing creates an invoice and records one or more payments.
+8. System events can update activity history and interested screens.
+
+### Appointment scheduling
+
+The scheduling workflow verifies that the patient and doctor exist, that the patient and doctor are active, and that the requested time fits the doctor's working schedule. It also checks for overlapping appointments for the doctor or patient. The appointment lifecycle is represented by explicit states, and invalid transitions are rejected.
+
+### Queue management
+
+After check-in, a patient is represented by a queue entry. Queue ordering can use one of several strategies, including first-in-first-out, priority-first, and weighted waiting time. Queue status tracks progress from waiting and being called through consultation completion or removal.
+
+### Consultation and prescription
+
+A consultation associates the patient, doctor, and appointment with clinical notes, vital signs, diagnosis, test requests, and an optional prescription. Prescription items track prescribed, dispensed, and remaining quantities. The pharmacy workflow deducts stock and updates fulfillment status as medication is dispensed.
+
+### Billing and payment
+
+Invoices are produced from consultation charges and applicable additions or discounts. Payments are validated against the remaining balance. The invoice tracks total, paid amount, remaining balance, payment history, and settlement status. If persisting a payment fails, the previous invoice payment state is restored.
+
+## Technology stack
+
+| Area | Technology |
+|---|---|
+| Language/runtime | Java 17 |
+| Desktop interface | Java Swing |
+| Build and dependency management | Apache Maven |
+| JSON serialization | Gson 2.10.1 |
+| Unit testing | JUnit Jupiter 5.10.2 |
+| Persistence | Local JSON files via repository classes |
+
+## Architecture
+
+CareFlow separates presentation, application services, domain models, and persistence. The UI calls the system facade; the access proxy checks permissions; services coordinate business operations; repositories load and save domain data.
+
+```mermaid
+flowchart LR
+    UI[ Swing UI ] --> Proxy[HospitalAccessProxy]
+    Proxy --> Facade[IHospitalFacade / HospitalSystemFacade]
+    Facade --> Services[Application Services]
+    Services --> Models[Domain Models]
+    Services --> Repositories[Repository Interfaces]
+    Repositories --> Storage[JSON Files]
+    Services --> Events[Event Publisher]
+    Events --> Listeners[Activity Log and UI Listeners]
 ```
 
-## Design Patterns Included (5 Core + 3 Bonus, No Singleton)
+### Presentation layer — `gui`
 
-| Tier | Category | Pattern | Package |
-| :--- | :--- | :--- | :--- |
-| Core | Creational | Factory Method | `com.careflow.pattern.factory` |
-| Core | Structural | Facade | `com.careflow.pattern.facade` |
-| Core | Structural | Decorator | `com.careflow.pattern.decorator` |
-| Core | Behavioral | State | `com.careflow.pattern.state` |
-| Core | Behavioral | Observer | `com.careflow.pattern.observer` |
-| Bonus | Creational | Builder | `com.careflow.pattern.builder` |
-| Bonus | Structural | Protection Proxy | `com.careflow.pattern.proxy` |
-| Bonus | Behavioral | Strategy | `com.careflow.pattern.strategy` |
+Contains the login window, dashboard, and workflow panels. The interface is built from Swing components and delegates application actions through the system facade instead of directly managing persistence.
 
-## Build (JDK 17+, Maven)
+### Access and application interface — `pattern.proxy` and `pattern.facade`
+
+`IHospitalFacade` defines the system-facing API. `HospitalSystemFacade` coordinates calls to the application services. `HospitalAccessProxy` applies user-role and permission checks before forwarding protected operations.
+
+### Service layer — `service`
+
+Services implement workflows and coordinate domain models, repositories, and events. Principal services include:
+
+- `AuthService` — login, user lookup, and authorization support.
+- `PatientService` — patient registration, updates, search, and validation.
+- `DoctorDepartmentService` — doctors, departments, and working schedules.
+- `AppointmentService` — booking, availability, rescheduling, cancellation, check-in, and no-show workflows.
+- `QueueService` — queue entries, call-next behavior, and queue ordering.
+- `ConsultationService` — consultation creation, completion, and patient history.
+- `PharmacyService` — medication catalog, inventory, dispensing, and prescription fulfillment.
+- `BillingService` — invoice creation, charge calculation, payment recording, and revenue totals.
+- `ReportService` — operational report and dashboard coordination.
+- `ActivityLogService` — event-driven activity history.
+
+### Domain layer — `model`
+
+Contains hospital entities, value objects, and enums. Examples include `Patient`, `Doctor`, `Department`, `Appointment`, `QueueEntry`, `Consultation`, `Prescription`, `Medication`, `Invoice`, and `Payment`. Persisted entities use identifiers to refer to related records where appropriate.
+
+### Persistence layer — `repository`
+
+The generic `Repository<T, ID>` API separates business workflows from storage. `FileRepository<T, ID>` provides JSON-backed storage and is extended by repositories for users, patients, appointments, consultations, prescriptions, medications, invoices, queue entries, departments, and activity logs.
+
+### Events — `pattern.observer`
+
+Services publish typed hospital events through `HospitalEventPublisher`. Listeners can respond to events without requiring each service to know about every UI panel or secondary workflow.
+
+## Design patterns
+
+| Pattern | Implementation | Purpose |
+|---|---|---|
+| Facade | `IHospitalFacade`, `HospitalSystemFacade` | Provides a unified API over application services. |
+| Protection Proxy | `HospitalAccessProxy` | Enforces role and permission checks at the system boundary. |
+| State | `AppointmentState` and concrete states | Encapsulates appointment lifecycle transitions and validation. |
+| Strategy | `QueueOrderingStrategy` and queue policies | Allows queue ordering behavior to be selected or changed. |
+| Observer | `HospitalEventPublisher`, listeners, and events | Broadcasts significant changes to interested components. |
+| Builder | `ConsultationBuilder` | Creates consultation objects through a clear construction flow. |
+| Decorator | `BillableCharge` and charge decorators | Composes invoice charges such as consultation, tests, medication, or discounts. |
+| Factory Method | `ReportGenerator` implementations | Creates report types through dedicated generators. |
+
+## Data and persistence
+
+The application stores local data in the `data/` directory:
+
+| File | Contents |
+|---|---|
+| `users.json` | Staff accounts and role information. |
+| `patients.json` | Patient demographic and medical information. |
+| `departments.json` | Hospital departments. |
+| `appointments.json` | Appointment schedule and lifecycle state. |
+| `queue.json` | Queue entries and status. |
+| `consultations.json` | Consultation records and clinical details. |
+| `prescriptions.json` | Prescriptions and fulfillment quantities. |
+| `medications.json` | Medication catalog and stock levels. |
+| `invoices.json` | Invoice items, totals, and payment history. |
+| `activity_logs.json` | Recorded system activity. |
+
+The repository layer serializes data with Gson. Date and time values and polymorphic model types are configured through `JsonStorageConfig`. File updates use temporary-file replacement to reduce the chance of leaving partially written data.
+
+To preserve application data, back up the `data/` directory while the application is closed. Avoid committing real patient data or production credentials to source control.
+
+## Requirements
+
+- JDK 17 or later.
+- Apache Maven 3.8 or later.
+- A desktop environment that supports Java Swing.
+
+## Build and run
+
+Clone the repository, then change to its root directory.
+
+### Build the application
 
 ```bash
-mvn compile
+mvn clean package
 ```
 
-Gson 2.10.1 is declared in `pom.xml`, so plain `javac` needs the Gson jar on the classpath. The app does not run yet: `CareFlowApp.main` is a stub.
+### Run from an IDE
 
-## Done so far
+Import the project as a Maven project, allow Maven to resolve dependencies, then run the main class:
 
-- `FileRepository`: in-memory cache, JSON load with corruption checks, temp-file-and-move writes, rollback on failed save or delete.
-- `JsonStorageConfig`: date/time adapters and `@type` handling for `User` subclasses and appointment states.
-- Models store IDs instead of object references (`Appointment`, `Consultation`, `Invoice`, `QueueEntry`, `PrescriptionItem`, `Doctor`, `MedicalRecord`); `Department` no longer holds a doctor list.
-- Wildcard imports in the edited files.
+```text
+com.careflow.CareFlowApp
+```
 
-Verified: main sources compile, and an `Appointment` and a `Doctor` survive a save and reload. The test classes are still empty.
+### Run from Windows PowerShell
 
-## Known limitations
+```powershell
+mvn -q dependency:build-classpath "-Dmdep.outputFile=target\classpath.txt"
+$cp = "target\classes;$(Get-Content target\classpath.txt)"
+java -cp $cp com.careflow.CareFlowApp
+```
 
-- `findById` returns the cached object, so a failed save does not undo changes made to it.
-- `extractId` is called from the constructor; it must not depend on subclass fields.
-- Use one repository instance per data file.
-- Class Diagram Part A and two sequence diagrams are updated to ID references.
+Run the application from the project root so the relative `data/` directory is resolved correctly. Demo accounts, if included in the project data, are defined in `data/users.json`.
 
-## Agree on these first (all four)
+## Tests
 
-- Getters and setters: most model fields have none yet. Each owner adds them early.
-- Dispense history has no repository. Person 3 decides where `DispenseRecord` is stored.
-- Methods that need another entity (for example `getDispensedCost`) must look it up by ID in a service. Changing their signatures needs team agreement.
-- `HospitalSystemFacade` and `HospitalAccessProxy` are shared files: use small, frequent pull requests.
+Run the automated test suite with:
 
-Suggested order: models, then repository queries, services, facade and proxy, GUI. Write tests alongside services. Person 4 delivers `DefaultEventPublisher` early because the panels listen to it.
+```bash
+mvn test
+```
 
-## Work split
+The test suite covers core scenarios including appointment lifecycle, queue strategies, pharmacy stock handling, billing and payment validation, access control, and persistence recovery.
 
-Effort points are a rough estimate (a screen method weighs more than a one-line delegation), so method counts differ while points stay close.
+## Project structure
 
-| Owner | Methods | Test classes | Effort points |
-|---|---|---|---|
-| Person 1: Auth, users, doctors and departments | 96 | 2 | 148 |
-| Person 2: Appointments and live queue | 120 | 2 | 156 |
-| Person 3: Patients, consultations and pharmacy | 97 | 1 | 157 |
-| Person 4: Billing, reports, events and dashboard | 85 | 1 | 147 |
+```text
+CareFlow/
+├── data/                              # Local JSON storage
+├── docs/
+│   └── uml/                           # UML diagrams and review documentation
+├── src/
+│   ├── main/java/com/careflow/
+│   │   ├── CareFlowApp.java           # Application startup and wiring
+│   │   ├── exception/                 # Domain and application exceptions
+│   │   ├── gui/                       # Swing windows and panels
+│   │   ├── model/                     # Domain entities and enumerations
+│   │   ├── pattern/                   # Design pattern implementations
+│   │   ├── repository/                # Repository interfaces and JSON storage
+│   │   └── service/                   # Application services
+│   └── test/java/com/careflow/        # Automated tests
+├── pom.xml                            # Maven configuration
+└── README.md
+```
 
-### Person 1: Auth, users, doctors and departments
+## UML documentation
 
-- [done] `User`: authenticate, hasPermission, updatePermissions
-- [done] `Person`: validateContactInfo
-- [done] `Doctor`: isAvailableAt, addWorkingHours, updateWorkingSchedule, getAllowedPermissions
-- [done] `Department`: addDoctor, removeDoctor, getActiveDoctors
-- [done] `WorkingHours`: contains, overlaps
-- [done] `Administrator`: getAllowedPermissions
-- [done] `Receptionist`: getAllowedPermissions
-- [done] `Pharmacist`: getAllowedPermissions
-- [done] `Accountant`: getAllowedPermissions
-- [done] `Patient`: getAge, addAllergy, matchesSearch
-- [done] `PatientRepository`: findByPhone, searchByKeyword
-- [done] `UserRepository`: findByUsername, findDoctorsByDepartment, findAllDoctors
-- [done] `DepartmentRepository`: findByName
-- [done] `AuthService`: login, hasRole, hasPermission, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions
-- [done] `DoctorDepartmentService`: addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors
-- [done] `LoginFrame`: display, onLoginSubmit, showLoginError, openMainDashboard
-- [done] `MainDashboardFrame`: configureRoleBasedNavigation, navigateToModule, onLogout, showNotification
-- [ ] `DoctorDepartmentPanel`: refreshDepartmentsAndDoctors, onAddDepartment, onUpdateDepartment, onAddDoctor, onEditDoctor, onDeactivateDoctor, onConfigureWorkingSchedule, onManageUsersAndPermissions
-- [ ] `CareFlowApp`: main
-- [done] `HospitalSystemFacade`: login, logout, getCurrentUser, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions, addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors
-- [done] `HospitalAccessProxy`: login, logout, getCurrentUser, createUser, updateUser, deactivateUser, getAllUsers, updateUserPermissions, addDepartment, updateDepartment, getAllDepartments, addDoctor, updateDoctor, deactivateDoctor, configureWorkingSchedule, getDoctorsByDepartment, getAllDoctors, verifyRole, verifyPermission
-- [ ] Tests: AccessProxySecurityTest, PersistenceRollbackTest
+The `docs/uml/` directory contains Draw.io diagrams for the domain model, package and component architecture, use cases, workflows, object snapshots, communication, sequences, and lifecycle state machines.
 
-### Person 2: Appointments and live queue
+- `CareFlow_Code_Aligned_Implementation.drawio` summarizes the implementation structure and key flows.
+- `UML-Code-Review.md` records alignment decisions between the Java source and UML.
+- Open `.drawio` files using [diagrams.net](https://www.diagrams.net/).
 
-- [ ] `Appointment`: checkIn, startConsultation, complete, cancel, markNoShow, reschedule, conflictsWith
-- [ ] `QueueEntry`: markCalled, markInConsultation, markNoResponse, markCompleted, getWaitTimeMinutes
-- [ ] `BookedState`: checkIn, start, complete, cancel, markNoShow, reschedule
-- [ ] `CheckedInState`: checkIn, start, complete, cancel, markNoShow, reschedule
-- [ ] `InProgressState`: checkIn, start, complete, cancel, markNoShow, reschedule
-- [ ] `CompletedState`: checkIn, start, complete, cancel, markNoShow, reschedule
-- [ ] `CancelledState`: checkIn, start, complete, cancel, markNoShow, reschedule
-- [ ] `NoShowState`: checkIn, start, complete, cancel, markNoShow, reschedule
-- [ ] `FifoQueueStrategy`: selectNext, sortQueue
-- [ ] `PriorityFirstQueueStrategy`: selectNext, sortQueue
-- [ ] `WeightedWaitPriorityStrategy`: selectNext, sortQueue, computePriorityScore
-- [ ] `AppointmentRepository`: findByDoctorAndDate, findByDate, findByPatientId
-- [ ] `QueueRepository`: findActiveByDoctor, findAllActive, findByToken
-- [ ] `AppointmentService`: bookAppointment, rescheduleAppointment, cancelAppointment, checkInPatient, markNoShow, getAvailableSlots, getDoctorSchedule, getAppointmentsByDate, getAppointmentsByPatient, validateBookingRules
-- [ ] `QueueService`: enqueuePatient, callNextPatient, handleNoResponse, removeFromQueue, getLiveQueue, getAllActiveQueueEntries, getAverageWaitMinutes, generateToken
-- [ ] `AppointmentSchedulePanel`: refreshSchedule, switchViewMode, onBookAppointment, onRescheduleAppointment, onCancelAppointment, onCheckInPatient, onHospitalEvent
-- [ ] `LiveQueuePanel`: refreshQueueTable, renderQueueMetrics, onCallNextPatient, onMarkNoResponse, onChangeQueueStrategy, onHospitalEvent
-- [ ] `HospitalSystemFacade`: bookAppointment, rescheduleAppointment, cancelAppointment, markNoShow, getAvailableSlots, getDoctorSchedule, getAppointmentsByDate, getAppointmentsByPatient, checkInPatient, callNextPatient, handleNoResponsePatient, getLiveQueue, getAllActiveQueueEntries, setQueueOrderingStrategy
-- [ ] `HospitalAccessProxy`: bookAppointment, rescheduleAppointment, cancelAppointment, markNoShow, getAvailableSlots, getDoctorSchedule, getAppointmentsByDate, getAppointmentsByPatient, checkInPatient, callNextPatient, handleNoResponsePatient, getLiveQueue, getAllActiveQueueEntries, setQueueOrderingStrategy
-- [ ] Tests: AppointmentLifecycleTest, QueueStrategyTest
+## Security and privacy
 
-### Person 3: Patients, consultations and pharmacy
+CareFlow includes role-based authorization concepts, but a local desktop application is not a substitute for a production security review. For any deployment with real patient information, use appropriate access controls, secure storage, backups, audit procedures, and applicable privacy safeguards. Never commit real credentials or patient records to a public repository.
 
-- [done] `MedicalRecord`: addConsultation, getPastDiagnoses, getPastPrescriptions
-- [done] `Consultation`: getTotalTestFees
-- [done] `VitalSigns`: validate
-- [done] `TestRequest`: validate
-- [done] `Prescription`: addItem, isFullyDispensed, hasPendingItems, updateFulfillmentStatus, reject
-- [done] `PrescriptionItem`: getRemainingQty, recordDispensed, getDispensedCost
-- [done] `DispenseRecord`: formatSummary
-- [done] `ConsultationBuilder`: build
-- [done] `ConsultationRepository`: findByPatientId, findByAppointmentId
-- [done] `PrescriptionRepository`: findByStatus, findByPatientId
-- [done] `PatientService`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, validateUniquePatient
-- [done] `ConsultationService`: startConsultation, completeConsultation, getPatientConsultations, getConsultationByAppointment
-- [done] `PharmacyService`: addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
-- [done] `PatientDirectoryPanel`: refreshTable, onSearch, onAddPatient, onEditPatient, onViewPatientHistory, showFeedback
-- [done] `ConsultationPanel`: loadPatientWorkspace, renderPatientSummaryAndHistory, onStartConsultation, onAddTestRequest, onAddPrescriptionItem, onCompleteVisit, showValidationError
-- [done] `PharmacyInventoryPanel`: refreshInventoryAndPrescriptions, onSearchMedication, onAddMedication, onAddStock, onDispensePrescription, onDispenseRemaining, onRejectPrescription, onHospitalEvent
-- [done] `HospitalSystemFacade`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, startConsultation, completeConsultation, getPatientConsultations, addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
-- [done] `HospitalAccessProxy`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, startConsultation, completeConsultation, getPatientConsultations, addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
-- [ ] Tests: PharmacyStockTest
+## License
 
-### Person 4: Billing, reports, events and dashboard
-
-- [done] `Invoice`: addPayment, getRemainingBalance, updateStatus, captureSnapshot, restoreFromSnapshot
-- [done] `Payment`: validateAgainst
-- [done] `ActivityLogEntry`: formatEntry
-- [done] `Medication`: hasSufficientStock, deductStock, restock, getStockStatus
-- [done] `BaseConsultationCharge`: getDescription, getLineItems
-- [done] `DiscountChargeDecorator`: getDescription, calculateCost, getLineItems
-- [done] `MedicationChargeDecorator`: getDescription, calculateCost, getLineItems
-- [done] `TestChargeDecorator`: getDescription, calculateCost, getLineItems
-- [done] `DailyOperationsReport`: generateContent, exportSummaryRows
-- [done] `DailyOperationsReportGenerator`: createReport
-- [done] `InventoryReport`: generateContent, exportSummaryRows
-- [done] `InventoryReportGenerator`: createReport
-- [done] `RevenueReport`: generateContent, exportSummaryRows
-- [done] `RevenueReportGenerator`: createReport
-- [done] `DefaultEventPublisher`: subscribe, unsubscribe, notifyListeners
-- [done] `InvoiceRepository`: findByPatientId, findByStatus
-- [done] `ActivityLogRepository`: findLatest
-- [done] `MedicationRepository`: findByName, findLowStock, searchByKeyword
-- [done] `BillingService`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, calculateDailyRevenue, buildChargeChain
-- [done] `ReportService`: generateReport, getDashboardMetrics
-- [done] `ActivityLogService`: onHospitalEvent, getRecentActivities
-- [done] `BillingPanel`: refreshInvoices, onGenerateInvoice, onProcessPayment, renderInvoiceDetails, renderPaymentHistory, showPaymentError, onHospitalEvent
-- [done] `ReportsPanel`: onGenerateDailyOperationsReport, onGenerateRevenueReport, onGenerateInventoryReport, renderReportOutput, onFilterAndSort
-- [done] `OverviewPanel`: refreshDashboard, renderMetricsCards, renderWeeklyAppointmentsChart, renderRecentActivity, renderTodaySchedule, onHospitalEvent
-- [done] `HospitalSystemFacade`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, generateReport, getDashboardMetrics, getRecentActivities
-- [done] `HospitalAccessProxy`: generateInvoice, recordPayment, getInvoicesByPatient, getUnpaidInvoices, getAllInvoices, generateReport, getDashboardMetrics, getRecentActivities
-- [ ] Tests: BillingDecoratorAndPaymentTest
+No license file is included. Add a license that reflects your intended use before publishing or redistributing the project.

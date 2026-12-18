@@ -1,14 +1,6 @@
 package com.careflow.gui;
 
-import com.careflow.model.Department;
-import com.careflow.model.Doctor;
-import com.careflow.model.Permission;
-import com.careflow.model.User;
-import com.careflow.model.WorkingHours;
-import com.careflow.pattern.facade.IHospitalFacade;
-
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -35,6 +27,13 @@ import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
+
+import com.careflow.model.Department;
+import com.careflow.model.Doctor;
+import com.careflow.model.Permission;
+import com.careflow.model.User;
+import com.careflow.model.WorkingHours;
+import com.careflow.pattern.facade.IHospitalFacade;
 
 public class DoctorDepartmentPanel extends JPanel {
     private final IHospitalFacade facade;
