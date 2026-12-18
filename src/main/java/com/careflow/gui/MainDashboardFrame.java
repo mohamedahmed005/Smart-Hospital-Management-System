@@ -161,6 +161,10 @@ public class MainDashboardFrame extends JFrame {
             registerOptionalModule("DOCTORS_DEPARTMENTS", "Doctors & Depts", "com.careflow.gui.DoctorDepartmentPanel");
         }
 
+        if (isAdmin) {
+            registerModule("USER_MANAGEMENT", "Users & Permissions", new UserManagementPanel(facade));
+        }
+
         if (isAdmin || isDoctor || isReceptionist) {
             registerModule("APPOINTMENTS", "Appointments", new AppointmentSchedulePanel(facade));
             registerModule("LIVE_QUEUE", "Live Queue", new LiveQueuePanel(facade));
@@ -238,6 +242,10 @@ public class MainDashboardFrame extends JFrame {
             return;
         }
         this.currentModuleKey = moduleKey;
+        JPanel panel = activePanels.get(moduleKey);
+        if (panel instanceof UserManagementPanel userPanel) {
+            userPanel.refreshUsers();
+        }
         cardLayout.show(contentPanel, moduleKey);
         updateNavSelection();
         showNotification("Viewing: " + navButtons.get(moduleKey).getText());
@@ -254,26 +262,26 @@ public class MainDashboardFrame extends JFrame {
     }
 
     public void onLogout() {
-    int confirm = JOptionPane.showConfirmDialog(
-            this,
-            "Are you sure you want to log out?",
-            "Confirm Logout",
-            JOptionPane.YES_NO_OPTION
-    );
-    if (confirm != JOptionPane.YES_OPTION) {
-        return;
+        int confirm = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to log out?",
+                "Confirm Logout",
+                JOptionPane.YES_NO_OPTION
+        );
+        if (confirm != JOptionPane.YES_OPTION) {
+            return;
+        }
+        unsubscribeAllPanels();
+        try {
+            facade.logout();
+        } catch (RuntimeException ignored) {
+        }
+        SwingUtilities.invokeLater(() -> {
+            LoginFrame loginFrame = new LoginFrame(facade, eventPublisher);
+            loginFrame.setVisible(true);
+            dispose();
+        });
     }
-    unsubscribeAllPanels();
-    try {
-        facade.logout();
-    } catch (RuntimeException ignored) {
-    }
-    SwingUtilities.invokeLater(() -> {
-        LoginFrame loginFrame = new LoginFrame(facade, eventPublisher);
-        loginFrame.setVisible(true);
-        dispose();
-    });
-}
 
     public void showNotification(String message) {
         SwingUtilities.invokeLater(() -> {

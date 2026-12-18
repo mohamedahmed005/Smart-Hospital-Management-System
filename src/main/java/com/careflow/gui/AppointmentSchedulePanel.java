@@ -15,6 +15,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -92,24 +94,13 @@ public class AppointmentSchedulePanel extends JPanel implements HospitalEventLis
         dateField.addActionListener(e -> applyDateInput());
 
         JPanel topCard = new UiTheme.Card(UiTheme.TEAL);
-        JPanel topRow = new JPanel(new BorderLayout(12, 0));
-        topRow.setOpaque(false);
+        JPanel topContent = new JPanel();
+        topContent.setLayout(new BoxLayout(topContent, BoxLayout.Y_AXIS));
+        topContent.setOpaque(false);
 
-        JPanel filterGroup = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-        filterGroup.setOpaque(false);
-        filterGroup.add(UiTheme.label("Appointments", Font.BOLD, 16, UiTheme.INK));
-        filterGroup.add(UiTheme.label("Doctor:", Font.PLAIN, 12, UiTheme.MUTED));
-        filterGroup.add(doctorCombo);
-        filterGroup.add(UiTheme.label("View:", Font.PLAIN, 12, UiTheme.MUTED));
-        filterGroup.add(viewModeCombo);
-        filterGroup.add(UiTheme.secondaryButton("<", () -> shiftDate(-1)));
-        filterGroup.add(dateField);
-        filterGroup.add(UiTheme.secondaryButton(">", () -> shiftDate(1)));
-        filterGroup.add(UiTheme.secondaryButton("Today", () -> {
-            this.selectedDate = LocalDate.now();
-            dateField.setText(selectedDate.format(DATE_FMT));
-            refreshSchedule();
-        }));
+        JPanel headerRow = new JPanel(new BorderLayout(12, 0));
+        headerRow.setOpaque(false);
+        headerRow.add(UiTheme.label("Appointments", Font.BOLD, 16, UiTheme.INK), BorderLayout.WEST);
 
         JPanel actionGroup = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         actionGroup.setOpaque(false);
@@ -132,10 +123,27 @@ public class AppointmentSchedulePanel extends JPanel implements HospitalEventLis
                 onCancelAppointment(id);
             }
         }));
+        headerRow.add(actionGroup, BorderLayout.EAST);
 
-        topRow.add(filterGroup, BorderLayout.WEST);
-        topRow.add(actionGroup, BorderLayout.EAST);
-        topCard.add(topRow, BorderLayout.CENTER);
+        JPanel filterGroup = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        filterGroup.setOpaque(false);
+        filterGroup.add(UiTheme.label("Doctor:", Font.PLAIN, 12, UiTheme.MUTED));
+        filterGroup.add(doctorCombo);
+        filterGroup.add(UiTheme.label("View:", Font.PLAIN, 12, UiTheme.MUTED));
+        filterGroup.add(viewModeCombo);
+        filterGroup.add(UiTheme.secondaryButton("<", () -> shiftDate(-1)));
+        filterGroup.add(dateField);
+        filterGroup.add(UiTheme.secondaryButton(">", () -> shiftDate(1)));
+        filterGroup.add(UiTheme.secondaryButton("Today", () -> {
+            this.selectedDate = LocalDate.now();
+            dateField.setText(selectedDate.format(DATE_FMT));
+            refreshSchedule();
+        }));
+
+        topContent.add(headerRow);
+        topContent.add(Box.createVerticalStrut(10));
+        topContent.add(filterGroup);
+        topCard.add(topContent, BorderLayout.CENTER);
         add(topCard, BorderLayout.NORTH);
 
         add(UiTheme.tableCard(UiTheme.label("Schedule", Font.BOLD, 14, UiTheme.INK), scheduleTable),
