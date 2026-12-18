@@ -130,11 +130,13 @@ public class HospitalAccessProxy implements IHospitalFacade {
 
     @Override
     public Department addDepartment(Department dept) {
+        verifyPermission(Permission.MANAGE_DEPARTMENTS);
         return realFacade.addDepartment(dept);
     }
 
     @Override
     public void updateDepartment(Department dept) {
+        verifyPermission(Permission.MANAGE_DEPARTMENTS);
         realFacade.updateDepartment(dept);
     }
 
@@ -145,21 +147,25 @@ public class HospitalAccessProxy implements IHospitalFacade {
 
     @Override
     public Doctor addDoctor(Doctor doctor) {
+        verifyPermission(Permission.MANAGE_DOCTORS);
         return realFacade.addDoctor(doctor);
     }
 
     @Override
     public void updateDoctor(Doctor doctor) {
+        verifyPermission(Permission.MANAGE_DOCTORS);
         realFacade.updateDoctor(doctor);
     }
 
     @Override
     public void deactivateDoctor(String doctorId) {
+        verifyPermission(Permission.MANAGE_DOCTORS);
         realFacade.deactivateDoctor(doctorId);
     }
 
     @Override
     public void configureWorkingSchedule(String doctorId, List<WorkingHours> schedule, int slotMin, double fee) {
+        verifyPermission(Permission.MANAGE_DOCTORS);
         realFacade.configureWorkingSchedule(doctorId, schedule, slotMin, fee);
     }
 
