@@ -2,15 +2,15 @@
 package com.careflow.model;
 
 public class DashboardSummary {
-    private int patientsToday;
-    private int appointmentsToday;
-    private int awaitingCheckIn;
-    private int waitingQueueCount;
-    private double avgWaitMinutes;
-    private int completedConsultations;
-    private int cancelledCount;
-    private double revenueToday;
-    private int lowStockCount;
+    private final int patientsToday;
+    private final int appointmentsToday;
+    private final int awaitingCheckIn;
+    private final int waitingQueueCount;
+    private final double avgWaitMinutes;
+    private final int completedConsultations;
+    private final int cancelledCount;
+    private final double revenueToday;
+    private final int lowStockCount;
 
     public DashboardSummary(int patientsToday, int appointmentsToday,
                             int awaitingCheckIn, int waitingQueueCount,
