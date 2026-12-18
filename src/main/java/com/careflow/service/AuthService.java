@@ -17,7 +17,23 @@ public class AuthService {
     }
 
     public User login(String username, String password) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (username == null || username.isBlank() || password == null || password.isBlank()) {
+            throw new IllegalArgumentException("Username and password are required.");
+        }
+        String trimmedUsername = username.trim();
+        for (User user : userRepo.findAll()) {
+            if (user.getUsername() != null && user.getUsername().equalsIgnoreCase(trimmedUsername)) {
+                if (!user.isActive()) {
+                    throw new IllegalStateException("User account is deactivated.");
+                }
+                if (user.authenticate(password)) {
+                    this.currentUser = user;
+                    return user;
+                }
+                throw new IllegalArgumentException("Invalid username or password.");
+            }
+        }
+        throw new IllegalArgumentException("Invalid username or password.");
     }
 
     public void logout() {
@@ -29,30 +45,85 @@ public class AuthService {
     }
 
     public boolean hasRole(Set<UserRole> allowedRoles) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (currentUser == null || allowedRoles == null || allowedRoles.isEmpty()) {
+            return false;
+        }
+        return allowedRoles.contains(currentUser.getRole());
     }
 
     public boolean hasPermission(Permission permission) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (currentUser == null || permission == null) {
+            return false;
+        }
+        return currentUser.hasPermission(permission);
     }
 
     public void createUser(User user) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (user == null || user.getId() == null || user.getId().isBlank()) {
+            throw new IllegalArgumentException("User and user ID are required.");
+        }
+        if (user.getUsername() == null || user.getUsername().isBlank()) {
+            throw new IllegalArgumentException("Username is required.");
+        }
+        String trimmedUsername = user.getUsername().trim();
+        for (User existing : userRepo.findAll()) {
+            if (existing.getId().equals(user.getId())) {
+                throw new IllegalArgumentException("User ID already exists.");
+            }
+            if (existing.getUsername() != null && existing.getUsername().equalsIgnoreCase(trimmedUsername)) {
+                throw new IllegalArgumentException("Username already exists.");
+            }
+        }
+        userRepo.save(user);
     }
 
     public void updateUser(User user) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (user == null || user.getId() == null || user.getId().isBlank()) {
+            throw new IllegalArgumentException("User and user ID are required.");
+        }
+        if (userRepo.findById(user.getId()).isEmpty()) {
+            throw new IllegalArgumentException("User not found.");
+        }
+        if (user.getUsername() != null && !user.getUsername().isBlank()) {
+            String trimmedUsername = user.getUsername().trim();
+            for (User existing : userRepo.findAll()) {
+                if (!existing.getId().equals(user.getId())
+                        && existing.getUsername() != null
+                        && existing.getUsername().equalsIgnoreCase(trimmedUsername)) {
+                    throw new IllegalArgumentException("Username already exists.");
+                }
+            }
+        }
+        userRepo.save(user);
     }
 
     public void deactivateUser(String userId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (userId == null || userId.isBlank()) {
+            throw new IllegalArgumentException("User ID is required.");
+        }
+        Optional<User> existing = userRepo.findById(userId);
+        if (existing.isEmpty()) {
+            throw new IllegalArgumentException("User not found.");
+        }
+        User user = existing.get();
+        user.deactivate();
+        userRepo.save(user);
     }
 
     public List<User> getAllUsers() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return userRepo.findAll();
     }
 
     public void updateUserPermissions(String userId, Set<Permission> permissions) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        if (userId == null || userId.isBlank()) {
+            throw new IllegalArgumentException("User ID is required.");
+        }
+        Optional<User> existing = userRepo.findById(userId);
+        if (existing.isEmpty()) {
+            throw new IllegalArgumentException("User not found.");
+        }
+        User user = existing.get();
+        user.updatePermissions(permissions);
+        userRepo.save(user);
     }
 }
