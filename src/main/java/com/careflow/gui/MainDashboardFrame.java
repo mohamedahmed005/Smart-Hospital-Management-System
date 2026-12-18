@@ -1,11 +1,5 @@
 package com.careflow.gui;
 
-import com.careflow.model.User;
-import com.careflow.model.UserRole;
-import com.careflow.pattern.facade.IHospitalFacade;
-import com.careflow.pattern.observer.HospitalEventListener;
-import com.careflow.pattern.observer.HospitalEventPublisher;
-
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -29,6 +23,12 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
+
+import com.careflow.model.User;
+import com.careflow.model.UserRole;
+import com.careflow.pattern.facade.IHospitalFacade;
+import com.careflow.pattern.observer.HospitalEventListener;
+import com.careflow.pattern.observer.HospitalEventPublisher;
 
 public class MainDashboardFrame extends JFrame {
     private final IHospitalFacade facade;
@@ -254,22 +254,26 @@ public class MainDashboardFrame extends JFrame {
     }
 
     public void onLogout() {
-        int confirm = JOptionPane.showConfirmDialog(
-                this,
-                "Are you sure you want to log out?",
-                "Confirm Logout",
-                JOptionPane.YES_NO_OPTION
-        );
-        if (confirm != JOptionPane.YES_OPTION) {
-            return;
-        }
-        unsubscribeAllPanels();
-        try {
-            facade.logout();
-        } catch (RuntimeException ignored) {
-        }
-        dispose();
+    int confirm = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to log out?",
+            "Confirm Logout",
+            JOptionPane.YES_NO_OPTION
+    );
+    if (confirm != JOptionPane.YES_OPTION) {
+        return;
     }
+    unsubscribeAllPanels();
+    try {
+        facade.logout();
+    } catch (RuntimeException ignored) {
+    }
+    SwingUtilities.invokeLater(() -> {
+        LoginFrame loginFrame = new LoginFrame(facade, eventPublisher);
+        loginFrame.setVisible(true);
+        dispose();
+    });
+}
 
     public void showNotification(String message) {
         SwingUtilities.invokeLater(() -> {
