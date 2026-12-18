@@ -1,14 +1,13 @@
+
 package com.careflow.repository;
 
 import com.careflow.model.Invoice;
 import com.careflow.model.InvoiceStatus;
-import java.nio.file.Path;
+
 import java.util.List;
 
-public class InvoiceRepository extends FileRepository<Invoice, String> {
-    public InvoiceRepository(Path filePath) {
-        super(filePath);
-    }
+public class InvoiceRepository
+        extends FileRepository<Invoice, String> {
 
     @Override
     protected String extractId(Invoice entity) {
@@ -16,10 +15,15 @@ public class InvoiceRepository extends FileRepository<Invoice, String> {
     }
 
     public List<Invoice> findByPatientId(String patientId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return findAll().stream()
+                .filter(invoice ->
+                        invoice.getPatientId().equals(patientId))
+                .toList();
     }
 
     public List<Invoice> findByStatus(InvoiceStatus status) {
-        throw new UnsupportedOperationException("Not implemented yet.");
+        return findAll().stream()
+                .filter(invoice -> invoice.getStatus() == status)
+                .toList();
     }
 }
