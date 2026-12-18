@@ -39,26 +39,7 @@ public class Department implements Serializable {
         doctor.setDepartmentId(this.departmentId);
     }
 
-    // public void removeDoctor(String doctorId) {
-    //     for (Doctor existingDoctor : getActiveDoctors()) {
-    //         if (existingDoctor.getId().equals(doctorId)) {
-    //             existingDoctor.deactivate();
-    //             return;
-    //         }
-    //     }
-    //     throw new IllegalArgumentException("Doctor with ID " + doctorId + " not found in the department.");
-    // }
 
-    // public List<Doctor> getActiveDoctors() {
-    //    for (Doctor doctor : DoctorRepository.getAllDoctors()) {
-    //         if (doctor.getDepartmentId().equals(this.departmentId) && doctor.isActive()) {
-    //             return Collections.singletonList(doctor);
-    //         }
-    //     }
-    //     return Collections.emptyList();
-    // }
-    // gemini tell me this methods without any using now 
-    // and there is to methods in other classes will handle them
     public void setDepartmentId(String departmentId) {
         if (departmentId == null || departmentId.isBlank()) {
             throw new IllegalArgumentException("Department ID cannot be null or empty.");

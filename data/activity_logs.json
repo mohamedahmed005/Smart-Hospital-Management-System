@@ -3690,9 +3690,16 @@
     "timestamp": "2026-12-14T19:30"
   },
   {
+<<<<<<< HEAD
     "entryId": "LOG-17A2C6D2",
     "eventType": "QUEUE_UPDATED",
     "description": "Queue policy changed to Priority First",
     "timestamp": "2026-12-18T22:44:06.052910200"
+=======
+    "entryId": "LOG-668EF191",
+    "eventType": "PATIENT_REGISTERED",
+    "description": "Registered patient P-3D7E4D",
+    "timestamp": "2026-12-18T23:19:48.846255800"
+>>>>>>> 5b4a676ffe0aebc7840c01b35935b7df0eca11ad
   }
 ]
