@@ -3,3690 +3,3696 @@
     "entryId": "LOG-1001",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4382 completed for Mahmoud Gamal (Dr Ahmed Mansour)",
-    "timestamp": "2026-12-04T10:48:00"
+    "timestamp": "2026-12-04T10:48"
   },
   {
     "entryId": "LOG-1004",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4383 completed for Hamza Nabil (Dr Magdy Sobhy)",
-    "timestamp": "2026-12-04T10:49:00"
+    "timestamp": "2026-12-04T10:49"
   },
   {
     "entryId": "LOG-1002",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3977 dispensed by Tarek Samir",
-    "timestamp": "2026-12-04T10:54:00"
+    "timestamp": "2026-12-04T10:54"
   },
   {
     "entryId": "LOG-1005",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3978 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-04T10:55:00"
+    "timestamp": "2026-12-04T10:55"
   },
   {
     "entryId": "LOG-1003",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1234.00 (CASH) received for INV-2026-4382",
-    "timestamp": "2026-12-04T11:11:00"
+    "timestamp": "2026-12-04T11:11"
   },
   {
     "entryId": "LOG-1006",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4384 completed for Rana Zaki (Dr Amira ElSawy)",
-    "timestamp": "2026-12-04T12:22:00"
+    "timestamp": "2026-12-04T12:22"
   },
   {
     "entryId": "LOG-1007",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3979 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-04T12:28:00"
+    "timestamp": "2026-12-04T12:28"
   },
   {
     "entryId": "LOG-1008",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1127.00 (CASH) received for INV-2026-4384",
-    "timestamp": "2026-12-04T12:31:00"
+    "timestamp": "2026-12-04T12:31"
   },
   {
     "entryId": "LOG-1009",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4385 completed for Jana Mostafa (Dr Amr Hassan)",
-    "timestamp": "2026-12-04T13:22:00"
+    "timestamp": "2026-12-04T13:22"
   },
   {
     "entryId": "LOG-1010",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3980 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-04T13:28:00"
+    "timestamp": "2026-12-04T13:28"
   },
   {
     "entryId": "LOG-1011",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 830.00 (CARD) received for INV-2026-4385",
-    "timestamp": "2026-12-04T13:43:00"
+    "timestamp": "2026-12-04T13:43"
   },
   {
     "entryId": "LOG-1012",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4386 completed for Menna Rashed (Dr Heba ElGendy)",
-    "timestamp": "2026-12-04T13:48:00"
+    "timestamp": "2026-12-04T13:48"
   },
   {
     "entryId": "LOG-1013",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3981 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-04T13:54:00"
+    "timestamp": "2026-12-04T13:54"
   },
   {
     "entryId": "LOG-1014",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 812.00 (CASH) received for INV-2026-4386",
-    "timestamp": "2026-12-04T13:54:00"
+    "timestamp": "2026-12-04T13:54"
   },
   {
     "entryId": "LOG-1015",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4387 completed for Yasmin ElGamal (Dr Noha Ibrahim)",
-    "timestamp": "2026-12-04T14:24:00"
+    "timestamp": "2026-12-04T14:24"
   },
   {
     "entryId": "LOG-1017",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4388 completed for Naglaa Refaat (Dr Ahmed Mansour)",
-    "timestamp": "2026-12-04T14:57:00"
+    "timestamp": "2026-12-04T14:57"
   },
   {
     "entryId": "LOG-1018",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1250.00 (CARD) received for INV-2026-4388",
-    "timestamp": "2026-12-04T15:16:00"
+    "timestamp": "2026-12-04T15:16"
   },
   {
     "entryId": "LOG-1019",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4389 completed for Marwan Abdelaziz (Dr Magdy Sobhy)",
-    "timestamp": "2026-12-04T15:27:00"
+    "timestamp": "2026-12-04T15:27"
   },
   {
     "entryId": "LOG-1020",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3984 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-04T15:33:00"
+    "timestamp": "2026-12-04T15:33"
   },
   {
     "entryId": "LOG-1021",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1322.00 (CARD) received for INV-2026-4389",
-    "timestamp": "2026-12-04T15:39:00"
+    "timestamp": "2026-12-04T15:39"
   },
   {
     "entryId": "LOG-1022",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4390 completed for Amira Gaber (Dr Heba ElGendy)",
-    "timestamp": "2026-12-04T17:27:00"
+    "timestamp": "2026-12-04T17:27"
   },
   {
     "entryId": "LOG-1023",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3985 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-04T17:33:00"
+    "timestamp": "2026-12-04T17:33"
   },
   {
     "entryId": "LOG-1025",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4391 completed for Habiba Barakat (Dr Rania Lotfy)",
-    "timestamp": "2026-12-05T08:54:00"
+    "timestamp": "2026-12-05T08:54"
   },
   {
     "entryId": "LOG-1026",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3986 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-05T09:00:00"
+    "timestamp": "2026-12-05T09:00"
   },
   {
     "entryId": "LOG-1027",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 632.00 (CARD) received for INV-2026-4391",
-    "timestamp": "2026-12-05T09:16:00"
+    "timestamp": "2026-12-05T09:16"
   },
   {
     "entryId": "LOG-1031",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4393 completed for Adham Naguib (Dr Tamer Ossama)",
-    "timestamp": "2026-12-05T10:18:00"
+    "timestamp": "2026-12-05T10:18"
   },
   {
     "entryId": "LOG-1032",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3988 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-05T10:24:00"
+    "timestamp": "2026-12-05T10:24"
   },
   {
     "entryId": "LOG-1028",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4392 completed for Eman Helmy (Dr Noha Ibrahim)",
-    "timestamp": "2026-12-05T10:27:00"
+    "timestamp": "2026-12-05T10:27"
   },
   {
     "entryId": "LOG-1033",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 631.00 (CASH) received for INV-2026-4393",
-    "timestamp": "2026-12-05T10:29:00"
+    "timestamp": "2026-12-05T10:29"
   },
   {
     "entryId": "LOG-1029",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3987 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-05T10:33:00"
+    "timestamp": "2026-12-05T10:33"
   },
   {
     "entryId": "LOG-1030",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 920.00 (CASH) received for INV-2026-4392",
-    "timestamp": "2026-12-05T10:33:00"
+    "timestamp": "2026-12-05T10:33"
   },
   {
     "entryId": "LOG-1034",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4394 completed for Ziad Mahmoud (Dr Karim Fouad)",
-    "timestamp": "2026-12-05T10:58:00"
+    "timestamp": "2026-12-05T10:58"
   },
   {
     "entryId": "LOG-1035",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3989 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-05T11:04:00"
+    "timestamp": "2026-12-05T11:04"
   },
   {
     "entryId": "LOG-1036",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1032.00 (CASH) received for INV-2026-4394",
-    "timestamp": "2026-12-05T11:06:00"
+    "timestamp": "2026-12-05T11:06"
   },
   {
     "entryId": "LOG-1039",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4396 completed for Nour Hossam (Dr Reem Youssef)",
-    "timestamp": "2026-12-05T11:20:00"
+    "timestamp": "2026-12-05T11:20"
   },
   {
     "entryId": "LOG-1037",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4395 completed for Hala Nassar (Dr Amr Hassan)",
-    "timestamp": "2026-12-05T11:23:00"
+    "timestamp": "2026-12-05T11:23"
   },
   {
     "entryId": "LOG-1040",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3990 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-05T11:26:00"
+    "timestamp": "2026-12-05T11:26"
   },
   {
     "entryId": "LOG-1038",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 770.00 (CARD) received for INV-2026-4395",
-    "timestamp": "2026-12-05T11:39:00"
+    "timestamp": "2026-12-05T11:39"
   },
   {
     "entryId": "LOG-1042",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4397 completed for Amira Ragab (Dr Ahmed Mansour)",
-    "timestamp": "2026-12-05T11:57:00"
+    "timestamp": "2026-12-05T11:57"
   },
   {
     "entryId": "LOG-1043",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 820.00 (CARD) received for INV-2026-4397",
-    "timestamp": "2026-12-05T12:06:00"
+    "timestamp": "2026-12-05T12:06"
   },
   {
     "entryId": "LOG-1044",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4398 completed for Bassem Fawzy (Dr Sherif Kamal)",
-    "timestamp": "2026-12-05T13:22:00"
+    "timestamp": "2026-12-05T13:22"
   },
   {
     "entryId": "LOG-1045",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 620.00 (CARD) received for INV-2026-4398",
-    "timestamp": "2026-12-05T13:27:00"
+    "timestamp": "2026-12-05T13:27"
   },
   {
     "entryId": "LOG-1046",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4399 completed for Dina Nabil (Dr Naglaa Shawky)",
-    "timestamp": "2026-12-05T13:53:00"
+    "timestamp": "2026-12-05T13:53"
   },
   {
     "entryId": "LOG-1047",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 600.00 (CASH) received for INV-2026-4399",
-    "timestamp": "2026-12-05T14:15:00"
+    "timestamp": "2026-12-05T14:15"
   },
   {
     "entryId": "LOG-1048",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4400 completed for Mostafa Mansour (Dr Sameh ElKholy)",
-    "timestamp": "2026-12-05T14:21:00"
+    "timestamp": "2026-12-05T14:21"
   },
   {
     "entryId": "LOG-1051",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4401 completed for Hossam Mansour (Dr Heba ElGendy)",
-    "timestamp": "2026-12-05T14:21:00"
+    "timestamp": "2026-12-05T14:21"
   },
   {
     "entryId": "LOG-1049",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3994 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-05T14:27:00"
+    "timestamp": "2026-12-05T14:27"
   },
   {
     "entryId": "LOG-1052",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3995 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-05T14:27:00"
+    "timestamp": "2026-12-05T14:27"
   },
   {
     "entryId": "LOG-1054",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4402 completed for Habiba Abdelaziz (Dr Amira ElSawy)",
-    "timestamp": "2026-12-05T14:27:00"
+    "timestamp": "2026-12-05T14:27"
   },
   {
     "entryId": "LOG-1050",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1316.00 (CASH) received for INV-2026-4400",
-    "timestamp": "2026-12-05T14:33:00"
+    "timestamp": "2026-12-05T14:33"
   },
   {
     "entryId": "LOG-1055",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3996 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-05T14:33:00"
+    "timestamp": "2026-12-05T14:33"
   },
   {
     "entryId": "LOG-1056",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 726.00 (CASH) received for INV-2026-4402",
-    "timestamp": "2026-12-05T14:41:00"
+    "timestamp": "2026-12-05T14:41"
   },
   {
     "entryId": "LOG-1053",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1076.00 (CARD) received for INV-2026-4401",
-    "timestamp": "2026-12-05T14:44:00"
+    "timestamp": "2026-12-05T14:44"
   },
   {
     "entryId": "LOG-1057",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4403 completed for Rasha ElGendy (Dr Sherif Kamal)",
-    "timestamp": "2026-12-05T15:25:00"
+    "timestamp": "2026-12-05T15:25"
   },
   {
     "entryId": "LOG-1058",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3997 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-05T15:31:00"
+    "timestamp": "2026-12-05T15:31"
   },
   {
     "entryId": "LOG-1059",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 2164.00 (CARD) received for INV-2026-4403",
-    "timestamp": "2026-12-05T15:32:00"
+    "timestamp": "2026-12-05T15:32"
   },
   {
     "entryId": "LOG-1060",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4404 completed for Sameh Samir (Dr Sara Tarek)",
-    "timestamp": "2026-12-05T15:54:00"
+    "timestamp": "2026-12-05T15:54"
   },
   {
     "entryId": "LOG-1063",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4405 completed for Dina Refaat (Dr Heba ElGendy)",
-    "timestamp": "2026-12-05T15:58:00"
+    "timestamp": "2026-12-05T15:58"
   },
   {
     "entryId": "LOG-1061",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3998 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-05T16:00:00"
+    "timestamp": "2026-12-05T16:00"
   },
   {
     "entryId": "LOG-1064",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-3999 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-05T16:04:00"
+    "timestamp": "2026-12-05T16:04"
   },
   {
     "entryId": "LOG-1065",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1168.00 (CASH) received for INV-2026-4405",
-    "timestamp": "2026-12-05T16:14:00"
+    "timestamp": "2026-12-05T16:14"
   },
   {
     "entryId": "LOG-1066",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4406 completed for Basma Hamdy (Dr Heba ElGendy)",
-    "timestamp": "2026-12-05T16:27:00"
+    "timestamp": "2026-12-05T16:27"
   },
   {
     "entryId": "LOG-1067",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4000 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-05T16:33:00"
+    "timestamp": "2026-12-05T16:33"
   },
   {
     "entryId": "LOG-1068",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 790.00 (CARD) received for INV-2026-4406",
-    "timestamp": "2026-12-05T16:44:00"
+    "timestamp": "2026-12-05T16:44"
   },
   {
     "entryId": "LOG-1069",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4407 completed for Manal Fathy (Dr Naglaa Shawky)",
-    "timestamp": "2026-12-05T17:24:00"
+    "timestamp": "2026-12-05T17:24"
   },
   {
     "entryId": "LOG-1070",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4001 dispensed by Tarek Samir",
-    "timestamp": "2026-12-05T17:30:00"
+    "timestamp": "2026-12-05T17:30"
   },
   {
     "entryId": "LOG-1071",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4408 completed for Reda Helmy (Dr Mariam Helmy)",
-    "timestamp": "2026-12-05T18:52:00"
+    "timestamp": "2026-12-05T18:52"
   },
   {
     "entryId": "LOG-1072",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4002 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-05T18:58:00"
+    "timestamp": "2026-12-05T18:58"
   },
   {
     "entryId": "LOG-1073",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4409 completed for Mahmoud Fawzy (Dr Sameh ElKholy)",
-    "timestamp": "2026-12-06T09:28:00"
+    "timestamp": "2026-12-06T09:28"
   },
   {
     "entryId": "LOG-1074",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4003 dispensed by Tarek Samir",
-    "timestamp": "2026-12-06T09:34:00"
+    "timestamp": "2026-12-06T09:34"
   },
   {
     "entryId": "LOG-1075",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1034.00 (CARD) received for INV-2026-4409",
-    "timestamp": "2026-12-06T09:37:00"
+    "timestamp": "2026-12-06T09:37"
   },
   {
     "entryId": "LOG-1076",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4410 completed for Mohamed Abdelrahman (Dr Amr Hassan)",
-    "timestamp": "2026-12-06T10:58:00"
+    "timestamp": "2026-12-06T10:58"
   },
   {
     "entryId": "LOG-1077",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4004 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-06T11:04:00"
+    "timestamp": "2026-12-06T11:04"
   },
   {
     "entryId": "LOG-1078",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 884.00 (CARD) received for INV-2026-4410",
-    "timestamp": "2026-12-06T11:11:00"
+    "timestamp": "2026-12-06T11:11"
   },
   {
     "entryId": "LOG-1079",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4411 completed for Hager Nassar (Dr Amira ElSawy)",
-    "timestamp": "2026-12-06T11:51:00"
+    "timestamp": "2026-12-06T11:51"
   },
   {
     "entryId": "LOG-1080",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4005 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-06T11:57:00"
+    "timestamp": "2026-12-06T11:57"
   },
   {
     "entryId": "LOG-1081",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1444.00 (CASH) received for INV-2026-4411",
-    "timestamp": "2026-12-06T12:16:00"
+    "timestamp": "2026-12-06T12:16"
   },
   {
     "entryId": "LOG-1082",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4412 completed for Omar Moussa (Dr Mona ElShazly)",
-    "timestamp": "2026-12-06T12:22:00"
+    "timestamp": "2026-12-06T12:22"
   },
   {
     "entryId": "LOG-1084",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4413 completed for Talia ElWakeel (Dr Amira ElSawy)",
-    "timestamp": "2026-12-06T12:27:00"
+    "timestamp": "2026-12-06T12:27"
   },
   {
     "entryId": "LOG-1083",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4006 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-06T12:28:00"
+    "timestamp": "2026-12-06T12:28"
   },
   {
     "entryId": "LOG-1085",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4007 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-06T12:33:00"
+    "timestamp": "2026-12-06T12:33"
   },
   {
     "entryId": "LOG-1087",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4414 completed for Doaa Naguib (Dr Khaled Nabil)",
-    "timestamp": "2026-12-06T12:50:00"
+    "timestamp": "2026-12-06T12:50"
   },
   {
     "entryId": "LOG-1088",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4008 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-06T12:56:00"
+    "timestamp": "2026-12-06T12:56"
   },
   {
     "entryId": "LOG-1090",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4415 completed for Amr Youssef (Dr Rania Lotfy)",
-    "timestamp": "2026-12-06T12:58:00"
+    "timestamp": "2026-12-06T12:58"
   },
   {
     "entryId": "LOG-1089",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 458.00 (CASH) received for INV-2026-4414",
-    "timestamp": "2026-12-06T13:06:00"
+    "timestamp": "2026-12-06T13:06"
   },
   {
     "entryId": "LOG-1091",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 522.00 (CARD) received for INV-2026-4415",
-    "timestamp": "2026-12-06T13:06:00"
+    "timestamp": "2026-12-06T13:06"
   },
   {
     "entryId": "LOG-1092",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4416 completed for Lina Refaat (Dr Khaled Nabil)",
-    "timestamp": "2026-12-06T13:22:00"
+    "timestamp": "2026-12-06T13:22"
   },
   {
     "entryId": "LOG-1095",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4417 completed for Amr Youssef (Dr Adel ElSherbiny)",
-    "timestamp": "2026-12-06T13:24:00"
+    "timestamp": "2026-12-06T13:24"
   },
   {
     "entryId": "LOG-1093",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4010 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-06T13:28:00"
+    "timestamp": "2026-12-06T13:28"
   },
   {
     "entryId": "LOG-1097",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 688.00 (CARD) received for INV-2026-4417",
-    "timestamp": "2026-12-06T13:29:00"
+    "timestamp": "2026-12-06T13:29"
   },
   {
     "entryId": "LOG-1096",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4011 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-06T13:30:00"
+    "timestamp": "2026-12-06T13:30"
   },
   {
     "entryId": "LOG-1094",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 585.00 (CASH) received for INV-2026-4416",
-    "timestamp": "2026-12-06T13:42:00"
+    "timestamp": "2026-12-06T13:42"
   },
   {
     "entryId": "LOG-1098",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4418 completed for Hassan Abdelrahman (Dr Noha Ibrahim)",
-    "timestamp": "2026-12-06T14:18:00"
+    "timestamp": "2026-12-06T14:18"
   },
   {
     "entryId": "LOG-1101",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4419 completed for Dina Nabil (Dr Sameh ElKholy)",
-    "timestamp": "2026-12-06T14:21:00"
+    "timestamp": "2026-12-06T14:21"
   },
   {
     "entryId": "LOG-1099",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4012 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-06T14:24:00"
+    "timestamp": "2026-12-06T14:24"
   },
   {
     "entryId": "LOG-1102",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4013 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-06T14:27:00"
+    "timestamp": "2026-12-06T14:27"
   },
   {
     "entryId": "LOG-1103",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4420 completed for Mostafa Fouad (Dr Sara Tarek)",
-    "timestamp": "2026-12-06T14:48:00"
+    "timestamp": "2026-12-06T14:48"
   },
   {
     "entryId": "LOG-1108",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4422 completed for Malek ElKholy (Dr Mariam Helmy)",
-    "timestamp": "2026-12-06T14:53:00"
+    "timestamp": "2026-12-06T14:53"
   },
   {
     "entryId": "LOG-1104",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4014 dispensed by Tarek Samir",
-    "timestamp": "2026-12-06T14:54:00"
+    "timestamp": "2026-12-06T14:54"
   },
   {
     "entryId": "LOG-1106",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4421 completed for Amira Gaber (Dr Khaled Nabil)",
-    "timestamp": "2026-12-06T14:55:00"
+    "timestamp": "2026-12-06T14:55"
   },
   {
     "entryId": "LOG-1109",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4015 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-06T14:59:00"
+    "timestamp": "2026-12-06T14:59"
   },
   {
     "entryId": "LOG-1110",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 628.00 (CASH) received for INV-2026-4422",
-    "timestamp": "2026-12-06T15:12:00"
+    "timestamp": "2026-12-06T15:12"
   },
   {
     "entryId": "LOG-1107",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 450.00 (CASH) received for INV-2026-4421",
-    "timestamp": "2026-12-06T15:13:00"
+    "timestamp": "2026-12-06T15:13"
   },
   {
     "entryId": "LOG-1111",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4423 completed for Hamza Kamal (Dr Amr Hassan)",
-    "timestamp": "2026-12-06T15:24:00"
+    "timestamp": "2026-12-06T15:24"
   },
   {
     "entryId": "LOG-1113",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4424 completed for Ramy Gaber (Dr Naglaa Shawky)",
-    "timestamp": "2026-12-06T15:57:00"
+    "timestamp": "2026-12-06T15:57"
   },
   {
     "entryId": "LOG-1115",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4425 completed for Amira Kamal (Dr Omar ElWakeel)",
-    "timestamp": "2026-12-06T15:59:00"
+    "timestamp": "2026-12-06T15:59"
   },
   {
     "entryId": "LOG-1116",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4018 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-06T16:05:00"
+    "timestamp": "2026-12-06T16:05"
   },
   {
     "entryId": "LOG-1114",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 600.00 (CASH) received for INV-2026-4424",
-    "timestamp": "2026-12-06T16:06:00"
+    "timestamp": "2026-12-06T16:06"
   },
   {
     "entryId": "LOG-1121",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4427 completed for Hazem Moussa (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-06T16:20:00"
+    "timestamp": "2026-12-06T16:20"
   },
   {
     "entryId": "LOG-1118",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4426 completed for Ayman ElBanna (Dr Yasser Galal)",
-    "timestamp": "2026-12-06T16:25:00"
+    "timestamp": "2026-12-06T16:25"
   },
   {
     "entryId": "LOG-1122",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4020 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-06T16:26:00"
+    "timestamp": "2026-12-06T16:26"
   },
   {
     "entryId": "LOG-1124",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4428 completed for Amr ElGamal (Dr Magdy Sobhy)",
-    "timestamp": "2026-12-06T16:26:00"
+    "timestamp": "2026-12-06T16:26"
   },
   {
     "entryId": "LOG-1119",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4019 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-06T16:31:00"
+    "timestamp": "2026-12-06T16:31"
   },
   {
     "entryId": "LOG-1125",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4021 dispensed by Tarek Samir",
-    "timestamp": "2026-12-06T16:32:00"
+    "timestamp": "2026-12-06T16:32"
   },
   {
     "entryId": "LOG-1123",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1129.00 (CASH) received for INV-2026-4427",
-    "timestamp": "2026-12-06T16:36:00"
+    "timestamp": "2026-12-06T16:36"
   },
   {
     "entryId": "LOG-1120",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 518.00 (CARD) received for INV-2026-4426",
-    "timestamp": "2026-12-06T16:44:00"
+    "timestamp": "2026-12-06T16:44"
   },
   {
     "entryId": "LOG-1126",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4429 completed for Khaled Lotfy (Dr Magdy Sobhy)",
-    "timestamp": "2026-12-06T16:49:00"
+    "timestamp": "2026-12-06T16:49"
   },
   {
     "entryId": "LOG-1127",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4022 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-06T16:55:00"
+    "timestamp": "2026-12-06T16:55"
   },
   {
     "entryId": "LOG-1128",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 656.00 (CASH) received for INV-2026-4429",
-    "timestamp": "2026-12-06T16:56:00"
+    "timestamp": "2026-12-06T16:56"
   },
   {
     "entryId": "LOG-1132",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4431 completed for Samy Samir (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-06T17:18:00"
+    "timestamp": "2026-12-06T17:18"
   },
   {
     "entryId": "LOG-1129",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4430 completed for Shaimaa Fawzy (Dr Yasser Galal)",
-    "timestamp": "2026-12-06T17:28:00"
+    "timestamp": "2026-12-06T17:28"
   },
   {
     "entryId": "LOG-1130",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4023 dispensed by Tarek Samir",
-    "timestamp": "2026-12-06T17:34:00"
+    "timestamp": "2026-12-06T17:34"
   },
   {
     "entryId": "LOG-1133",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1463.00 (CASH) received for INV-2026-4431",
-    "timestamp": "2026-12-06T17:41:00"
+    "timestamp": "2026-12-06T17:41"
   },
   {
     "entryId": "LOG-1131",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 275.00 (CASH) received for INV-2026-4430",
-    "timestamp": "2026-12-06T17:52:00"
+    "timestamp": "2026-12-06T17:52"
   },
   {
     "entryId": "LOG-1134",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4432 completed for Bilal ElGendy (Dr Mariam Helmy)",
-    "timestamp": "2026-12-06T17:52:00"
+    "timestamp": "2026-12-06T17:52"
   },
   {
     "entryId": "LOG-1137",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4433 completed for Hassan Abdelrahman (Dr Wael ElDesouky)",
-    "timestamp": "2026-12-06T17:54:00"
+    "timestamp": "2026-12-06T17:54"
   },
   {
     "entryId": "LOG-1135",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4025 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-06T17:58:00"
+    "timestamp": "2026-12-06T17:58"
   },
   {
     "entryId": "LOG-1138",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4026 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-06T18:00:00"
+    "timestamp": "2026-12-06T18:00"
   },
   {
     "entryId": "LOG-1139",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 620.00 (CARD) received for INV-2026-4433",
-    "timestamp": "2026-12-06T18:04:00"
+    "timestamp": "2026-12-06T18:04"
   },
   {
     "entryId": "LOG-1140",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4434 completed for Injy Hamdy (Dr Ghada ElDeeb)",
-    "timestamp": "2026-12-07T09:26:00"
+    "timestamp": "2026-12-07T09:26"
   },
   {
     "entryId": "LOG-1141",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4027 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-07T09:32:00"
+    "timestamp": "2026-12-07T09:32"
   },
   {
     "entryId": "LOG-1142",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1299.00 (CASH) received for INV-2026-4434",
-    "timestamp": "2026-12-07T09:32:00"
+    "timestamp": "2026-12-07T09:32"
   },
   {
     "entryId": "LOG-1145",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4436 completed for Mazen Kamal (Dr Ashraf Bayoumi)",
-    "timestamp": "2026-12-07T10:19:00"
+    "timestamp": "2026-12-07T10:19"
   },
   {
     "entryId": "LOG-1143",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4435 completed for Yasmin ElDesouky (Dr Rania Lotfy)",
-    "timestamp": "2026-12-07T10:21:00"
+    "timestamp": "2026-12-07T10:21"
   },
   {
     "entryId": "LOG-1146",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4029 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-07T10:25:00"
+    "timestamp": "2026-12-07T10:25"
   },
   {
     "entryId": "LOG-1144",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 480.00 (CASH) received for INV-2026-4435",
-    "timestamp": "2026-12-07T10:40:00"
+    "timestamp": "2026-12-07T10:40"
   },
   {
     "entryId": "LOG-1147",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 913.00 (CASH) received for INV-2026-4436",
-    "timestamp": "2026-12-07T10:42:00"
+    "timestamp": "2026-12-07T10:42"
   },
   {
     "entryId": "LOG-1148",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4437 completed for Farah Mostafa (Dr Khaled Nabil)",
-    "timestamp": "2026-12-07T10:56:00"
+    "timestamp": "2026-12-07T10:56"
   },
   {
     "entryId": "LOG-1149",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4030 dispensed by Tarek Samir",
-    "timestamp": "2026-12-07T11:02:00"
+    "timestamp": "2026-12-07T11:02"
   },
   {
     "entryId": "LOG-1150",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 763.00 (CARD) received for INV-2026-4437",
-    "timestamp": "2026-12-07T11:11:00"
+    "timestamp": "2026-12-07T11:11"
   },
   {
     "entryId": "LOG-1151",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4438 completed for Adel Nabil (Dr Reem Youssef)",
-    "timestamp": "2026-12-07T11:27:00"
+    "timestamp": "2026-12-07T11:27"
   },
   {
     "entryId": "LOG-1152",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4031 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-07T11:33:00"
+    "timestamp": "2026-12-07T11:33"
   },
   {
     "entryId": "LOG-1153",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 643.00 (CASH) received for INV-2026-4438",
-    "timestamp": "2026-12-07T11:40:00"
+    "timestamp": "2026-12-07T11:40"
   },
   {
     "entryId": "LOG-1154",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4439 completed for Hamza Barakat (Dr Ashraf Bayoumi)",
-    "timestamp": "2026-12-07T11:59:00"
+    "timestamp": "2026-12-07T11:59"
   },
   {
     "entryId": "LOG-1155",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4032 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-07T12:05:00"
+    "timestamp": "2026-12-07T12:05"
   },
   {
     "entryId": "LOG-1156",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 719.00 (CARD) received for INV-2026-4439",
-    "timestamp": "2026-12-07T12:07:00"
+    "timestamp": "2026-12-07T12:07"
   },
   {
     "entryId": "LOG-1164",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4443 completed for Magdy Youssef (Dr Tamer Ossama)",
-    "timestamp": "2026-12-07T13:23:00"
+    "timestamp": "2026-12-07T13:23"
   },
   {
     "entryId": "LOG-1157",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4440 completed for Sara ElGendy (Dr Mona ElShazly)",
-    "timestamp": "2026-12-07T13:28:00"
+    "timestamp": "2026-12-07T13:28"
   },
   {
     "entryId": "LOG-1159",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4441 completed for Hana Refaat (Dr Noha Ibrahim)",
-    "timestamp": "2026-12-07T13:28:00"
+    "timestamp": "2026-12-07T13:28"
   },
   {
     "entryId": "LOG-1161",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4442 completed for Mohamed Rashed (Dr Dina Adel)",
-    "timestamp": "2026-12-07T13:29:00"
+    "timestamp": "2026-12-07T13:29"
   },
   {
     "entryId": "LOG-1160",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4034 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-07T13:34:00"
+    "timestamp": "2026-12-07T13:34"
   },
   {
     "entryId": "LOG-1162",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4035 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-07T13:35:00"
+    "timestamp": "2026-12-07T13:35"
   },
   {
     "entryId": "LOG-1165",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 760.00 (CARD) received for INV-2026-4443",
-    "timestamp": "2026-12-07T13:40:00"
+    "timestamp": "2026-12-07T13:40"
   },
   {
     "entryId": "LOG-1158",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 547.00 (CARD) received for INV-2026-4440",
-    "timestamp": "2026-12-07T13:45:00"
+    "timestamp": "2026-12-07T13:45"
   },
   {
     "entryId": "LOG-1169",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4445 completed for Marwan ElGamal (Dr Karim Fouad)",
-    "timestamp": "2026-12-07T13:50:00"
+    "timestamp": "2026-12-07T13:50"
   },
   {
     "entryId": "LOG-1166",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4444 completed for Malak ElShenawy (Dr Noha Ibrahim)",
-    "timestamp": "2026-12-07T13:51:00"
+    "timestamp": "2026-12-07T13:51"
   },
   {
     "entryId": "LOG-1170",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4037 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-07T13:56:00"
+    "timestamp": "2026-12-07T13:56"
   },
   {
     "entryId": "LOG-1167",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4036 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-07T13:57:00"
+    "timestamp": "2026-12-07T13:57"
   },
   {
     "entryId": "LOG-1171",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 896.00 (CASH) received for INV-2026-4445",
-    "timestamp": "2026-12-07T14:10:00"
+    "timestamp": "2026-12-07T14:10"
   },
   {
     "entryId": "LOG-1168",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 790.00 (CASH) received for INV-2026-4444",
-    "timestamp": "2026-12-07T14:12:00"
+    "timestamp": "2026-12-07T14:12"
   },
   {
     "entryId": "LOG-1172",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4446 completed for Seif Adel (Dr Wael ElDesouky)",
-    "timestamp": "2026-12-07T14:55:00"
+    "timestamp": "2026-12-07T14:55"
   },
   {
     "entryId": "LOG-1173",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4038 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-07T15:01:00"
+    "timestamp": "2026-12-07T15:01"
   },
   {
     "entryId": "LOG-1174",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 584.00 (CARD) received for INV-2026-4446",
-    "timestamp": "2026-12-07T15:08:00"
+    "timestamp": "2026-12-07T15:08"
   },
   {
     "entryId": "LOG-1175",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4447 completed for Eyad Barakat (Dr Mohamed Fawzy)",
-    "timestamp": "2026-12-07T15:26:00"
+    "timestamp": "2026-12-07T15:26"
   },
   {
     "entryId": "LOG-1176",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4039 dispensed by Tarek Samir",
-    "timestamp": "2026-12-07T15:32:00"
+    "timestamp": "2026-12-07T15:32"
   },
   {
     "entryId": "LOG-1177",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1181.00 (CASH) received for INV-2026-4447",
-    "timestamp": "2026-12-07T15:41:00"
+    "timestamp": "2026-12-07T15:41"
   },
   {
     "entryId": "LOG-1178",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4448 completed for Ziad ElSawy (Dr Omar ElWakeel)",
-    "timestamp": "2026-12-07T16:18:00"
+    "timestamp": "2026-12-07T16:18"
   },
   {
     "entryId": "LOG-1179",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 284.00 (CASH) received for INV-2026-4448",
-    "timestamp": "2026-12-07T16:37:00"
+    "timestamp": "2026-12-07T16:37"
   },
   {
     "entryId": "LOG-1180",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4449 completed for Jana ElKholy (Dr Tamer Ossama)",
-    "timestamp": "2026-12-07T16:49:00"
+    "timestamp": "2026-12-07T16:49"
   },
   {
     "entryId": "LOG-1181",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4040 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-07T16:55:00"
+    "timestamp": "2026-12-07T16:55"
   },
   {
     "entryId": "LOG-1183",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4450 completed for Hana Ibrahim (Dr Amira ElSawy)",
-    "timestamp": "2026-12-07T16:57:00"
+    "timestamp": "2026-12-07T16:57"
   },
   {
     "entryId": "LOG-1182",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 816.00 (CARD) received for INV-2026-4449",
-    "timestamp": "2026-12-07T16:59:00"
+    "timestamp": "2026-12-07T16:59"
   },
   {
     "entryId": "LOG-1184",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4041 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-07T17:03:00"
+    "timestamp": "2026-12-07T17:03"
   },
   {
     "entryId": "LOG-1185",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 812.00 (CASH) received for INV-2026-4450",
-    "timestamp": "2026-12-07T17:20:00"
+    "timestamp": "2026-12-07T17:20"
   },
   {
     "entryId": "LOG-1186",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4451 completed for Ghada Fathy (Dr Heba ElGendy)",
-    "timestamp": "2026-12-07T17:20:00"
+    "timestamp": "2026-12-07T17:20"
   },
   {
     "entryId": "LOG-1189",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4452 completed for Nabil ElDeeb (Dr Wael ElDesouky)",
-    "timestamp": "2026-12-07T17:20:00"
+    "timestamp": "2026-12-07T17:20"
   },
   {
     "entryId": "LOG-1187",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4042 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-07T17:26:00"
+    "timestamp": "2026-12-07T17:26"
   },
   {
     "entryId": "LOG-1190",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4043 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-07T17:26:00"
+    "timestamp": "2026-12-07T17:26"
   },
   {
     "entryId": "LOG-1191",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1015.00 (CARD) received for INV-2026-4452",
-    "timestamp": "2026-12-07T17:29:00"
+    "timestamp": "2026-12-07T17:29"
   },
   {
     "entryId": "LOG-1188",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 926.00 (CASH) received for INV-2026-4451",
-    "timestamp": "2026-12-07T17:44:00"
+    "timestamp": "2026-12-07T17:44"
   },
   {
     "entryId": "LOG-1195",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4454 completed for Reem Ibrahim (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-07T18:20:00"
+    "timestamp": "2026-12-07T18:20"
   },
   {
     "entryId": "LOG-1192",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4453 completed for Laila ElSherbiny (Dr Naglaa Shawky)",
-    "timestamp": "2026-12-07T18:26:00"
+    "timestamp": "2026-12-07T18:26"
   },
   {
     "entryId": "LOG-1193",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4044 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-07T18:32:00"
+    "timestamp": "2026-12-07T18:32"
   },
   {
     "entryId": "LOG-1196",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 230.00 (CARD) received for INV-2026-4454",
-    "timestamp": "2026-12-07T18:34:00"
+    "timestamp": "2026-12-07T18:34"
   },
   {
     "entryId": "LOG-1197",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4455 completed for Shaimaa Mostafa (Dr Ghada ElDeeb)",
-    "timestamp": "2026-12-08T08:49:00"
+    "timestamp": "2026-12-08T08:49"
   },
   {
     "entryId": "LOG-1198",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4046 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-08T08:55:00"
+    "timestamp": "2026-12-08T08:55"
   },
   {
     "entryId": "LOG-1199",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1048.00 (CASH) received for INV-2026-4455",
-    "timestamp": "2026-12-08T09:10:00"
+    "timestamp": "2026-12-08T09:10"
   },
   {
     "entryId": "LOG-1205",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4458 completed for Ahmed Lotfy (Dr Magdy Sobhy)",
-    "timestamp": "2026-12-08T09:18:00"
+    "timestamp": "2026-12-08T09:18"
   },
   {
     "entryId": "LOG-1200",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4456 completed for Youssef ElDeeb (Dr Sameh ElKholy)",
-    "timestamp": "2026-12-08T09:22:00"
+    "timestamp": "2026-12-08T09:22"
   },
   {
     "entryId": "LOG-1206",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4049 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-08T09:24:00"
+    "timestamp": "2026-12-08T09:24"
   },
   {
     "entryId": "LOG-1201",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4047 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-08T09:28:00"
+    "timestamp": "2026-12-08T09:28"
   },
   {
     "entryId": "LOG-1203",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4457 completed for Habiba Nabil (Dr Amira ElSawy)",
-    "timestamp": "2026-12-08T09:28:00"
+    "timestamp": "2026-12-08T09:28"
   },
   {
     "entryId": "LOG-1202",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 928.00 (CASH) received for INV-2026-4456",
-    "timestamp": "2026-12-08T09:32:00"
+    "timestamp": "2026-12-08T09:32"
   },
   {
     "entryId": "LOG-1208",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4459 completed for Sameh Moussa (Dr Khaled Nabil)",
-    "timestamp": "2026-12-08T10:28:00"
+    "timestamp": "2026-12-08T10:28"
   },
   {
     "entryId": "LOG-1209",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 450.00 (CASH) received for INV-2026-4459",
-    "timestamp": "2026-12-08T10:49:00"
+    "timestamp": "2026-12-08T10:49"
   },
   {
     "entryId": "LOG-1041",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 388.50 (CARD) received for INV-2026-4396",
-    "timestamp": "2026-12-08T11:20:00"
+    "timestamp": "2026-12-08T11:20"
   },
   {
     "entryId": "LOG-1210",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4460 completed for Lina Abdelaziz (Dr Amr Hassan)",
-    "timestamp": "2026-12-08T11:29:00"
+    "timestamp": "2026-12-08T11:29"
   },
   {
     "entryId": "LOG-1211",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4050 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-08T11:35:00"
+    "timestamp": "2026-12-08T11:35"
   },
   {
     "entryId": "LOG-1216",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4462 completed for Amira Naguib (Dr Adel ElSherbiny)",
-    "timestamp": "2026-12-08T11:48:00"
+    "timestamp": "2026-12-08T11:48"
   },
   {
     "entryId": "LOG-1212",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 699.00 (CASH) received for INV-2026-4460",
-    "timestamp": "2026-12-08T11:50:00"
+    "timestamp": "2026-12-08T11:50"
   },
   {
     "entryId": "LOG-1213",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4461 completed for Dina ElSayed (Dr Sara Tarek)",
-    "timestamp": "2026-12-08T11:51:00"
+    "timestamp": "2026-12-08T11:51"
   },
   {
     "entryId": "LOG-1217",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4052 dispensed by Tarek Samir",
-    "timestamp": "2026-12-08T11:54:00"
+    "timestamp": "2026-12-08T11:54"
   },
   {
     "entryId": "LOG-1215",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 634.00 (CASH) received for INV-2026-4461",
-    "timestamp": "2026-12-08T11:56:00"
+    "timestamp": "2026-12-08T11:56"
   },
   {
     "entryId": "LOG-1214",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4051 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-08T11:57:00"
+    "timestamp": "2026-12-08T11:57"
   },
   {
     "entryId": "LOG-1218",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 580.00 (CASH) received for INV-2026-4462",
-    "timestamp": "2026-12-08T11:59:00"
+    "timestamp": "2026-12-08T11:59"
   },
   {
     "entryId": "LOG-1224",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4465 completed for Nour Soliman (Dr Ghada ElDeeb)",
-    "timestamp": "2026-12-08T12:19:00"
+    "timestamp": "2026-12-08T12:19"
   },
   {
     "entryId": "LOG-1225",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4054 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-08T12:25:00"
+    "timestamp": "2026-12-08T12:25"
   },
   {
     "entryId": "LOG-1219",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4463 completed for Hossam Gaber (Dr Ahmed Mansour)",
-    "timestamp": "2026-12-08T12:27:00"
+    "timestamp": "2026-12-08T12:27"
   },
   {
     "entryId": "LOG-1221",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4464 completed for Sherif Tarek (Dr Sara Tarek)",
-    "timestamp": "2026-12-08T12:29:00"
+    "timestamp": "2026-12-08T12:29"
   },
   {
     "entryId": "LOG-1226",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 731.00 (CARD) received for INV-2026-4465",
-    "timestamp": "2026-12-08T12:34:00"
+    "timestamp": "2026-12-08T12:34"
   },
   {
     "entryId": "LOG-1222",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4053 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-08T12:35:00"
+    "timestamp": "2026-12-08T12:35"
   },
   {
     "entryId": "LOG-1223",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 388.00 (CARD) received for INV-2026-4464",
-    "timestamp": "2026-12-08T12:44:00"
+    "timestamp": "2026-12-08T12:44"
   },
   {
     "entryId": "LOG-1220",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1020.00 (CARD) received for INV-2026-4463",
-    "timestamp": "2026-12-08T12:50:00"
+    "timestamp": "2026-12-08T12:50"
   },
   {
     "entryId": "LOG-1227",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4466 completed for Farida Hossam (Dr Mona ElShazly)",
-    "timestamp": "2026-12-08T12:50:00"
+    "timestamp": "2026-12-08T12:50"
   },
   {
     "entryId": "LOG-1228",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 770.00 (CASH) received for INV-2026-4466",
-    "timestamp": "2026-12-08T12:55:00"
+    "timestamp": "2026-12-08T12:55"
   },
   {
     "entryId": "LOG-1229",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4467 completed for Samy Fawzy (Dr Tamer Ossama)",
-    "timestamp": "2026-12-08T13:24:00"
+    "timestamp": "2026-12-08T13:24"
   },
   {
     "entryId": "LOG-1232",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4468 completed for Yara Hassan (Dr Ghada ElDeeb)",
-    "timestamp": "2026-12-08T13:28:00"
+    "timestamp": "2026-12-08T13:28"
   },
   {
     "entryId": "LOG-1230",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4056 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-08T13:30:00"
+    "timestamp": "2026-12-08T13:30"
   },
   {
     "entryId": "LOG-1231",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 626.00 (CASH) received for INV-2026-4467",
-    "timestamp": "2026-12-08T13:34:00"
+    "timestamp": "2026-12-08T13:34"
   },
   {
     "entryId": "LOG-1233",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4469 completed for Moamen Nassar (Dr Sameh ElKholy)",
-    "timestamp": "2026-12-08T13:59:00"
+    "timestamp": "2026-12-08T13:59"
   },
   {
     "entryId": "LOG-1234",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4058 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-08T14:05:00"
+    "timestamp": "2026-12-08T14:05"
   },
   {
     "entryId": "LOG-1239",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4471 completed for Samar ElDesouky (Dr Samira Naguib)",
-    "timestamp": "2026-12-08T14:18:00"
+    "timestamp": "2026-12-08T14:18"
   },
   {
     "entryId": "LOG-1235",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 684.00 (CASH) received for INV-2026-4469",
-    "timestamp": "2026-12-08T14:23:00"
+    "timestamp": "2026-12-08T14:23"
   },
   {
     "entryId": "LOG-1240",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4060 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-08T14:24:00"
+    "timestamp": "2026-12-08T14:24"
   },
   {
     "entryId": "LOG-1236",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4470 completed for Aya ElSayed (Dr Khaled Nabil)",
-    "timestamp": "2026-12-08T14:29:00"
+    "timestamp": "2026-12-08T14:29"
   },
   {
     "entryId": "LOG-1241",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 746.00 (CASH) received for INV-2026-4471",
-    "timestamp": "2026-12-08T14:30:00"
+    "timestamp": "2026-12-08T14:30"
   },
   {
     "entryId": "LOG-1237",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4059 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-08T14:35:00"
+    "timestamp": "2026-12-08T14:35"
   },
   {
     "entryId": "LOG-1242",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4472 completed for Nour ElDeeb (Dr Amr Hassan)",
-    "timestamp": "2026-12-08T14:49:00"
+    "timestamp": "2026-12-08T14:49"
   },
   {
     "entryId": "LOG-1238",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 626.00 (CARD) received for INV-2026-4470",
-    "timestamp": "2026-12-08T14:50:00"
+    "timestamp": "2026-12-08T14:50"
   },
   {
     "entryId": "LOG-1249",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4475 completed for Fady ElGendy (Dr Mohamed Fawzy)",
-    "timestamp": "2026-12-08T14:53:00"
+    "timestamp": "2026-12-08T14:53"
   },
   {
     "entryId": "LOG-1243",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4061 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-08T14:55:00"
+    "timestamp": "2026-12-08T14:55"
   },
   {
     "entryId": "LOG-1252",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4476 completed for Hana Ibrahim (Dr Omar ElWakeel)",
-    "timestamp": "2026-12-08T14:55:00"
+    "timestamp": "2026-12-08T14:55"
   },
   {
     "entryId": "LOG-1245",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4473 completed for Laila Fouad (Dr Tamer Ossama)",
-    "timestamp": "2026-12-08T14:58:00"
+    "timestamp": "2026-12-08T14:58"
   },
   {
     "entryId": "LOG-1246",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4474 completed for Rowan Tarek (Dr Yasser Galal)",
-    "timestamp": "2026-12-08T14:58:00"
+    "timestamp": "2026-12-08T14:58"
   },
   {
     "entryId": "LOG-1250",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4064 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-08T14:59:00"
+    "timestamp": "2026-12-08T14:59"
   },
   {
     "entryId": "LOG-1253",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4065 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-08T15:01:00"
+    "timestamp": "2026-12-08T15:01"
   },
   {
     "entryId": "LOG-1247",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4063 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-08T15:04:00"
+    "timestamp": "2026-12-08T15:04"
   },
   {
     "entryId": "LOG-1248",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 688.00 (CARD) received for INV-2026-4474",
-    "timestamp": "2026-12-08T15:12:00"
+    "timestamp": "2026-12-08T15:12"
   },
   {
     "entryId": "LOG-1251",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1059.00 (CASH) received for INV-2026-4475",
-    "timestamp": "2026-12-08T15:17:00"
+    "timestamp": "2026-12-08T15:17"
   },
   {
     "entryId": "LOG-1112",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 222.50 (CARD) received for INV-2026-4423",
-    "timestamp": "2026-12-08T15:24:00"
+    "timestamp": "2026-12-08T15:24"
   },
   {
     "entryId": "LOG-1254",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4477 completed for Yasmin Saeed (Dr Naglaa Shawky)",
-    "timestamp": "2026-12-08T15:27:00"
+    "timestamp": "2026-12-08T15:27"
   },
   {
     "entryId": "LOG-1255",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 638.00 (CASH) received for INV-2026-4477",
-    "timestamp": "2026-12-08T15:43:00"
+    "timestamp": "2026-12-08T15:43"
   },
   {
     "entryId": "LOG-1258",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4479 completed for Samar Adel (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-08T15:48:00"
+    "timestamp": "2026-12-08T15:48"
   },
   {
     "entryId": "LOG-1259",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4068 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-08T15:54:00"
+    "timestamp": "2026-12-08T15:54"
   },
   {
     "entryId": "LOG-1256",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4478 completed for Adel ElSayed (Dr Tamer Ossama)",
-    "timestamp": "2026-12-08T15:57:00"
+    "timestamp": "2026-12-08T15:57"
   },
   {
     "entryId": "LOG-1261",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4480 completed for Karim Ashraf (Dr Wael ElDesouky)",
-    "timestamp": "2026-12-08T15:58:00"
+    "timestamp": "2026-12-08T15:58"
   },
   {
     "entryId": "LOG-1117",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 337.00 (CARD) received for INV-2026-4425",
-    "timestamp": "2026-12-08T15:59:00"
+    "timestamp": "2026-12-08T15:59"
   },
   {
     "entryId": "LOG-1260",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 506.00 (CARD) received for INV-2026-4479",
-    "timestamp": "2026-12-08T15:59:00"
+    "timestamp": "2026-12-08T15:59"
   },
   {
     "entryId": "LOG-1262",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4069 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-08T16:04:00"
+    "timestamp": "2026-12-08T16:04"
   },
   {
     "entryId": "LOG-1257",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 500.00 (CARD) received for INV-2026-4478",
-    "timestamp": "2026-12-08T16:06:00"
+    "timestamp": "2026-12-08T16:06"
   },
   {
     "entryId": "LOG-1263",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1080.00 (CARD) received for INV-2026-4480",
-    "timestamp": "2026-12-08T16:12:00"
+    "timestamp": "2026-12-08T16:12"
   },
   {
     "entryId": "LOG-1264",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4481 completed for Rowan ElGendy (Dr Samira Naguib)",
-    "timestamp": "2026-12-08T16:24:00"
+    "timestamp": "2026-12-08T16:24"
   },
   {
     "entryId": "LOG-1265",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4070 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-08T16:30:00"
+    "timestamp": "2026-12-08T16:30"
   },
   {
     "entryId": "LOG-1266",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 440.00 (CARD) received for INV-2026-4481",
-    "timestamp": "2026-12-08T16:41:00"
+    "timestamp": "2026-12-08T16:41"
   },
   {
     "entryId": "LOG-1024",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 471.00 (CARD) received for INV-2026-4390",
-    "timestamp": "2026-12-08T17:27:00"
+    "timestamp": "2026-12-08T17:27"
   },
   {
     "entryId": "LOG-1194",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1129.00 (CARD) received for INV-2026-4453",
-    "timestamp": "2026-12-08T18:26:00"
+    "timestamp": "2026-12-08T18:26"
   },
   {
     "entryId": "LOG-1267",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4482 completed for Malak ElGendy (Dr Yasser Galal)",
-    "timestamp": "2026-12-08T18:49:00"
+    "timestamp": "2026-12-08T18:49"
   },
   {
     "entryId": "LOG-1268",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4071 dispensed by Tarek Samir",
-    "timestamp": "2026-12-08T18:55:00"
+    "timestamp": "2026-12-08T18:55"
   },
   {
     "entryId": "LOG-1269",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 345.00 (CASH) received for INV-2026-4482",
-    "timestamp": "2026-12-08T19:11:00"
+    "timestamp": "2026-12-08T19:11"
   },
   {
     "entryId": "LOG-1270",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4483 completed for Eyad Bayoumi (Dr Dina Adel)",
-    "timestamp": "2026-12-09T09:50:00"
+    "timestamp": "2026-12-09T09:50"
   },
   {
     "entryId": "LOG-1271",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4072 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-09T09:56:00"
+    "timestamp": "2026-12-09T09:56"
   },
   {
     "entryId": "LOG-1272",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 495.00 (CASH) received for INV-2026-4483",
-    "timestamp": "2026-12-09T09:56:00"
+    "timestamp": "2026-12-09T09:56"
   },
   {
     "entryId": "LOG-1273",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4484 completed for Rana Badr (Dr Adel ElSherbiny)",
-    "timestamp": "2026-12-09T10:54:00"
+    "timestamp": "2026-12-09T10:54"
   },
   {
     "entryId": "LOG-1274",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4073 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-09T11:00:00"
+    "timestamp": "2026-12-09T11:00"
   },
   {
     "entryId": "LOG-1275",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4485 completed for Farah Mahmoud (Dr Khaled Nabil)",
-    "timestamp": "2026-12-09T11:24:00"
+    "timestamp": "2026-12-09T11:24"
   },
   {
     "entryId": "LOG-1276",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4074 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-09T11:30:00"
+    "timestamp": "2026-12-09T11:30"
   },
   {
     "entryId": "LOG-1277",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 530.00 (CARD) received for INV-2026-4485",
-    "timestamp": "2026-12-09T11:43:00"
+    "timestamp": "2026-12-09T11:43"
   },
   {
     "entryId": "LOG-1278",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4486 completed for Adam Mansour (Dr Khaled Nabil)",
-    "timestamp": "2026-12-09T11:59:00"
+    "timestamp": "2026-12-09T11:59"
   },
   {
     "entryId": "LOG-1279",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4075 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-09T12:05:00"
+    "timestamp": "2026-12-09T12:05"
   },
   {
     "entryId": "LOG-1281",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4487 completed for Sameh Samir (Dr Sara Tarek)",
-    "timestamp": "2026-12-09T12:28:00"
+    "timestamp": "2026-12-09T12:28"
   },
   {
     "entryId": "LOG-1283",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4488 completed for Reem Samir (Dr Noha Ibrahim)",
-    "timestamp": "2026-12-09T13:18:00"
+    "timestamp": "2026-12-09T13:18"
   },
   {
     "entryId": "LOG-1284",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4076 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-09T13:24:00"
+    "timestamp": "2026-12-09T13:24"
   },
   {
     "entryId": "LOG-1285",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 702.00 (CARD) received for INV-2026-4488",
-    "timestamp": "2026-12-09T13:27:00"
+    "timestamp": "2026-12-09T13:27"
   },
   {
     "entryId": "LOG-1286",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4489 completed for Fady Mostafa (Dr Adel ElSherbiny)",
-    "timestamp": "2026-12-09T13:28:00"
+    "timestamp": "2026-12-09T13:28"
   },
   {
     "entryId": "LOG-1163",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 321.00 (CASH) received for INV-2026-4442",
-    "timestamp": "2026-12-09T13:29:00"
+    "timestamp": "2026-12-09T13:29"
   },
   {
     "entryId": "LOG-1287",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4077 dispensed by Tarek Samir",
-    "timestamp": "2026-12-09T13:34:00"
+    "timestamp": "2026-12-09T13:34"
   },
   {
     "entryId": "LOG-1288",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 800.00 (CARD) received for INV-2026-4489",
-    "timestamp": "2026-12-09T13:50:00"
+    "timestamp": "2026-12-09T13:50"
   },
   {
     "entryId": "LOG-1289",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4490 completed for Nadia Ibrahim (Dr Dina Adel)",
-    "timestamp": "2026-12-09T13:53:00"
+    "timestamp": "2026-12-09T13:53"
   },
   {
     "entryId": "LOG-1292",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4491 completed for Shaimaa ElGendy (Dr Ghada ElDeeb)",
-    "timestamp": "2026-12-09T13:56:00"
+    "timestamp": "2026-12-09T13:56"
   },
   {
     "entryId": "LOG-1290",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4078 dispensed by Tarek Samir",
-    "timestamp": "2026-12-09T13:59:00"
+    "timestamp": "2026-12-09T13:59"
   },
   {
     "entryId": "LOG-1293",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4079 dispensed by Tarek Samir",
-    "timestamp": "2026-12-09T14:02:00"
+    "timestamp": "2026-12-09T14:02"
   },
   {
     "entryId": "LOG-1291",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 849.00 (CASH) received for INV-2026-4490",
-    "timestamp": "2026-12-09T14:14:00"
+    "timestamp": "2026-12-09T14:14"
   },
   {
     "entryId": "LOG-1294",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 712.00 (CASH) received for INV-2026-4491",
-    "timestamp": "2026-12-09T14:14:00"
+    "timestamp": "2026-12-09T14:14"
   },
   {
     "entryId": "LOG-1016",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 340.00 (CARD) received for INV-2026-4387",
-    "timestamp": "2026-12-09T14:24:00"
+    "timestamp": "2026-12-09T14:24"
   },
   {
     "entryId": "LOG-1244",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 394.00 (CARD) received for INV-2026-4472",
-    "timestamp": "2026-12-09T14:49:00"
+    "timestamp": "2026-12-09T14:49"
   },
   {
     "entryId": "LOG-1295",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4492 completed for Anas Barakat (Dr Amr Hassan)",
-    "timestamp": "2026-12-09T14:59:00"
+    "timestamp": "2026-12-09T14:59"
   },
   {
     "entryId": "LOG-1296",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4080 dispensed by Tarek Samir",
-    "timestamp": "2026-12-09T15:05:00"
+    "timestamp": "2026-12-09T15:05"
   },
   {
     "entryId": "LOG-1297",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1129.00 (CASH) received for INV-2026-4492",
-    "timestamp": "2026-12-09T15:05:00"
+    "timestamp": "2026-12-09T15:05"
   },
   {
     "entryId": "LOG-1298",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4493 completed for Hisham Samir (Dr Sherif Kamal)",
-    "timestamp": "2026-12-09T15:19:00"
+    "timestamp": "2026-12-09T15:19"
   },
   {
     "entryId": "LOG-1300",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4494 completed for Basma Mahmoud (Dr Ashraf Bayoumi)",
-    "timestamp": "2026-12-09T15:29:00"
+    "timestamp": "2026-12-09T15:29"
   },
   {
     "entryId": "LOG-1299",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1012.00 (CASH) received for INV-2026-4493",
-    "timestamp": "2026-12-09T15:35:00"
+    "timestamp": "2026-12-09T15:35"
   },
   {
     "entryId": "LOG-1301",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4082 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-09T15:35:00"
+    "timestamp": "2026-12-09T15:35"
   },
   {
     "entryId": "LOG-1302",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 512.00 (CASH) received for INV-2026-4494",
-    "timestamp": "2026-12-09T15:41:00"
+    "timestamp": "2026-12-09T15:41"
   },
   {
     "entryId": "LOG-1303",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4495 completed for Habiba Abdelaziz (Dr Tamer Ossama)",
-    "timestamp": "2026-12-09T15:50:00"
+    "timestamp": "2026-12-09T15:50"
   },
   {
     "entryId": "LOG-1304",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4083 dispensed by Tarek Samir",
-    "timestamp": "2026-12-09T15:56:00"
+    "timestamp": "2026-12-09T15:56"
   },
   {
     "entryId": "LOG-1306",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4496 completed for Sameh Bayoumi (Dr Omar ElWakeel)",
-    "timestamp": "2026-12-09T15:56:00"
+    "timestamp": "2026-12-09T15:56"
   },
   {
     "entryId": "LOG-1307",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4084 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-09T16:02:00"
+    "timestamp": "2026-12-09T16:02"
   },
   {
     "entryId": "LOG-1308",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 879.00 (CASH) received for INV-2026-4496",
-    "timestamp": "2026-12-09T16:12:00"
+    "timestamp": "2026-12-09T16:12"
   },
   {
     "entryId": "LOG-1309",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4497 completed for Esraa ElDesouky (Dr Sherif Kamal)",
-    "timestamp": "2026-12-09T16:18:00"
+    "timestamp": "2026-12-09T16:18"
   },
   {
     "entryId": "LOG-1311",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4498 completed for Yasmin Fouad (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-09T16:23:00"
+    "timestamp": "2026-12-09T16:23"
   },
   {
     "entryId": "LOG-1312",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4085 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-09T16:29:00"
+    "timestamp": "2026-12-09T16:29"
   },
   {
     "entryId": "LOG-1310",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1300.00 (CASH) received for INV-2026-4497",
-    "timestamp": "2026-12-09T16:31:00"
+    "timestamp": "2026-12-09T16:31"
   },
   {
     "entryId": "LOG-1314",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4499 completed for Hana Farouk (Dr Ashraf Bayoumi)",
-    "timestamp": "2026-12-09T16:52:00"
+    "timestamp": "2026-12-09T16:52"
   },
   {
     "entryId": "LOG-1317",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4500 completed for Mariam Gamal (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-09T16:52:00"
+    "timestamp": "2026-12-09T16:52"
   },
   {
     "entryId": "LOG-1315",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4086 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-09T16:58:00"
+    "timestamp": "2026-12-09T16:58"
   },
   {
     "entryId": "LOG-1318",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1513.00 (CASH) received for INV-2026-4500",
-    "timestamp": "2026-12-09T16:59:00"
+    "timestamp": "2026-12-09T16:59"
   },
   {
     "entryId": "LOG-1316",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1601.00 (CARD) received for INV-2026-4499",
-    "timestamp": "2026-12-09T17:15:00"
+    "timestamp": "2026-12-09T17:15"
   },
   {
     "entryId": "LOG-1322",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4502 completed for Rania Sherif (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-09T17:55:00"
+    "timestamp": "2026-12-09T17:55"
   },
   {
     "entryId": "LOG-1319",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4501 completed for Nour ElDeeb (Dr Naglaa Shawky)",
-    "timestamp": "2026-12-09T17:56:00"
+    "timestamp": "2026-12-09T17:56"
   },
   {
     "entryId": "LOG-1323",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4089 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-09T18:01:00"
+    "timestamp": "2026-12-09T18:01"
   },
   {
     "entryId": "LOG-1320",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4088 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-09T18:02:00"
+    "timestamp": "2026-12-09T18:02"
   },
   {
     "entryId": "LOG-1324",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 316.00 (CASH) received for INV-2026-4502",
-    "timestamp": "2026-12-09T18:11:00"
+    "timestamp": "2026-12-09T18:11"
   },
   {
     "entryId": "LOG-1321",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 2125.00 (CASH) received for INV-2026-4501",
-    "timestamp": "2026-12-09T18:13:00"
+    "timestamp": "2026-12-09T18:13"
   },
   {
     "entryId": "LOG-1327",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4504 completed for Reem Ibrahim (Dr Ghada ElDeeb)",
-    "timestamp": "2026-12-10T08:53:00"
+    "timestamp": "2026-12-10T08:53"
   },
   {
     "entryId": "LOG-1325",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4503 completed for Malak Mansour (Dr Mona ElShazly)",
-    "timestamp": "2026-12-10T08:56:00"
+    "timestamp": "2026-12-10T08:56"
   },
   {
     "entryId": "LOG-1328",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4091 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-10T08:59:00"
+    "timestamp": "2026-12-10T08:59"
   },
   {
     "entryId": "LOG-1329",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 918.00 (CARD) received for INV-2026-4504",
-    "timestamp": "2026-12-10T08:59:00"
+    "timestamp": "2026-12-10T08:59"
   },
   {
     "entryId": "LOG-1326",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 309.00 (CARD) received for INV-2026-4503",
-    "timestamp": "2026-12-10T09:01:00"
+    "timestamp": "2026-12-10T09:01"
   },
   {
     "entryId": "LOG-1330",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4505 completed for Hazem Ragab (Dr Mona ElShazly)",
-    "timestamp": "2026-12-10T09:49:00"
+    "timestamp": "2026-12-10T09:49"
   },
   {
     "entryId": "LOG-1333",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4506 completed for Jana Mostafa (Dr Sameh ElKholy)",
-    "timestamp": "2026-12-10T09:54:00"
+    "timestamp": "2026-12-10T09:54"
   },
   {
     "entryId": "LOG-1331",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4092 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-10T09:55:00"
+    "timestamp": "2026-12-10T09:55"
   },
   {
     "entryId": "LOG-1334",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4093 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-10T10:00:00"
+    "timestamp": "2026-12-10T10:00"
   },
   {
     "entryId": "LOG-1332",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1515.00 (CASH) received for INV-2026-4505",
-    "timestamp": "2026-12-10T10:14:00"
+    "timestamp": "2026-12-10T10:14"
   },
   {
     "entryId": "LOG-1335",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 972.00 (CARD) received for INV-2026-4506",
-    "timestamp": "2026-12-10T10:17:00"
+    "timestamp": "2026-12-10T10:17"
   },
   {
     "entryId": "LOG-1336",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4507 completed for Samira Saeed (Dr Sara Tarek)",
-    "timestamp": "2026-12-10T11:18:00"
+    "timestamp": "2026-12-10T11:18"
   },
   {
     "entryId": "LOG-1337",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4094 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-10T11:24:00"
+    "timestamp": "2026-12-10T11:24"
   },
   {
     "entryId": "LOG-1338",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4508 completed for Reem Mansour (Dr Magdy Sobhy)",
-    "timestamp": "2026-12-10T11:28:00"
+    "timestamp": "2026-12-10T11:28"
   },
   {
     "entryId": "LOG-1339",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4095 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-10T11:34:00"
+    "timestamp": "2026-12-10T11:34"
   },
   {
     "entryId": "LOG-1341",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4509 completed for Laila Abdelaziz (Dr Amr Hassan)",
-    "timestamp": "2026-12-10T11:50:00"
+    "timestamp": "2026-12-10T11:50"
   },
   {
     "entryId": "LOG-1340",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1436.00 (CASH) received for INV-2026-4508",
-    "timestamp": "2026-12-10T11:52:00"
+    "timestamp": "2026-12-10T11:52"
   },
   {
     "entryId": "LOG-1343",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4510 completed for Aya Sobhy (Dr Tamer Ossama)",
-    "timestamp": "2026-12-10T11:52:00"
+    "timestamp": "2026-12-10T11:52"
   },
   {
     "entryId": "LOG-1346",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4511 completed for Fady Gaber (Dr Magdy Sobhy)",
-    "timestamp": "2026-12-10T11:54:00"
+    "timestamp": "2026-12-10T11:54"
   },
   {
     "entryId": "LOG-1344",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4096 dispensed by Tarek Samir",
-    "timestamp": "2026-12-10T11:58:00"
+    "timestamp": "2026-12-10T11:58"
   },
   {
     "entryId": "LOG-1345",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 528.00 (CASH) received for INV-2026-4510",
-    "timestamp": "2026-12-10T11:59:00"
+    "timestamp": "2026-12-10T11:59"
   },
   {
     "entryId": "LOG-1347",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4097 dispensed by Tarek Samir",
-    "timestamp": "2026-12-10T12:00:00"
+    "timestamp": "2026-12-10T12:00"
   },
   {
     "entryId": "LOG-1342",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 820.00 (CASH) received for INV-2026-4509",
-    "timestamp": "2026-12-10T12:07:00"
+    "timestamp": "2026-12-10T12:07"
   },
   {
     "entryId": "LOG-1348",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4512 completed for Hana Rashed (Dr Sherif Kamal)",
-    "timestamp": "2026-12-10T12:22:00"
+    "timestamp": "2026-12-10T12:22"
   },
   {
     "entryId": "LOG-1086",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 399.00 (CARD) received for INV-2026-4413",
-    "timestamp": "2026-12-10T12:27:00"
+    "timestamp": "2026-12-10T12:27"
   },
   {
     "entryId": "LOG-1349",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4098 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-10T12:28:00"
+    "timestamp": "2026-12-10T12:28"
   },
   {
     "entryId": "LOG-1350",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1365.00 (CARD) received for INV-2026-4512",
-    "timestamp": "2026-12-10T12:32:00"
+    "timestamp": "2026-12-10T12:32"
   },
   {
     "entryId": "LOG-1351",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4513 completed for Aya Soliman (Dr Khaled Nabil)",
-    "timestamp": "2026-12-10T13:24:00"
+    "timestamp": "2026-12-10T13:24"
   },
   {
     "entryId": "LOG-1354",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4514 completed for Essam Hassan (Dr Dina Adel)",
-    "timestamp": "2026-12-10T13:26:00"
+    "timestamp": "2026-12-10T13:26"
   },
   {
     "entryId": "LOG-1352",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4099 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-10T13:30:00"
+    "timestamp": "2026-12-10T13:30"
   },
   {
     "entryId": "LOG-1355",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4100 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-10T13:32:00"
+    "timestamp": "2026-12-10T13:32"
   },
   {
     "entryId": "LOG-1356",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 419.00 (CASH) received for INV-2026-4514",
-    "timestamp": "2026-12-10T13:41:00"
+    "timestamp": "2026-12-10T13:41"
   },
   {
     "entryId": "LOG-1353",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 690.00 (CASH) received for INV-2026-4513",
-    "timestamp": "2026-12-10T13:44:00"
+    "timestamp": "2026-12-10T13:44"
   },
   {
     "entryId": "LOG-1360",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4516 completed for Mahmoud Refaat (Dr Mariam Helmy)",
-    "timestamp": "2026-12-10T14:18:00"
+    "timestamp": "2026-12-10T14:18"
   },
   {
     "entryId": "LOG-1357",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4515 completed for Omnia ElSherbiny (Dr Hesham ElBanna)",
-    "timestamp": "2026-12-10T14:27:00"
+    "timestamp": "2026-12-10T14:27"
   },
   {
     "entryId": "LOG-1358",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4101 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-10T14:33:00"
+    "timestamp": "2026-12-10T14:33"
   },
   {
     "entryId": "LOG-1359",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1447.00 (CASH) received for INV-2026-4515",
-    "timestamp": "2026-12-10T14:34:00"
+    "timestamp": "2026-12-10T14:34"
   },
   {
     "entryId": "LOG-1361",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 573.00 (CARD) received for INV-2026-4516",
-    "timestamp": "2026-12-10T14:39:00"
+    "timestamp": "2026-12-10T14:39"
   },
   {
     "entryId": "LOG-1365",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4518 completed for Moamen Zaki (Dr Yasser Galal)",
-    "timestamp": "2026-12-10T14:49:00"
+    "timestamp": "2026-12-10T14:49"
   },
   {
     "entryId": "LOG-1362",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4517 completed for Laila Abdelaziz (Dr Hesham ElBanna)",
-    "timestamp": "2026-12-10T14:57:00"
+    "timestamp": "2026-12-10T14:57"
   },
   {
     "entryId": "LOG-1363",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4103 dispensed by Tarek Samir",
-    "timestamp": "2026-12-10T15:03:00"
+    "timestamp": "2026-12-10T15:03"
   },
   {
     "entryId": "LOG-1366",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 221.00 (CASH) received for INV-2026-4518",
-    "timestamp": "2026-12-10T15:05:00"
+    "timestamp": "2026-12-10T15:05"
   },
   {
     "entryId": "LOG-1367",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4519 completed for Galal Abdelrahman (Dr Yasser Galal)",
-    "timestamp": "2026-12-10T15:27:00"
+    "timestamp": "2026-12-10T15:27"
   },
   {
     "entryId": "LOG-1368",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4105 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-10T15:33:00"
+    "timestamp": "2026-12-10T15:33"
   },
   {
     "entryId": "LOG-1369",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 716.00 (CASH) received for INV-2026-4519",
-    "timestamp": "2026-12-10T15:47:00"
+    "timestamp": "2026-12-10T15:47"
   },
   {
     "entryId": "LOG-1062",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 331.00 (CARD) received for INV-2026-4404",
-    "timestamp": "2026-12-10T15:54:00"
+    "timestamp": "2026-12-10T15:54"
   },
   {
     "entryId": "LOG-1370",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4520 completed for Ayman ElSawy (Dr Yasser Galal)",
-    "timestamp": "2026-12-10T15:58:00"
+    "timestamp": "2026-12-10T15:58"
   },
   {
     "entryId": "LOG-1371",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4106 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-10T16:04:00"
+    "timestamp": "2026-12-10T16:04"
   },
   {
     "entryId": "LOG-1373",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4521 completed for Nadia Sobhy (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-10T16:19:00"
+    "timestamp": "2026-12-10T16:19"
   },
   {
     "entryId": "LOG-1313",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 814.00 (CASH) received for INV-2026-4498",
-    "timestamp": "2026-12-10T16:23:00"
+    "timestamp": "2026-12-10T16:23"
   },
   {
     "entryId": "LOG-1374",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4107 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-10T16:25:00"
+    "timestamp": "2026-12-10T16:25"
   },
   {
     "entryId": "LOG-1375",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 679.00 (CARD) received for INV-2026-4521",
-    "timestamp": "2026-12-10T16:41:00"
+    "timestamp": "2026-12-10T16:41"
   },
   {
     "entryId": "LOG-1376",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4522 completed for Amr ElGamal (Dr Naglaa Shawky)",
-    "timestamp": "2026-12-10T16:50:00"
+    "timestamp": "2026-12-10T16:50"
   },
   {
     "entryId": "LOG-1377",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1470.00 (CARD) received for INV-2026-4522",
-    "timestamp": "2026-12-10T17:03:00"
+    "timestamp": "2026-12-10T17:03"
   },
   {
     "entryId": "LOG-1378",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4523 completed for Dalia Hossam (Dr Heba ElGendy)",
-    "timestamp": "2026-12-10T17:18:00"
+    "timestamp": "2026-12-10T17:18"
   },
   {
     "entryId": "LOG-1380",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4524 completed for Shaimaa ElKholy (Dr Omar ElWakeel)",
-    "timestamp": "2026-12-10T17:29:00"
+    "timestamp": "2026-12-10T17:29"
   },
   {
     "entryId": "LOG-1379",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 505.00 (CASH) received for INV-2026-4523",
-    "timestamp": "2026-12-10T17:32:00"
+    "timestamp": "2026-12-10T17:32"
   },
   {
     "entryId": "LOG-1381",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4108 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-10T17:35:00"
+    "timestamp": "2026-12-10T17:35"
   },
   {
     "entryId": "LOG-1382",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 546.00 (CASH) received for INV-2026-4524",
-    "timestamp": "2026-12-10T17:35:00"
+    "timestamp": "2026-12-10T17:35"
   },
   {
     "entryId": "LOG-1136",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 287.50 (CARD) received for INV-2026-4432",
-    "timestamp": "2026-12-10T17:52:00"
+    "timestamp": "2026-12-10T17:52"
   },
   {
     "entryId": "LOG-1385",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4526 completed for Sherif Kamal (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-10T19:21:00"
+    "timestamp": "2026-12-10T19:21"
   },
   {
     "entryId": "LOG-1386",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4110 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-10T19:27:00"
+    "timestamp": "2026-12-10T19:27"
   },
   {
     "entryId": "LOG-1383",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4525 completed for Sameh Refaat (Dr Naglaa Shawky)",
-    "timestamp": "2026-12-10T19:29:00"
+    "timestamp": "2026-12-10T19:29"
   },
   {
     "entryId": "LOG-1387",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 680.00 (CASH) received for INV-2026-4526",
-    "timestamp": "2026-12-10T19:33:00"
+    "timestamp": "2026-12-10T19:33"
   },
   {
     "entryId": "LOG-1384",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1345.00 (CARD) received for INV-2026-4525",
-    "timestamp": "2026-12-10T19:46:00"
+    "timestamp": "2026-12-10T19:46"
   },
   {
     "entryId": "LOG-1388",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4527 completed for Yasmin ElGamal (Dr Noha Ibrahim)",
-    "timestamp": "2026-12-11T10:25:00"
+    "timestamp": "2026-12-11T10:25"
   },
   {
     "entryId": "LOG-1391",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4528 completed for Habiba Moussa (Dr Amira ElSawy)",
-    "timestamp": "2026-12-11T10:28:00"
+    "timestamp": "2026-12-11T10:28"
   },
   {
     "entryId": "LOG-1389",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4111 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-11T10:31:00"
+    "timestamp": "2026-12-11T10:31"
   },
   {
     "entryId": "LOG-1392",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4112 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-11T10:34:00"
+    "timestamp": "2026-12-11T10:34"
   },
   {
     "entryId": "LOG-1390",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 392.00 (CASH) received for INV-2026-4527",
-    "timestamp": "2026-12-11T10:42:00"
+    "timestamp": "2026-12-11T10:42"
   },
   {
     "entryId": "LOG-1393",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1127.00 (CARD) received for INV-2026-4528",
-    "timestamp": "2026-12-11T10:49:00"
+    "timestamp": "2026-12-11T10:49"
   },
   {
     "entryId": "LOG-1394",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4529 completed for Fady ElBanna (Dr Sara Tarek)",
-    "timestamp": "2026-12-11T10:49:00"
+    "timestamp": "2026-12-11T10:49"
   },
   {
     "entryId": "LOG-1395",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4113 dispensed by Tarek Samir",
-    "timestamp": "2026-12-11T10:55:00"
+    "timestamp": "2026-12-11T10:55"
   },
   {
     "entryId": "LOG-1396",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 676.00 (CASH) received for INV-2026-4529",
-    "timestamp": "2026-12-11T10:57:00"
+    "timestamp": "2026-12-11T10:57"
   },
   {
     "entryId": "LOG-1397",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4530 completed for Samy Hassan (Dr Amr Hassan)",
-    "timestamp": "2026-12-11T10:57:00"
+    "timestamp": "2026-12-11T10:57"
   },
   {
     "entryId": "LOG-1398",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4114 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-11T11:03:00"
+    "timestamp": "2026-12-11T11:03"
   },
   {
     "entryId": "LOG-1399",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 538.00 (CASH) received for INV-2026-4530",
-    "timestamp": "2026-12-11T11:20:00"
+    "timestamp": "2026-12-11T11:20"
   },
   {
     "entryId": "LOG-1280",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 385.50 (CARD) received for INV-2026-4486",
-    "timestamp": "2026-12-11T11:59:00"
+    "timestamp": "2026-12-11T11:59"
   },
   {
     "entryId": "LOG-1403",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4532 completed for Mai Rashed (Dr Noha Ibrahim)",
-    "timestamp": "2026-12-11T12:19:00"
+    "timestamp": "2026-12-11T12:19"
   },
   {
     "entryId": "LOG-1400",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4531 completed for Mariam Samir (Dr Sara Tarek)",
-    "timestamp": "2026-12-11T12:29:00"
+    "timestamp": "2026-12-11T12:29"
   },
   {
     "entryId": "LOG-1404",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 300.00 (CASH) received for INV-2026-4532",
-    "timestamp": "2026-12-11T12:33:00"
+    "timestamp": "2026-12-11T12:33"
   },
   {
     "entryId": "LOG-1401",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4115 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-11T12:35:00"
+    "timestamp": "2026-12-11T12:35"
   },
   {
     "entryId": "LOG-1405",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4533 completed for Walid Hassan (Dr Karim Fouad)",
-    "timestamp": "2026-12-11T12:56:00"
+    "timestamp": "2026-12-11T12:56"
   },
   {
     "entryId": "LOG-1406",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4117 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-11T13:02:00"
+    "timestamp": "2026-12-11T13:02"
   },
   {
     "entryId": "LOG-1407",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4534 completed for Dina Moussa (Dr Amr Hassan)",
-    "timestamp": "2026-12-11T13:26:00"
+    "timestamp": "2026-12-11T13:26"
   },
   {
     "entryId": "LOG-1408",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4535 completed for Talia ElWakeel (Dr Noha Ibrahim)",
-    "timestamp": "2026-12-11T13:26:00"
+    "timestamp": "2026-12-11T13:26"
   },
   {
     "entryId": "LOG-1409",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4119 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-11T13:32:00"
+    "timestamp": "2026-12-11T13:32"
   },
   {
     "entryId": "LOG-1410",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 785.00 (CARD) received for INV-2026-4535",
-    "timestamp": "2026-12-11T13:42:00"
+    "timestamp": "2026-12-11T13:42"
   },
   {
     "entryId": "LOG-1411",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4536 completed for Malek ElDesouky (Dr Amr Hassan)",
-    "timestamp": "2026-12-11T13:53:00"
+    "timestamp": "2026-12-11T13:53"
   },
   {
     "entryId": "LOG-1412",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1129.00 (CARD) received for INV-2026-4536",
-    "timestamp": "2026-12-11T14:04:00"
+    "timestamp": "2026-12-11T14:04"
   },
   {
     "entryId": "LOG-1100",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 476.00 (CASH) received for INV-2026-4418",
-    "timestamp": "2026-12-11T14:18:00"
+    "timestamp": "2026-12-11T14:18"
   },
   {
     "entryId": "LOG-1105",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 345.00 (CARD) received for INV-2026-4420",
-    "timestamp": "2026-12-11T14:48:00"
+    "timestamp": "2026-12-11T14:48"
   },
   {
     "entryId": "LOG-1413",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4537 completed for Dalia ElWakeel (Dr Heba ElGendy)",
-    "timestamp": "2026-12-11T14:55:00"
+    "timestamp": "2026-12-11T14:55"
   },
   {
     "entryId": "LOG-1364",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 577.50 (CASH) received for INV-2026-4517",
-    "timestamp": "2026-12-11T14:57:00"
+    "timestamp": "2026-12-11T14:57"
   },
   {
     "entryId": "LOG-1414",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4121 dispensed by Tarek Samir",
-    "timestamp": "2026-12-11T15:01:00"
+    "timestamp": "2026-12-11T15:01"
   },
   {
     "entryId": "LOG-1415",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1096.00 (CARD) received for INV-2026-4537",
-    "timestamp": "2026-12-11T15:09:00"
+    "timestamp": "2026-12-11T15:09"
   },
   {
     "entryId": "LOG-1416",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4538 completed for Samy ElGamal (Dr Yasser Galal)",
-    "timestamp": "2026-12-11T15:26:00"
+    "timestamp": "2026-12-11T15:26"
   },
   {
     "entryId": "LOG-1418",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4539 completed for Yasmin ElWakeel (Dr Amira ElSawy)",
-    "timestamp": "2026-12-11T15:28:00"
+    "timestamp": "2026-12-11T15:28"
   },
   {
     "entryId": "LOG-1417",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 770.00 (CASH) received for INV-2026-4538",
-    "timestamp": "2026-12-11T15:36:00"
+    "timestamp": "2026-12-11T15:36"
   },
   {
     "entryId": "LOG-1419",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 535.00 (CARD) received for INV-2026-4539",
-    "timestamp": "2026-12-11T15:46:00"
+    "timestamp": "2026-12-11T15:46"
   },
   {
     "entryId": "LOG-1420",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4540 completed for Ali ElDeeb (Dr Heba ElGendy)",
-    "timestamp": "2026-12-11T16:20:00"
+    "timestamp": "2026-12-11T16:20"
   },
   {
     "entryId": "LOG-1421",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4123 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-11T16:26:00"
+    "timestamp": "2026-12-11T16:26"
   },
   {
     "entryId": "LOG-1422",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 832.00 (CARD) received for INV-2026-4540",
-    "timestamp": "2026-12-11T16:41:00"
+    "timestamp": "2026-12-11T16:41"
   },
   {
     "entryId": "LOG-1423",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4541 completed for Rana Galal (Dr Yasser Galal)",
-    "timestamp": "2026-12-11T17:19:00"
+    "timestamp": "2026-12-11T17:19"
   },
   {
     "entryId": "LOG-1424",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 450.00 (CASH) received for INV-2026-4541",
-    "timestamp": "2026-12-11T17:36:00"
+    "timestamp": "2026-12-11T17:36"
   },
   {
     "entryId": "LOG-1204",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 390.00 (CARD) received for INV-2026-4457",
-    "timestamp": "2026-12-12T09:28:00"
+    "timestamp": "2026-12-12T09:28"
   },
   {
     "entryId": "LOG-1425",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4542 completed for Eman Badr (Dr Magdy Sobhy)",
-    "timestamp": "2026-12-12T09:28:00"
+    "timestamp": "2026-12-12T09:28"
   },
   {
     "entryId": "LOG-1426",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4125 dispensed by Tarek Samir",
-    "timestamp": "2026-12-12T09:34:00"
+    "timestamp": "2026-12-12T09:34"
   },
   {
     "entryId": "LOG-1427",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 801.00 (CASH) received for INV-2026-4542",
-    "timestamp": "2026-12-12T09:39:00"
+    "timestamp": "2026-12-12T09:39"
   },
   {
     "entryId": "LOG-1430",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4544 completed for Sameh ElSherbiny (Dr Rania Lotfy)",
-    "timestamp": "2026-12-12T09:49:00"
+    "timestamp": "2026-12-12T09:49"
   },
   {
     "entryId": "LOG-1428",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4543 completed for Bassem Samir (Dr Mona ElShazly)",
-    "timestamp": "2026-12-12T09:51:00"
+    "timestamp": "2026-12-12T09:51"
   },
   {
     "entryId": "LOG-1431",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 265.00 (CARD) received for INV-2026-4544",
-    "timestamp": "2026-12-12T09:58:00"
+    "timestamp": "2026-12-12T09:58"
   },
   {
     "entryId": "LOG-1434",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4546 completed for Naglaa Ali (Dr Amira ElSawy)",
-    "timestamp": "2026-12-12T11:21:00"
+    "timestamp": "2026-12-12T11:21"
   },
   {
     "entryId": "LOG-1432",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4545 completed for Mariam ElKholy (Dr Tamer Ossama)",
-    "timestamp": "2026-12-12T11:25:00"
+    "timestamp": "2026-12-12T11:25"
   },
   {
     "entryId": "LOG-1435",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4127 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-12T11:27:00"
+    "timestamp": "2026-12-12T11:27"
   },
   {
     "entryId": "LOG-1436",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1306.00 (CASH) received for INV-2026-4546",
-    "timestamp": "2026-12-12T11:40:00"
+    "timestamp": "2026-12-12T11:40"
   },
   {
     "entryId": "LOG-1433",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 287.00 (CASH) received for INV-2026-4545",
-    "timestamp": "2026-12-12T11:49:00"
+    "timestamp": "2026-12-12T11:49"
   },
   {
     "entryId": "LOG-1437",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4547 completed for Hossam Samir (Dr Khaled Nabil)",
-    "timestamp": "2026-12-12T11:52:00"
+    "timestamp": "2026-12-12T11:52"
   },
   {
     "entryId": "LOG-1438",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 264.00 (CARD) received for INV-2026-4547",
-    "timestamp": "2026-12-12T12:06:00"
+    "timestamp": "2026-12-12T12:06"
   },
   {
     "entryId": "LOG-1439",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4548 completed for Bassem Abdelaziz (Dr Ahmed Mansour)",
-    "timestamp": "2026-12-12T12:23:00"
+    "timestamp": "2026-12-12T12:23"
   },
   {
     "entryId": "LOG-1440",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4129 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-12T12:29:00"
+    "timestamp": "2026-12-12T12:29"
   },
   {
     "entryId": "LOG-1441",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4549 completed for Reem Ibrahim (Dr Ghada ElDeeb)",
-    "timestamp": "2026-12-12T12:52:00"
+    "timestamp": "2026-12-12T12:52"
   },
   {
     "entryId": "LOG-1442",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4130 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-12T12:58:00"
+    "timestamp": "2026-12-12T12:58"
   },
   {
     "entryId": "LOG-1443",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1248.00 (CASH) received for INV-2026-4549",
-    "timestamp": "2026-12-12T13:14:00"
+    "timestamp": "2026-12-12T13:14"
   },
   {
     "entryId": "LOG-1444",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4550 completed for Mahmoud Tarek (Dr Adel ElSherbiny)",
-    "timestamp": "2026-12-12T13:18:00"
+    "timestamp": "2026-12-12T13:18"
   },
   {
     "entryId": "LOG-1445",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4131 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-12T13:24:00"
+    "timestamp": "2026-12-12T13:24"
   },
   {
     "entryId": "LOG-1448",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4552 completed for Eyad ElDeeb (Dr Ashraf Bayoumi)",
-    "timestamp": "2026-12-12T13:49:00"
+    "timestamp": "2026-12-12T13:49"
   },
   {
     "entryId": "LOG-1446",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4551 completed for Habiba Galal (Dr Amr Hassan)",
-    "timestamp": "2026-12-12T13:52:00"
+    "timestamp": "2026-12-12T13:52"
   },
   {
     "entryId": "LOG-1449",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4132 dispensed by Tarek Samir",
-    "timestamp": "2026-12-12T13:55:00"
+    "timestamp": "2026-12-12T13:55"
   },
   {
     "entryId": "LOG-1450",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4553 completed for Samira Moussa (Dr Ghada ElDeeb)",
-    "timestamp": "2026-12-12T13:57:00"
+    "timestamp": "2026-12-12T13:57"
   },
   {
     "entryId": "LOG-1451",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4133 dispensed by Tarek Samir",
-    "timestamp": "2026-12-12T14:03:00"
+    "timestamp": "2026-12-12T14:03"
   },
   {
     "entryId": "LOG-1447",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 693.00 (CASH) received for INV-2026-4551",
-    "timestamp": "2026-12-12T14:05:00"
+    "timestamp": "2026-12-12T14:05"
   },
   {
     "entryId": "LOG-1452",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1149.00 (CASH) received for INV-2026-4553",
-    "timestamp": "2026-12-12T14:14:00"
+    "timestamp": "2026-12-12T14:14"
   },
   {
     "entryId": "LOG-1453",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4554 completed for Salma ElDesouky (Dr Ashraf Bayoumi)",
-    "timestamp": "2026-12-12T14:27:00"
+    "timestamp": "2026-12-12T14:27"
   },
   {
     "entryId": "LOG-1456",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4555 completed for Salma Ali (Dr Ghada ElDeeb)",
-    "timestamp": "2026-12-12T14:27:00"
+    "timestamp": "2026-12-12T14:27"
   },
   {
     "entryId": "LOG-1454",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4134 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-12T14:33:00"
+    "timestamp": "2026-12-12T14:33"
   },
   {
     "entryId": "LOG-1457",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4135 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-12T14:33:00"
+    "timestamp": "2026-12-12T14:33"
   },
   {
     "entryId": "LOG-1455",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1648.00 (CASH) received for INV-2026-4554",
-    "timestamp": "2026-12-12T14:43:00"
+    "timestamp": "2026-12-12T14:43"
   },
   {
     "entryId": "LOG-1458",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 963.00 (CASH) received for INV-2026-4555",
-    "timestamp": "2026-12-12T14:46:00"
+    "timestamp": "2026-12-12T14:46"
   },
   {
     "entryId": "LOG-1462",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4557 completed for Ahmed Refaat (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-12T14:55:00"
+    "timestamp": "2026-12-12T14:55"
   },
   {
     "entryId": "LOG-1459",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4556 completed for Habiba Moussa (Dr Mariam Helmy)",
-    "timestamp": "2026-12-12T14:58:00"
+    "timestamp": "2026-12-12T14:58"
   },
   {
     "entryId": "LOG-1460",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4136 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-12T15:04:00"
+    "timestamp": "2026-12-12T15:04"
   },
   {
     "entryId": "LOG-1463",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 430.00 (CARD) received for INV-2026-4557",
-    "timestamp": "2026-12-12T15:05:00"
+    "timestamp": "2026-12-12T15:05"
   },
   {
     "entryId": "LOG-1461",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 557.00 (CARD) received for INV-2026-4556",
-    "timestamp": "2026-12-12T15:21:00"
+    "timestamp": "2026-12-12T15:21"
   },
   {
     "entryId": "LOG-1464",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4558 completed for Dalia Naguib (Dr Yasser Galal)",
-    "timestamp": "2026-12-12T15:28:00"
+    "timestamp": "2026-12-12T15:28"
   },
   {
     "entryId": "LOG-1465",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4138 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-12T15:34:00"
+    "timestamp": "2026-12-12T15:34"
   },
   {
     "entryId": "LOG-1466",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 687.00 (CARD) received for INV-2026-4558",
-    "timestamp": "2026-12-12T15:41:00"
+    "timestamp": "2026-12-12T15:41"
   },
   {
     "entryId": "LOG-1467",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4559 completed for Dalia ElGamal (Dr Mohamed Fawzy)",
-    "timestamp": "2026-12-12T15:49:00"
+    "timestamp": "2026-12-12T15:49"
   },
   {
     "entryId": "LOG-1470",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4560 completed for Farah Refaat (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-12T15:51:00"
+    "timestamp": "2026-12-12T15:51"
   },
   {
     "entryId": "LOG-1468",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4139 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-12T15:55:00"
+    "timestamp": "2026-12-12T15:55"
   },
   {
     "entryId": "LOG-1471",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 211.00 (CASH) received for INV-2026-4560",
-    "timestamp": "2026-12-12T15:59:00"
+    "timestamp": "2026-12-12T15:59"
   },
   {
     "entryId": "LOG-1469",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 566.00 (CASH) received for INV-2026-4559",
-    "timestamp": "2026-12-12T16:11:00"
+    "timestamp": "2026-12-12T16:11"
   },
   {
     "entryId": "LOG-1472",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4561 completed for Khaled Bayoumi (Dr Ashraf Bayoumi)",
-    "timestamp": "2026-12-12T16:23:00"
+    "timestamp": "2026-12-12T16:23"
   },
   {
     "entryId": "LOG-1474",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 776.00 (CARD) received for INV-2026-4561",
-    "timestamp": "2026-12-12T16:28:00"
+    "timestamp": "2026-12-12T16:28"
   },
   {
     "entryId": "LOG-1473",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4140 dispensed by Tarek Samir",
-    "timestamp": "2026-12-12T16:29:00"
+    "timestamp": "2026-12-12T16:29"
   },
   {
     "entryId": "LOG-1475",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4562 completed for Aya Kamal (Dr Yasser Galal)",
-    "timestamp": "2026-12-12T16:57:00"
+    "timestamp": "2026-12-12T16:57"
   },
   {
     "entryId": "LOG-1476",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4141 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-12T17:03:00"
+    "timestamp": "2026-12-12T17:03"
   },
   {
     "entryId": "LOG-1477",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 681.00 (CARD) received for INV-2026-4562",
-    "timestamp": "2026-12-12T17:08:00"
+    "timestamp": "2026-12-12T17:08"
   },
   {
     "entryId": "LOG-1478",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4563 completed for Malek ElGendy (Dr Wael ElDesouky)",
-    "timestamp": "2026-12-12T17:20:00"
+    "timestamp": "2026-12-12T17:20"
   },
   {
     "entryId": "LOG-1479",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4142 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-12T17:26:00"
+    "timestamp": "2026-12-12T17:26"
   },
   {
     "entryId": "LOG-1480",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1260.00 (CARD) received for INV-2026-4563",
-    "timestamp": "2026-12-12T17:33:00"
+    "timestamp": "2026-12-12T17:33"
   },
   {
     "entryId": "LOG-1482",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4565 completed for Farah Mahmoud (Dr Naglaa Shawky)",
-    "timestamp": "2026-12-12T17:48:00"
+    "timestamp": "2026-12-12T17:48"
   },
   {
     "entryId": "LOG-1481",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4564 completed for Esraa Ashraf (Dr Hesham ElBanna)",
-    "timestamp": "2026-12-12T17:50:00"
+    "timestamp": "2026-12-12T17:50"
   },
   {
     "entryId": "LOG-1485",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4566 completed for Nadia Sherif (Dr Mohamed Fawzy)",
-    "timestamp": "2026-12-12T17:51:00"
+    "timestamp": "2026-12-12T17:51"
   },
   {
     "entryId": "LOG-1483",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4144 dispensed by Tarek Samir",
-    "timestamp": "2026-12-12T17:54:00"
+    "timestamp": "2026-12-12T17:54"
   },
   {
     "entryId": "LOG-1486",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4145 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-12T17:57:00"
+    "timestamp": "2026-12-12T17:57"
   },
   {
     "entryId": "LOG-1487",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1258.00 (CASH) received for INV-2026-4566",
-    "timestamp": "2026-12-12T17:57:00"
+    "timestamp": "2026-12-12T17:57"
   },
   {
     "entryId": "LOG-1484",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1465.00 (CARD) received for INV-2026-4565",
-    "timestamp": "2026-12-12T18:04:00"
+    "timestamp": "2026-12-12T18:04"
   },
   {
     "entryId": "LOG-1488",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4567 completed for Khaled Bayoumi (Dr Heba ElGendy)",
-    "timestamp": "2026-12-12T18:57:00"
+    "timestamp": "2026-12-12T18:57"
   },
   {
     "entryId": "LOG-1489",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4146 dispensed by Tarek Samir",
-    "timestamp": "2026-12-12T19:03:00"
+    "timestamp": "2026-12-12T19:03"
   },
   {
     "entryId": "LOG-1490",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1050.00 (CASH) received for INV-2026-4567",
-    "timestamp": "2026-12-12T19:20:00"
+    "timestamp": "2026-12-12T19:20"
   },
   {
     "entryId": "LOG-1491",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4568 completed for Menna ElKholy (Dr Yasser Galal)",
-    "timestamp": "2026-12-12T19:29:00"
+    "timestamp": "2026-12-12T19:29"
   },
   {
     "entryId": "LOG-1492",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 425.00 (CARD) received for INV-2026-4568",
-    "timestamp": "2026-12-12T19:43:00"
+    "timestamp": "2026-12-12T19:43"
   },
   {
     "entryId": "LOG-1493",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4569 completed for Sameh Hamdy (Dr Sameh ElKholy)",
-    "timestamp": "2026-12-13T08:49:00"
+    "timestamp": "2026-12-13T08:49"
   },
   {
     "entryId": "LOG-1496",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4570 completed for Eman ElGendy (Dr Ghada ElDeeb)",
-    "timestamp": "2026-12-13T08:49:00"
+    "timestamp": "2026-12-13T08:49"
   },
   {
     "entryId": "LOG-1494",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4148 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-13T08:55:00"
+    "timestamp": "2026-12-13T08:55"
   },
   {
     "entryId": "LOG-1497",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4149 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-13T08:55:00"
+    "timestamp": "2026-12-13T08:55"
   },
   {
     "entryId": "LOG-1495",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 479.00 (CASH) received for INV-2026-4569",
-    "timestamp": "2026-12-13T09:05:00"
+    "timestamp": "2026-12-13T09:05"
   },
   {
     "entryId": "LOG-1498",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 988.00 (CARD) received for INV-2026-4570",
-    "timestamp": "2026-12-13T09:12:00"
+    "timestamp": "2026-12-13T09:12"
   },
   {
     "entryId": "LOG-1207",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 983.00 (CASH) received for INV-2026-4458",
-    "timestamp": "2026-12-13T09:18:00"
+    "timestamp": "2026-12-13T09:18"
   },
   {
     "entryId": "LOG-1429",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 372.50 (CARD) received for INV-2026-4543",
-    "timestamp": "2026-12-13T09:51:00"
+    "timestamp": "2026-12-13T09:51"
   },
   {
     "entryId": "LOG-1499",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4571 completed for Amira Gaber (Dr Sherif Kamal)",
-    "timestamp": "2026-12-13T09:56:00"
+    "timestamp": "2026-12-13T09:56"
   },
   {
     "entryId": "LOG-1500",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4150 dispensed by Tarek Samir",
-    "timestamp": "2026-12-13T10:02:00"
+    "timestamp": "2026-12-13T10:02"
   },
   {
     "entryId": "LOG-1502",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4572 completed for Talia Abdelaziz (Dr Khaled Nabil)",
-    "timestamp": "2026-12-13T11:24:00"
+    "timestamp": "2026-12-13T11:24"
   },
   {
     "entryId": "LOG-1504",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4573 completed for Rana Tarek (Dr Dina Adel)",
-    "timestamp": "2026-12-13T11:25:00"
+    "timestamp": "2026-12-13T11:25"
   },
   {
     "entryId": "LOG-1505",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 788.00 (CARD) received for INV-2026-4573",
-    "timestamp": "2026-12-13T11:42:00"
+    "timestamp": "2026-12-13T11:42"
   },
   {
     "entryId": "LOG-1402",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 265.50 (CARD) received for INV-2026-4531",
-    "timestamp": "2026-12-13T12:29:00"
+    "timestamp": "2026-12-13T12:29"
   },
   {
     "entryId": "LOG-1506",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4574 completed for Naglaa Moussa (Dr Sameh ElKholy)",
-    "timestamp": "2026-12-13T12:56:00"
+    "timestamp": "2026-12-13T12:56"
   },
   {
     "entryId": "LOG-1507",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4153 dispensed by Tarek Samir",
-    "timestamp": "2026-12-13T13:02:00"
+    "timestamp": "2026-12-13T13:02"
   },
   {
     "entryId": "LOG-1508",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1416.00 (CASH) received for INV-2026-4574",
-    "timestamp": "2026-12-13T13:05:00"
+    "timestamp": "2026-12-13T13:05"
   },
   {
     "entryId": "LOG-1509",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4575 completed for Dina Bayoumi (Dr Reem Youssef)",
-    "timestamp": "2026-12-13T13:24:00"
+    "timestamp": "2026-12-13T13:24"
   },
   {
     "entryId": "LOG-1510",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4154 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-13T13:30:00"
+    "timestamp": "2026-12-13T13:30"
   },
   {
     "entryId": "LOG-1511",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 623.00 (CASH) received for INV-2026-4575",
-    "timestamp": "2026-12-13T13:47:00"
+    "timestamp": "2026-12-13T13:47"
   },
   {
     "entryId": "LOG-1515",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4577 completed for Menna Ali (Dr Karim Fouad)",
-    "timestamp": "2026-12-13T13:48:00"
+    "timestamp": "2026-12-13T13:48"
   },
   {
     "entryId": "LOG-1524",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4580 completed for Anas ElGamal (Dr Omar ElWakeel)",
-    "timestamp": "2026-12-13T13:48:00"
+    "timestamp": "2026-12-13T13:48"
   },
   {
     "entryId": "LOG-1521",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4579 completed for Naglaa Hossam (Dr Heba ElGendy)",
-    "timestamp": "2026-12-13T13:49:00"
+    "timestamp": "2026-12-13T13:49"
   },
   {
     "entryId": "LOG-1529",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4582 completed for Khaled Lotfy (Dr Adel ElSherbiny)",
-    "timestamp": "2026-12-13T13:53:00"
+    "timestamp": "2026-12-13T13:53"
   },
   {
     "entryId": "LOG-1516",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4156 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-13T13:54:00"
+    "timestamp": "2026-12-13T13:54"
   },
   {
     "entryId": "LOG-1525",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4159 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-13T13:54:00"
+    "timestamp": "2026-12-13T13:54"
   },
   {
     "entryId": "LOG-1512",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4576 completed for Talia Shawky (Dr Sara Tarek)",
-    "timestamp": "2026-12-13T13:55:00"
+    "timestamp": "2026-12-13T13:55"
   },
   {
     "entryId": "LOG-1522",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4158 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-13T13:55:00"
+    "timestamp": "2026-12-13T13:55"
   },
   {
     "entryId": "LOG-1518",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4578 completed for Eyad Galal (Dr Hesham ElBanna)",
-    "timestamp": "2026-12-13T13:57:00"
+    "timestamp": "2026-12-13T13:57"
   },
   {
     "entryId": "LOG-1526",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4581 completed for Rowan Galal (Dr Ghada ElDeeb)",
-    "timestamp": "2026-12-13T13:59:00"
+    "timestamp": "2026-12-13T13:59"
   },
   {
     "entryId": "LOG-1530",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4161 dispensed by Tarek Samir",
-    "timestamp": "2026-12-13T13:59:00"
+    "timestamp": "2026-12-13T13:59"
   },
   {
     "entryId": "LOG-1513",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4155 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-13T14:01:00"
+    "timestamp": "2026-12-13T14:01"
   },
   {
     "entryId": "LOG-1519",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4157 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-13T14:03:00"
+    "timestamp": "2026-12-13T14:03"
   },
   {
     "entryId": "LOG-1527",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4160 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-13T14:05:00"
+    "timestamp": "2026-12-13T14:05"
   },
   {
     "entryId": "LOG-1517",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1166.00 (CARD) received for INV-2026-4577",
-    "timestamp": "2026-12-13T14:09:00"
+    "timestamp": "2026-12-13T14:09"
   },
   {
     "entryId": "LOG-1514",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 491.00 (CASH) received for INV-2026-4576",
-    "timestamp": "2026-12-13T14:11:00"
+    "timestamp": "2026-12-13T14:11"
   },
   {
     "entryId": "LOG-1523",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 938.00 (CASH) received for INV-2026-4579",
-    "timestamp": "2026-12-13T14:13:00"
+    "timestamp": "2026-12-13T14:13"
   },
   {
     "entryId": "LOG-1528",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 606.00 (CASH) received for INV-2026-4581",
-    "timestamp": "2026-12-13T14:16:00"
+    "timestamp": "2026-12-13T14:16"
   },
   {
     "entryId": "LOG-1531",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 709.00 (CASH) received for INV-2026-4582",
-    "timestamp": "2026-12-13T14:16:00"
+    "timestamp": "2026-12-13T14:16"
   },
   {
     "entryId": "LOG-1520",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1456.00 (CARD) received for INV-2026-4578",
-    "timestamp": "2026-12-13T14:18:00"
+    "timestamp": "2026-12-13T14:18"
   },
   {
     "entryId": "LOG-1532",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4583 completed for Lina Galal (Dr Sara Tarek)",
-    "timestamp": "2026-12-13T14:27:00"
+    "timestamp": "2026-12-13T14:27"
   },
   {
     "entryId": "LOG-1533",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4162 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-13T14:33:00"
+    "timestamp": "2026-12-13T14:33"
   },
   {
     "entryId": "LOG-1534",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 540.00 (CASH) received for INV-2026-4583",
-    "timestamp": "2026-12-13T14:42:00"
+    "timestamp": "2026-12-13T14:42"
   },
   {
     "entryId": "LOG-1535",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4584 completed for Nabil Tarek (Dr Tamer Ossama)",
-    "timestamp": "2026-12-13T14:50:00"
+    "timestamp": "2026-12-13T14:50"
   },
   {
     "entryId": "LOG-1538",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4585 completed for Hager Refaat (Dr Mohamed Fawzy)",
-    "timestamp": "2026-12-13T14:50:00"
+    "timestamp": "2026-12-13T14:50"
   },
   {
     "entryId": "LOG-1540",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4586 completed for Ahmed Ashraf (Dr Mai Abdelhalim)",
-    "timestamp": "2026-12-13T14:53:00"
+    "timestamp": "2026-12-13T14:53"
   },
   {
     "entryId": "LOG-1536",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4163 dispensed by Tarek Samir",
-    "timestamp": "2026-12-13T14:56:00"
+    "timestamp": "2026-12-13T14:56"
   },
   {
     "entryId": "LOG-1541",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1280.00 (CASH) received for INV-2026-4586",
-    "timestamp": "2026-12-13T15:11:00"
+    "timestamp": "2026-12-13T15:11"
   },
   {
     "entryId": "LOG-1542",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4587 completed for Reem Kamal (Dr Amira ElSawy)",
-    "timestamp": "2026-12-13T15:18:00"
+    "timestamp": "2026-12-13T15:18"
   },
   {
     "entryId": "LOG-1543",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4166 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-13T15:24:00"
+    "timestamp": "2026-12-13T15:24"
   },
   {
     "entryId": "LOG-1544",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 924.00 (CASH) received for INV-2026-4587",
-    "timestamp": "2026-12-13T15:34:00"
+    "timestamp": "2026-12-13T15:34"
   },
   {
     "entryId": "LOG-1547",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4589 completed for Heba Hamdy (Dr Tamer Ossama)",
-    "timestamp": "2026-12-13T16:18:00"
+    "timestamp": "2026-12-13T16:18"
   },
   {
     "entryId": "LOG-1545",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4588 completed for Badr Fouad (Dr Reem Youssef)",
-    "timestamp": "2026-12-13T16:22:00"
+    "timestamp": "2026-12-13T16:22"
   },
   {
     "entryId": "LOG-1549",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4590 completed for Adel Badr (Dr Yasser Galal)",
-    "timestamp": "2026-12-13T16:26:00"
+    "timestamp": "2026-12-13T16:26"
   },
   {
     "entryId": "LOG-1546",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4167 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-13T16:28:00"
+    "timestamp": "2026-12-13T16:28"
   },
   {
     "entryId": "LOG-1550",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4168 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-13T16:32:00"
+    "timestamp": "2026-12-13T16:32"
   },
   {
     "entryId": "LOG-1548",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 500.00 (CARD) received for INV-2026-4589",
-    "timestamp": "2026-12-13T16:42:00"
+    "timestamp": "2026-12-13T16:42"
   },
   {
     "entryId": "LOG-1551",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 974.00 (CASH) received for INV-2026-4590",
-    "timestamp": "2026-12-13T16:50:00"
+    "timestamp": "2026-12-13T16:50"
   },
   {
     "entryId": "LOG-1552",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4591 completed for Ali ElDeeb (Dr Naglaa Shawky)",
-    "timestamp": "2026-12-13T17:27:00"
+    "timestamp": "2026-12-13T17:27"
   },
   {
     "entryId": "LOG-1553",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4169 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-13T17:33:00"
+    "timestamp": "2026-12-13T17:33"
   },
   {
     "entryId": "LOG-1554",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1285.00 (CARD) received for INV-2026-4591",
-    "timestamp": "2026-12-13T17:37:00"
+    "timestamp": "2026-12-13T17:37"
   },
   {
     "entryId": "LOG-1555",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4592 completed for Nabil Nabil (Dr Wael ElDesouky)",
-    "timestamp": "2026-12-13T17:51:00"
+    "timestamp": "2026-12-13T17:51"
   },
   {
     "entryId": "LOG-1556",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 560.00 (CASH) received for INV-2026-4592",
-    "timestamp": "2026-12-13T18:04:00"
+    "timestamp": "2026-12-13T18:04"
   },
   {
     "entryId": "LOG-1557",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4593 completed for Mahmoud Tarek (Dr Sameh ElKholy)",
-    "timestamp": "2026-12-14T08:53:00"
+    "timestamp": "2026-12-14T08:53"
   },
   {
     "entryId": "LOG-1561",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4595 completed for Amr Ibrahim (Dr Adel ElSherbiny)",
-    "timestamp": "2026-12-14T09:20:00"
+    "timestamp": "2026-12-14T09:20"
   },
   {
     "entryId": "LOG-1558",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4594 completed for Moamen Badr (Dr Amr Hassan)",
-    "timestamp": "2026-12-14T09:21:00"
+    "timestamp": "2026-12-14T09:21"
   },
   {
     "entryId": "LOG-1562",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4173 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-14T09:26:00"
+    "timestamp": "2026-12-14T09:26"
   },
   {
     "entryId": "LOG-1559",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4172 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-14T09:27:00"
+    "timestamp": "2026-12-14T09:27"
   },
   {
     "entryId": "LOG-1560",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 972.00 (CASH) received for INV-2026-4594",
-    "timestamp": "2026-12-14T09:27:00"
+    "timestamp": "2026-12-14T09:27"
   },
   {
     "entryId": "LOG-1563",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1280.00 (CASH) received for INV-2026-4595",
-    "timestamp": "2026-12-14T09:44:00"
+    "timestamp": "2026-12-14T09:44"
   },
   {
     "entryId": "LOG-1564",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4596 completed for Ramy Saeed (Dr Sherif Kamal)",
-    "timestamp": "2026-12-14T09:48:00"
+    "timestamp": "2026-12-14T09:48"
   },
   {
     "entryId": "LOG-1567",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4597 completed for Nadia Sabry (Dr Ashraf Bayoumi)",
-    "timestamp": "2026-12-14T09:53:00"
+    "timestamp": "2026-12-14T09:53"
   },
   {
     "entryId": "LOG-1565",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4174 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-14T09:54:00"
+    "timestamp": "2026-12-14T09:54"
   },
   {
     "entryId": "LOG-1501",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 359.50 (CASH) received for INV-2026-4571",
-    "timestamp": "2026-12-14T09:56:00"
+    "timestamp": "2026-12-14T09:56"
   },
   {
     "entryId": "LOG-1566",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 2409.00 (CARD) received for INV-2026-4596",
-    "timestamp": "2026-12-14T10:00:00"
+    "timestamp": "2026-12-14T10:00"
   },
   {
     "entryId": "LOG-1569",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4598 completed for Anas Barakat (Dr Reem Youssef)",
-    "timestamp": "2026-12-14T10:56:00"
+    "timestamp": "2026-12-14T10:56"
   },
   {
     "entryId": "LOG-1571",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4599 completed for Ayman Adel (Dr Adel ElSherbiny)",
-    "timestamp": "2026-12-14T10:58:00"
+    "timestamp": "2026-12-14T10:58"
   },
   {
     "entryId": "LOG-1570",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4175 dispensed by Nourhan Ashraf",
-    "timestamp": "2026-12-14T11:02:00"
+    "timestamp": "2026-12-14T11:02"
   },
   {
     "entryId": "LOG-1573",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 1360.00 (CARD) received for INV-2026-4599",
-    "timestamp": "2026-12-14T11:03:00"
+    "timestamp": "2026-12-14T11:03"
   },
   {
     "entryId": "LOG-1572",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4176 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-14T11:04:00"
+    "timestamp": "2026-12-14T11:04"
   },
   {
     "entryId": "LOG-1503",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 272.00 (CASH) received for INV-2026-4572",
-    "timestamp": "2026-12-14T11:24:00"
+    "timestamp": "2026-12-14T11:24"
   },
   {
     "entryId": "LOG-1575",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4601 completed for Rana Zaki (Dr Amira ElSawy)",
-    "timestamp": "2026-12-14T11:51:00"
+    "timestamp": "2026-12-14T11:51"
   },
   {
     "entryId": "LOG-1574",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4600 completed for Khaled Bayoumi (Dr Amr Hassan)",
-    "timestamp": "2026-12-14T11:54:00"
+    "timestamp": "2026-12-14T11:54"
   },
   {
     "entryId": "LOG-1576",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4178 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-14T11:57:00"
+    "timestamp": "2026-12-14T11:57"
   },
   {
     "entryId": "LOG-1577",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 746.00 (CASH) received for INV-2026-4601",
-    "timestamp": "2026-12-14T11:57:00"
+    "timestamp": "2026-12-14T11:57"
   },
   {
     "entryId": "LOG-1282",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 210.00 (CASH) received for INV-2026-4487",
-    "timestamp": "2026-12-14T12:28:00"
+    "timestamp": "2026-12-14T12:28"
   },
   {
     "entryId": "LOG-1578",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4602 completed for Sameh Naguib (Dr Ahmed Mansour)",
-    "timestamp": "2026-12-14T12:50:00"
+    "timestamp": "2026-12-14T12:50"
   },
   {
     "entryId": "LOG-1580",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4603 completed for Dina Hassan (Dr Reem Youssef)",
-    "timestamp": "2026-12-14T12:53:00"
+    "timestamp": "2026-12-14T12:53"
   },
   {
     "entryId": "LOG-1581",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4180 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-14T12:59:00"
+    "timestamp": "2026-12-14T12:59"
   },
   {
     "entryId": "LOG-1579",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 720.00 (CASH) received for INV-2026-4602",
-    "timestamp": "2026-12-14T13:15:00"
+    "timestamp": "2026-12-14T13:15"
   },
   {
     "entryId": "LOG-1582",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4604 completed for Manal Adel (Dr Dina Adel)",
-    "timestamp": "2026-12-14T13:19:00"
+    "timestamp": "2026-12-14T13:19"
   },
   {
     "entryId": "LOG-1583",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 142.00 (CASH) received for INV-2026-4604",
-    "timestamp": "2026-12-14T13:36:00"
+    "timestamp": "2026-12-14T13:36"
   },
   {
     "entryId": "LOG-1587",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4606 completed for Doaa Naguib (Dr Magdy Sobhy)",
-    "timestamp": "2026-12-14T13:55:00"
+    "timestamp": "2026-12-14T13:55"
   },
   {
     "entryId": "LOG-1584",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4605 completed for Khaled Farouk (Dr Mariam Helmy)",
-    "timestamp": "2026-12-14T13:58:00"
+    "timestamp": "2026-12-14T13:58"
   },
   {
     "entryId": "LOG-1588",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4183 dispensed by Eman Ramadan",
-    "timestamp": "2026-12-14T14:01:00"
+    "timestamp": "2026-12-14T14:01"
   },
   {
     "entryId": "LOG-1589",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 643.00 (CASH) received for INV-2026-4606",
-    "timestamp": "2026-12-14T14:02:00"
+    "timestamp": "2026-12-14T14:02"
   },
   {
     "entryId": "LOG-1585",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4182 dispensed by Hazem ElGamal",
-    "timestamp": "2026-12-14T14:04:00"
+    "timestamp": "2026-12-14T14:04"
   },
   {
     "entryId": "LOG-1590",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4607 completed for Eyad Adel (Dr Karim Fouad)",
-    "timestamp": "2026-12-14T14:19:00"
+    "timestamp": "2026-12-14T14:19"
   },
   {
     "entryId": "LOG-1586",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 486.00 (CARD) received for INV-2026-4605",
-    "timestamp": "2026-12-14T14:20:00"
+    "timestamp": "2026-12-14T14:20"
   },
   {
     "entryId": "LOG-1593",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4608 completed for Amira ElSawy (Dr Omar ElWakeel)",
-    "timestamp": "2026-12-14T14:20:00"
+    "timestamp": "2026-12-14T14:20"
   },
   {
     "entryId": "LOG-1591",
     "eventType": "PRESCRIPTION_DISPENSED",
     "description": "Prescription RX-2026-4184 dispensed by Mostafa Gamal",
-    "timestamp": "2026-12-14T14:25:00"
+    "timestamp": "2026-12-14T14:25"
   },
   {
     "entryId": "LOG-1595",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4609 completed for Yara Adel (Dr Amira ElSawy)",
-    "timestamp": "2026-12-14T14:27:00"
+    "timestamp": "2026-12-14T14:27"
   },
   {
     "entryId": "LOG-1592",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 748.00 (CARD) received for INV-2026-4607",
-    "timestamp": "2026-12-14T14:40:00"
+    "timestamp": "2026-12-14T14:40"
   },
   {
     "entryId": "LOG-1594",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 710.00 (CASH) received for INV-2026-4608",
-    "timestamp": "2026-12-14T14:45:00"
+    "timestamp": "2026-12-14T14:45"
   },
   {
     "entryId": "LOG-1537",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 408.00 (CASH) received for INV-2026-4584",
-    "timestamp": "2026-12-14T14:50:00"
+    "timestamp": "2026-12-14T14:50"
   },
   {
     "entryId": "LOG-1539",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 258.50 (CARD) received for INV-2026-4585",
-    "timestamp": "2026-12-14T14:50:00"
+    "timestamp": "2026-12-14T14:50"
   },
   {
     "entryId": "LOG-1598",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4611 completed for Bassem ElShenawy (Dr Adel ElSherbiny)",
-    "timestamp": "2026-12-14T14:51:00"
+    "timestamp": "2026-12-14T14:51"
   },
   {
     "entryId": "LOG-1596",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4610 completed for Eyad ElWakeel (Dr Yasser Galal)",
-    "timestamp": "2026-12-14T14:59:00"
+    "timestamp": "2026-12-14T14:59"
   },
   {
     "entryId": "LOG-1597",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 176.00 (CASH) received for INV-2026-4610",
-    "timestamp": "2026-12-14T15:11:00"
+    "timestamp": "2026-12-14T15:11"
   },
   {
     "entryId": "LOG-1599",
     "eventType": "CONSULTATION_COMPLETED",
     "description": "Consultation CONS-4612 completed for Mostafa Soliman (Dr Sherif Kamal)",
-    "timestamp": "2026-12-14T15:19:00"
+    "timestamp": "2026-12-14T15:19"
   },
   {
     "entryId": "LOG-1601",
     "eventType": "PATIENT_CHECKED_IN",
     "description": "Ali Bayoumi checked in for Dr Reem Youssef (Token A-021)",
-    "timestamp": "2026-12-14T15:49:00"
+    "timestamp": "2026-12-14T15:49"
   },
   {
     "entryId": "LOG-1305",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 217.00 (CARD) received for INV-2026-4495",
-    "timestamp": "2026-12-14T15:50:00"
+    "timestamp": "2026-12-14T15:50"
   },
   {
     "entryId": "LOG-1602",
     "eventType": "PATIENT_CHECKED_IN",
     "description": "Mohamed ElWakeel checked in for Dr Mariam Helmy (Token A-022)",
-    "timestamp": "2026-12-14T15:51:00"
+    "timestamp": "2026-12-14T15:51"
   },
   {
     "entryId": "LOG-1603",
     "eventType": "PATIENT_CHECKED_IN",
     "description": "Ghada Mansour checked in for Dr Mai Abdelhalim (Token A-023)",
-    "timestamp": "2026-12-14T15:51:00"
+    "timestamp": "2026-12-14T15:51"
   },
   {
     "entryId": "LOG-1372",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 311.50 (CASH) received for INV-2026-4520",
-    "timestamp": "2026-12-14T15:58:00"
+    "timestamp": "2026-12-14T15:58"
   },
   {
     "entryId": "LOG-1604",
     "eventType": "PATIENT_CHECKED_IN",
     "description": "Nadia Moussa checked in for Dr Naglaa Shawky (Token A-024)",
-    "timestamp": "2026-12-14T16:23:00"
+    "timestamp": "2026-12-14T16:23"
   },
   {
     "entryId": "LOG-1607",
     "eventType": "PATIENT_CHECKED_IN",
     "description": "Hager Mostafa checked in for Dr Samira Naguib (Token A-027)",
-    "timestamp": "2026-12-14T16:44:00"
+    "timestamp": "2026-12-14T16:44"
   },
   {
     "entryId": "LOG-1605",
     "eventType": "PATIENT_CHECKED_IN",
     "description": "Hazem Saeed checked in for Dr Yasser Galal (Token A-025)",
-    "timestamp": "2026-12-14T16:48:00"
+    "timestamp": "2026-12-14T16:48"
   },
   {
     "entryId": "LOG-1606",
     "eventType": "PATIENT_CHECKED_IN",
     "description": "Maha ElKholy checked in for Dr Naglaa Shawky (Token A-026)",
-    "timestamp": "2026-12-14T16:49:00"
+    "timestamp": "2026-12-14T16:49"
   },
   {
     "entryId": "LOG-1608",
     "eventType": "PATIENT_CHECKED_IN",
     "description": "Talia Nassar checked in for Dr Mariam Helmy (Token A-028)",
-    "timestamp": "2026-12-14T17:17:00"
+    "timestamp": "2026-12-14T17:17"
   },
   {
     "entryId": "LOG-1609",
     "eventType": "PATIENT_CHECKED_IN",
     "description": "Lina ElMasry checked in for Dr Yasser Galal (Token A-029)",
-    "timestamp": "2026-12-14T17:45:00"
+    "timestamp": "2026-12-14T17:45"
   },
   {
     "entryId": "LOG-1610",
     "eventType": "PATIENT_CHECKED_IN",
     "description": "Mahmoud ElSherbiny checked in for Dr Mariam Helmy (Token A-030)",
-    "timestamp": "2026-12-14T17:47:00"
+    "timestamp": "2026-12-14T17:47"
   },
   {
     "entryId": "LOG-1611",
     "eventType": "PATIENT_REGISTERED",
     "description": "New patient registered: Habiba Gamal (P-2000)",
-    "timestamp": "2026-12-14T18:38:00"
+    "timestamp": "2026-12-14T18:38"
   },
   {
     "entryId": "LOG-1612",
     "eventType": "PATIENT_REGISTERED",
     "description": "New patient registered: Dina Rashed (P-1999)",
-    "timestamp": "2026-12-14T18:51:00"
+    "timestamp": "2026-12-14T18:51"
   },
   {
     "entryId": "LOG-1613",
     "eventType": "APPOINTMENT_RESCHEDULED",
     "description": "Appointment rescheduled to tomorrow morning (Cardiology)",
-    "timestamp": "2026-12-14T19:02:00"
+    "timestamp": "2026-12-14T19:02"
   },
   {
     "entryId": "LOG-1614",
     "eventType": "LOW_STOCK_ALERT",
     "description": "Low stock alert: Ibuprofen 400mg (18), Augmentin 1g (14), Insulin Glargine (7), Clopidogrel 75mg (15)",
-    "timestamp": "2026-12-14T19:14:00"
+    "timestamp": "2026-12-14T19:14"
   },
   {
     "entryId": "LOG-1615",
     "eventType": "LOW_STOCK_ALERT",
     "description": "Out of stock alert: Omeprazole 20mg, Nitroglycerin Sublingual, Artificial Tears Lubricant, Potassium Citrate Granules",
-    "timestamp": "2026-12-14T19:22:00"
+    "timestamp": "2026-12-14T19:22"
   },
   {
     "entryId": "LOG-1568",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 225.00 (CARD) received for INV-2026-4597",
-    "timestamp": "2026-12-14T19:30:00"
+    "timestamp": "2026-12-14T19:30"
   },
   {
     "entryId": "LOG-1600",
     "eventType": "PAYMENT_RECORDED",
     "description": "Payment EGP 585.00 (CARD) received for INV-2026-4612",
-    "timestamp": "2026-12-14T19:30:00"
+    "timestamp": "2026-12-14T19:30"
+  },
+  {
+    "entryId": "LOG-17A2C6D2",
+    "eventType": "QUEUE_UPDATED",
+    "description": "Queue policy changed to Priority First",
+    "timestamp": "2026-12-18T22:44:06.052910200"
   }
 ]
