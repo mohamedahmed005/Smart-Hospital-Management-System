@@ -137,25 +137,25 @@ Effort points are a rough estimate (a screen method weighs more than a one-line 
 
 ### Person 3: Patients, consultations and pharmacy
 
-- [ ] `MedicalRecord`: addConsultation, getPastDiagnoses, getPastPrescriptions
-- [ ] `Consultation`: getTotalTestFees
-- [ ] `VitalSigns`: validate
-- [ ] `TestRequest`: validate
-- [ ] `Prescription`: addItem, isFullyDispensed, hasPendingItems, updateFulfillmentStatus, reject
-- [ ] `PrescriptionItem`: getRemainingQty, recordDispensed, getDispensedCost
-- [ ] `DispenseRecord`: formatSummary
-- [ ] `ConsultationBuilder`: build
-- [ ] `ConsultationRepository`: findByPatientId, findByAppointmentId
-- [ ] `PrescriptionRepository`: findByStatus, findByPatientId
-- [ ] `PatientService`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, validateUniquePatient
-- [ ] `ConsultationService`: startConsultation, completeConsultation, getPatientConsultations, getConsultationByAppointment
-- [ ] `PharmacyService`: addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
-- [ ] `PatientDirectoryPanel`: refreshTable, onSearch, onAddPatient, onEditPatient, onViewPatientHistory, showFeedback
-- [ ] `ConsultationPanel`: loadPatientWorkspace, renderPatientSummaryAndHistory, onStartConsultation, onAddTestRequest, onAddPrescriptionItem, onCompleteVisit, showValidationError
-- [ ] `PharmacyInventoryPanel`: refreshInventoryAndPrescriptions, onSearchMedication, onAddMedication, onAddStock, onDispensePrescription, onDispenseRemaining, onRejectPrescription, onHospitalEvent
-- [ ] `HospitalSystemFacade`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, startConsultation, completeConsultation, getPatientConsultations, addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
-- [ ] `HospitalAccessProxy`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, startConsultation, completeConsultation, getPatientConsultations, addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
-- [ ] Tests: PharmacyStockTest
+- [done] `MedicalRecord`: addConsultation, getPastDiagnoses, getPastPrescriptions
+- [done] `Consultation`: getTotalTestFees
+- [done] `VitalSigns`: validate
+- [done] `TestRequest`: validate
+- [done] `Prescription`: addItem, isFullyDispensed, hasPendingItems, updateFulfillmentStatus, reject
+- [done] `PrescriptionItem`: getRemainingQty, recordDispensed, getDispensedCost
+- [done] `DispenseRecord`: formatSummary
+- [done] `ConsultationBuilder`: build
+- [done] `ConsultationRepository`: findByPatientId, findByAppointmentId
+- [done] `PrescriptionRepository`: findByStatus, findByPatientId
+- [done] `PatientService`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, validateUniquePatient
+- [done] `ConsultationService`: startConsultation, completeConsultation, getPatientConsultations, getConsultationByAppointment
+- [done] `PharmacyService`: addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
+- [done] `PatientDirectoryPanel`: refreshTable, onSearch, onAddPatient, onEditPatient, onViewPatientHistory, showFeedback
+- [done] `ConsultationPanel`: loadPatientWorkspace, renderPatientSummaryAndHistory, onStartConsultation, onAddTestRequest, onAddPrescriptionItem, onCompleteVisit, showValidationError
+- [done] `PharmacyInventoryPanel`: refreshInventoryAndPrescriptions, onSearchMedication, onAddMedication, onAddStock, onDispensePrescription, onDispenseRemaining, onRejectPrescription, onHospitalEvent
+- [done] `HospitalSystemFacade`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, startConsultation, completeConsultation, getPatientConsultations, addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
+- [done] `HospitalAccessProxy`: registerPatient, updatePatient, getPatientById, searchPatients, getAllPatients, startConsultation, completeConsultation, getPatientConsultations, addMedication, restockMedication, getAllMedications, searchMedications, getLowStockMedications, getPendingPrescriptions, dispensePrescription, dispenseRemaining, rejectPrescription, getDispenseHistory
+- [] Tests: PharmacyStockTest
 
 ### Person 4: Billing, reports, events and dashboard
 
