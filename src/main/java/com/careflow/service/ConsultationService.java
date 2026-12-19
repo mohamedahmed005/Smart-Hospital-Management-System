@@ -89,7 +89,12 @@ public class ConsultationService {
             builder.withPrescription(prescription);
         }
 
-        Consultation consultation = builder.build();
+        Consultation consultation = builder.build();   // validates vitals, diagnosis, tests
+
+        // Change the state FIRST: if the appointment is not IN_PROGRESS this throws
+        // and nothing has been saved yet (no half-saved consultation).
+        appointment.complete();
+
         consultationRepo.save(consultation);
 
         if (prescription != null) {
@@ -101,7 +106,6 @@ public class ConsultationService {
             patientRepo.save(patient);
         }
 
-        appointment.complete();
         appointmentRepo.save(appointment);
 
         if (eventPublisher != null) {
