@@ -1,5 +1,6 @@
 package com.careflow.service;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -136,9 +137,13 @@ public class QueueService {
     }
 
     public List<QueueEntry> getAllActiveQueueEntries() {
+        LocalDate today = LocalDate.now();
         List<QueueEntry> active = new ArrayList<>();
         for (QueueEntry entry : queueRepo.findAll()) {
-            if (isActive(entry)) {
+            if (entry != null
+                    && (entry.getStatus() == QueueStatus.WAITING || entry.getStatus() == QueueStatus.CALLED)
+                    && entry.getCheckInTime() != null
+                    && entry.getCheckInTime().toLocalDate().equals(today)) {
                 active.add(entry);
             }
         }

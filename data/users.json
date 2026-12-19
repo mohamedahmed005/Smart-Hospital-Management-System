@@ -1,200 +1,206 @@
 [
   {
     "@type": "Administrator",
-    "adminLevel": 1,
+    "id": "U-001",
+    "fullName": "Admin User",
+    "phone": "0100-100-0001",
     "username": "admin",
     "passwordHash": "admin123",
     "role": "ADMINISTRATOR",
     "active": true,
     "customPermissions": [],
-    "id": "U-001",
-    "fullName": "Admin User",
-    "phone": "0100-100-0001"
+    "adminLevel": 1
   },
   {
     "@type": "Administrator",
-    "adminLevel": 2,
+    "id": "U-005",
+    "fullName": "Mahmoud ElSayed",
+    "phone": "0100-100-0005",
     "username": "admin.mahmoud",
     "passwordHash": "admin123",
     "role": "ADMINISTRATOR",
     "active": true,
     "customPermissions": [],
-    "id": "U-005",
-    "fullName": "Mahmoud ElSayed",
-    "phone": "0100-100-0005"
+    "adminLevel": 2
   },
   {
     "@type": "Administrator",
-    "adminLevel": 2,
+    "id": "U-011",
+    "fullName": "Dalia Nassar",
+    "phone": "0100-100-0011",
     "username": "admin.dalia",
     "passwordHash": "admin123",
     "role": "ADMINISTRATOR",
     "active": true,
     "customPermissions": [],
-    "id": "U-011",
-    "fullName": "Dalia Nassar",
-    "phone": "0100-100-0011"
+    "adminLevel": 2
   },
   {
     "@type": "Receptionist",
-    "assignedDesk": "Front Desk A",
+    "id": "U-002",
+    "fullName": "Nadia Adel",
+    "phone": "0100-100-0002",
     "username": "reception",
     "passwordHash": "recep123",
     "role": "RECEPTIONIST",
     "active": true,
     "customPermissions": [],
-    "id": "U-002",
-    "fullName": "Nadia Adel",
-    "phone": "0100-100-0002"
+    "assignedDesk": "Front Desk A"
   },
   {
     "@type": "Receptionist",
-    "assignedDesk": "Front Desk B",
+    "id": "U-006",
+    "fullName": "Rana Hossam",
+    "phone": "0100-100-0006",
     "username": "recep.rana",
     "passwordHash": "recep123",
     "role": "RECEPTIONIST",
     "active": true,
     "customPermissions": [],
-    "id": "U-006",
-    "fullName": "Rana Hossam",
-    "phone": "0100-100-0006"
+    "assignedDesk": "Front Desk B"
   },
   {
     "@type": "Receptionist",
-    "assignedDesk": "Emergency Desk",
+    "id": "U-007",
+    "fullName": "Yasmine Sherif",
+    "phone": "0100-100-0007",
     "username": "recep.yasmine",
     "passwordHash": "recep123",
     "role": "RECEPTIONIST",
     "active": true,
     "customPermissions": [],
-    "id": "U-007",
-    "fullName": "Yasmine Sherif",
-    "phone": "0100-100-0007"
+    "assignedDesk": "Emergency Desk"
   },
   {
     "@type": "Receptionist",
-    "assignedDesk": "Outpatient Wing C",
+    "id": "U-012",
+    "fullName": "Salma Farouk",
+    "phone": "0100-100-0012",
     "username": "recep.salma",
     "passwordHash": "recep123",
     "role": "RECEPTIONIST",
     "active": true,
     "customPermissions": [],
-    "id": "U-012",
-    "fullName": "Salma Farouk",
-    "phone": "0100-100-0012"
+    "assignedDesk": "Outpatient Wing C"
   },
   {
     "@type": "Receptionist",
-    "assignedDesk": "Night Desk",
+    "id": "U-013",
+    "fullName": "Karim Zaki",
+    "phone": "0100-100-0013",
     "username": "recep.karim",
     "passwordHash": "recep123",
     "role": "RECEPTIONIST",
     "active": true,
     "customPermissions": [],
-    "id": "U-013",
-    "fullName": "Karim Zaki",
-    "phone": "0100-100-0013"
+    "assignedDesk": "Night Desk"
   },
   {
     "@type": "Pharmacist",
-    "licenseNumber": "PH-2026-881",
+    "id": "U-003",
+    "fullName": "Tarek Samir",
+    "phone": "0100-100-0003",
     "username": "pharma",
     "passwordHash": "pharma123",
     "role": "PHARMACIST",
     "active": true,
     "customPermissions": [],
-    "id": "U-003",
-    "fullName": "Tarek Samir",
-    "phone": "0100-100-0003"
+    "licenseNumber": "PH-2026-881"
   },
   {
     "@type": "Pharmacist",
-    "licenseNumber": "PH-2026-904",
+    "id": "U-008",
+    "fullName": "Eman Ramadan",
+    "phone": "0100-100-0008",
     "username": "pharma.eman",
     "passwordHash": "pharma123",
     "role": "PHARMACIST",
     "active": true,
     "customPermissions": [],
-    "id": "U-008",
-    "fullName": "Eman Ramadan",
-    "phone": "0100-100-0008"
+    "licenseNumber": "PH-2026-904"
   },
   {
     "@type": "Pharmacist",
-    "licenseNumber": "PH-2026-942",
+    "id": "U-009",
+    "fullName": "Mostafa Gamal",
+    "phone": "0100-100-0009",
     "username": "pharma.mostafa",
     "passwordHash": "pharma123",
     "role": "PHARMACIST",
     "active": true,
     "customPermissions": [],
-    "id": "U-009",
-    "fullName": "Mostafa Gamal",
-    "phone": "0100-100-0009"
+    "licenseNumber": "PH-2026-942"
   },
   {
     "@type": "Pharmacist",
-    "licenseNumber": "PH-2026-967",
+    "id": "U-014",
+    "fullName": "Nourhan Ashraf",
+    "phone": "0100-100-0014",
     "username": "pharma.nourhan",
     "passwordHash": "pharma123",
     "role": "PHARMACIST",
     "active": true,
     "customPermissions": [],
-    "id": "U-014",
-    "fullName": "Nourhan Ashraf",
-    "phone": "0100-100-0014"
+    "licenseNumber": "PH-2026-967"
   },
   {
     "@type": "Pharmacist",
-    "licenseNumber": "PH-2026-988",
+    "id": "U-015",
+    "fullName": "Hazem ElGamal",
+    "phone": "0100-100-0015",
     "username": "pharma.hazem",
     "passwordHash": "pharma123",
     "role": "PHARMACIST",
     "active": true,
     "customPermissions": [],
-    "id": "U-015",
-    "fullName": "Hazem ElGamal",
-    "phone": "0100-100-0015"
+    "licenseNumber": "PH-2026-988"
   },
   {
     "@type": "Accountant",
-    "employeeCode": "ACC-104",
+    "id": "U-004",
+    "fullName": "Heba Mahmoud",
+    "phone": "0100-100-0004",
     "username": "accountant",
     "passwordHash": "acc123",
     "role": "ACCOUNTANT",
     "active": true,
     "customPermissions": [],
-    "id": "U-004",
-    "fullName": "Heba Mahmoud",
-    "phone": "0100-100-0004"
+    "employeeCode": "ACC-104"
   },
   {
     "@type": "Accountant",
-    "employeeCode": "ACC-109",
+    "id": "U-010",
+    "fullName": "Walid Fathy",
+    "phone": "0100-100-0010",
     "username": "acc.walid",
     "passwordHash": "acc123",
     "role": "ACCOUNTANT",
     "active": true,
     "customPermissions": [],
-    "id": "U-010",
-    "fullName": "Walid Fathy",
-    "phone": "0100-100-0010"
+    "employeeCode": "ACC-109"
   },
   {
     "@type": "Accountant",
-    "employeeCode": "ACC-115",
+    "id": "U-016",
+    "fullName": "Maha Abdelrahman",
+    "phone": "0100-100-0016",
     "username": "acc.maha",
     "passwordHash": "acc123",
     "role": "ACCOUNTANT",
     "active": true,
-    "customPermissions": [
-      "MANAGE_USERS"
-    ],
-    "id": "U-016",
-    "fullName": "Maha Abdelrahman",
-    "phone": "0100-100-0016"
+    "customPermissions": [],
+    "employeeCode": "ACC-115"
   },
   {
     "@type": "Doctor",
+    "id": "D-101",
+    "fullName": "Dr Ahmed Mansour",
+    "phone": "0101-111-1101",
+    "username": "dr.ahmed",
+    "passwordHash": "doc123",
+    "role": "DOCTOR",
+    "active": true,
+    "customPermissions": [],
     "specialty": "Cardiology",
     "departmentId": "DEPT-01",
     "consultationFee": 600.0,
@@ -202,51 +208,51 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "FRIDAY",
-        "startTime": "10:00",
-        "endTime": "16:00"
+        "startTime": "10:00:00",
+        "endTime": "16:00:00"
       }
-    ],
-    "username": "dr.ahmed",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-105",
+    "fullName": "Dr Mona ElShazly",
+    "phone": "0105-555-5505",
+    "username": "dr.mona",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-101",
-    "fullName": "Dr Ahmed Mansour",
-    "phone": "0101-111-1101"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Cardiology",
     "departmentId": "DEPT-01",
     "consultationFee": 550.0,
@@ -254,46 +260,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       }
-    ],
-    "username": "dr.mona",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-113",
+    "fullName": "Dr Hesham ElBanna",
+    "phone": "0101-222-3313",
+    "username": "dr.hesham",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-105",
-    "fullName": "Dr Mona ElShazly",
-    "phone": "0105-555-5505"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Cardiology",
     "departmentId": "DEPT-01",
     "consultationFee": 650.0,
@@ -301,46 +307,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       }
-    ],
-    "username": "dr.hesham",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-102",
+    "fullName": "Dr Sara Tarek",
+    "phone": "0102-222-2202",
+    "username": "dr.sara",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-113",
-    "fullName": "Dr Hesham ElBanna",
-    "phone": "0101-222-3313"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Pediatrics",
     "departmentId": "DEPT-02",
     "consultationFee": 420.0,
@@ -348,51 +354,51 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "FRIDAY",
-        "startTime": "10:00",
-        "endTime": "16:00"
+        "startTime": "10:00:00",
+        "endTime": "16:00:00"
       }
-    ],
-    "username": "dr.sara",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-109",
+    "fullName": "Dr Dina Adel",
+    "phone": "0109-999-9909",
+    "username": "dr.dina",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-102",
-    "fullName": "Dr Sara Tarek",
-    "phone": "0102-222-2202"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Pediatrics",
     "departmentId": "DEPT-02",
     "consultationFee": 400.0,
@@ -400,46 +406,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       }
-    ],
-    "username": "dr.dina",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-114",
+    "fullName": "Dr Yasser Galal",
+    "phone": "0102-333-4414",
+    "username": "dr.yasser",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-109",
-    "fullName": "Dr Dina Adel",
-    "phone": "0109-999-9909"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Pediatrics",
     "departmentId": "DEPT-02",
     "consultationFee": 450.0,
@@ -447,51 +453,51 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "FRIDAY",
-        "startTime": "13:00",
-        "endTime": "18:00"
+        "startTime": "13:00:00",
+        "endTime": "18:00:00"
       }
-    ],
-    "username": "dr.yasser",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-103",
+    "fullName": "Dr Khaled Nabil",
+    "phone": "0103-333-3303",
+    "username": "dr.khaled",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-114",
-    "fullName": "Dr Yasser Galal",
-    "phone": "0102-333-4414"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Dermatology",
     "departmentId": "DEPT-03",
     "consultationFee": 450.0,
@@ -499,46 +505,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       }
-    ],
-    "username": "dr.khaled",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-115",
+    "fullName": "Dr Mariam Helmy",
+    "phone": "0103-444-5515",
+    "username": "dr.mariam",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-103",
-    "fullName": "Dr Khaled Nabil",
-    "phone": "0103-333-3303"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Dermatology",
     "departmentId": "DEPT-03",
     "consultationFee": 480.0,
@@ -546,46 +552,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       }
-    ],
-    "username": "dr.mariam",
-    "passwordHash": "doc123",
-    "role": "DOCTOR",
-    "active": true,
-    "customPermissions": [],
-    "id": "D-115",
-    "fullName": "Dr Mariam Helmy",
-    "phone": "0103-444-5515"
+    ]
   },
   {
     "@type": "Doctor",
+    "id": "D-104",
+    "fullName": "Dr Hany Fathy",
+    "phone": "0104-444-4404",
+    "username": "dr.hany",
+    "passwordHash": "doc123",
+    "role": "DOCTOR",
+    "active": false,
+    "customPermissions": [],
     "specialty": "Neurology",
     "departmentId": "DEPT-04",
     "consultationFee": 650.0,
@@ -593,46 +599,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       }
-    ],
-    "username": "dr.hany",
-    "passwordHash": "doc123",
-    "role": "DOCTOR",
-    "active": false,
-    "customPermissions": [],
-    "id": "D-104",
-    "fullName": "Dr Hany Fathy",
-    "phone": "0104-444-4404"
+    ]
   },
   {
     "@type": "Doctor",
+    "id": "D-110",
+    "fullName": "Dr Sherif Kamal",
+    "phone": "0111-222-3310",
+    "username": "dr.sherif",
+    "passwordHash": "doc123",
+    "role": "DOCTOR",
+    "active": true,
+    "customPermissions": [],
     "specialty": "Neurology",
     "departmentId": "DEPT-04",
     "consultationFee": 620.0,
@@ -640,46 +646,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       }
-    ],
-    "username": "dr.sherif",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-116",
+    "fullName": "Dr Naglaa Shawky",
+    "phone": "0111-333-4416",
+    "username": "dr.naglaa",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-110",
-    "fullName": "Dr Sherif Kamal",
-    "phone": "0111-222-3310"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Neurology",
     "departmentId": "DEPT-04",
     "consultationFee": 600.0,
@@ -687,46 +693,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       }
-    ],
-    "username": "dr.naglaa",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-106",
+    "fullName": "Dr Amr Hassan",
+    "phone": "0106-666-6606",
+    "username": "dr.amr",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-116",
-    "fullName": "Dr Naglaa Shawky",
-    "phone": "0111-333-4416"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Orthopedics",
     "departmentId": "DEPT-05",
     "consultationFee": 520.0,
@@ -734,51 +740,51 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "FRIDAY",
-        "startTime": "10:00",
-        "endTime": "16:00"
+        "startTime": "10:00:00",
+        "endTime": "16:00:00"
       }
-    ],
-    "username": "dr.amr",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-117",
+    "fullName": "Dr Sameh ElKholy",
+    "phone": "0106-777-8817",
+    "username": "dr.sameh",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-106",
-    "fullName": "Dr Amr Hassan",
-    "phone": "0106-666-6606"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Orthopedics",
     "departmentId": "DEPT-05",
     "consultationFee": 550.0,
@@ -786,46 +792,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       }
-    ],
-    "username": "dr.sameh",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-118",
+    "fullName": "Dr Mohamed Fawzy",
+    "phone": "0106-888-9918",
+    "username": "dr.fawzy",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-117",
-    "fullName": "Dr Sameh ElKholy",
-    "phone": "0106-777-8817"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Orthopedics",
     "departmentId": "DEPT-05",
     "consultationFee": 500.0,
@@ -833,98 +839,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       }
-    ],
-    "username": "dr.fawzy",
-    "passwordHash": "doc123",
-    "role": "DOCTOR",
-    "active": true,
-    "customPermissions": [],
-    "id": "D-118",
-    "fullName": "Dr Mohamed Fawzy",
-    "phone": "0106-888-9918"
+    ]
   },
   {
     "@type": "Doctor",
-    "specialty": "General Medicine",
-    "departmentId": "DEPT-06",
-    "consultationFee": 350.0,
-    "slotDurationMinutes": 30,
-    "workingSchedule": [
-      {
-        "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
-      },
-      {
-        "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
-      },
-      {
-        "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
-      },
-      {
-        "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
-      },
-      {
-        "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
-      },
-      {
-        "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
-      },
-      {
-        "dayOfWeek": "FRIDAY",
-        "startTime": "10:00",
-        "endTime": "16:00"
-      }
-    ],
+    "id": "D-107",
+    "fullName": "Dr Noha Ibrahim",
+    "phone": "0107-777-7707",
     "username": "dr.noha",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-107",
-    "fullName": "Dr Noha Ibrahim",
-    "phone": "0107-777-7707"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "General Medicine",
     "departmentId": "DEPT-06",
     "consultationFee": 350.0,
@@ -932,51 +886,103 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "FRIDAY",
-        "startTime": "10:00",
-        "endTime": "15:00"
+        "startTime": "10:00:00",
+        "endTime": "16:00:00"
       }
-    ],
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-108",
+    "fullName": "Dr Karim Fouad",
+    "phone": "0108-888-8808",
     "username": "dr.karim",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-108",
-    "fullName": "Dr Karim Fouad",
-    "phone": "0108-888-8808"
+    "specialty": "General Medicine",
+    "departmentId": "DEPT-06",
+    "consultationFee": 350.0,
+    "slotDurationMinutes": 30,
+    "workingSchedule": [
+      {
+        "dayOfWeek": "SATURDAY",
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
+      },
+      {
+        "dayOfWeek": "SUNDAY",
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
+      },
+      {
+        "dayOfWeek": "MONDAY",
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
+      },
+      {
+        "dayOfWeek": "TUESDAY",
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
+      },
+      {
+        "dayOfWeek": "WEDNESDAY",
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
+      },
+      {
+        "dayOfWeek": "THURSDAY",
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
+      },
+      {
+        "dayOfWeek": "FRIDAY",
+        "startTime": "10:00:00",
+        "endTime": "15:00:00"
+      }
+    ]
   },
   {
     "@type": "Doctor",
+    "id": "D-119",
+    "fullName": "Dr Heba ElGendy",
+    "phone": "0108-999-1119",
+    "username": "dr.heba",
+    "passwordHash": "doc123",
+    "role": "DOCTOR",
+    "active": true,
+    "customPermissions": [],
     "specialty": "General Medicine",
     "departmentId": "DEPT-06",
     "consultationFee": 380.0,
@@ -984,51 +990,51 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "FRIDAY",
-        "startTime": "13:00",
-        "endTime": "18:00"
+        "startTime": "13:00:00",
+        "endTime": "18:00:00"
       }
-    ],
-    "username": "dr.heba",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-111",
+    "fullName": "Dr Reem Youssef",
+    "phone": "0112-333-4411",
+    "username": "dr.reem",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-119",
-    "fullName": "Dr Heba ElGendy",
-    "phone": "0108-999-1119"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Dentistry",
     "departmentId": "DEPT-07",
     "consultationFee": 450.0,
@@ -1036,46 +1042,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       }
-    ],
-    "username": "dr.reem",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-120",
+    "fullName": "Dr Omar ElWakeel",
+    "phone": "0112-444-5520",
+    "username": "dr.elwakeel",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-111",
-    "fullName": "Dr Reem Youssef",
-    "phone": "0112-333-4411"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Dentistry",
     "departmentId": "DEPT-07",
     "consultationFee": 470.0,
@@ -1083,46 +1089,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       }
-    ],
-    "username": "dr.elwakeel",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-112",
+    "fullName": "Dr Tamer Ossama",
+    "phone": "0115-444-5512",
+    "username": "dr.tamer",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-120",
-    "fullName": "Dr Omar ElWakeel",
-    "phone": "0112-444-5520"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Ophthalmology",
     "departmentId": "DEPT-08",
     "consultationFee": 500.0,
@@ -1130,46 +1136,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       }
-    ],
-    "username": "dr.tamer",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-121",
+    "fullName": "Dr Rania Lotfy",
+    "phone": "0115-555-6621",
+    "username": "dr.rania",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-112",
-    "fullName": "Dr Tamer Ossama",
-    "phone": "0115-444-5512"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Ophthalmology",
     "departmentId": "DEPT-08",
     "consultationFee": 480.0,
@@ -1177,46 +1183,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       }
-    ],
-    "username": "dr.rania",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-122",
+    "fullName": "Dr Ashraf Bayoumi",
+    "phone": "0120-111-2222",
+    "username": "dr.ashraf",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-121",
-    "fullName": "Dr Rania Lotfy",
-    "phone": "0115-555-6621"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "ENT",
     "departmentId": "DEPT-09",
     "consultationFee": 450.0,
@@ -1224,46 +1230,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       }
-    ],
-    "username": "dr.ashraf",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-123",
+    "fullName": "Dr Mai Abdelhalim",
+    "phone": "0120-222-3323",
+    "username": "dr.mai",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-122",
-    "fullName": "Dr Ashraf Bayoumi",
-    "phone": "0120-111-2222"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "ENT",
     "departmentId": "DEPT-09",
     "consultationFee": 430.0,
@@ -1271,46 +1277,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       }
-    ],
-    "username": "dr.mai",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-124",
+    "fullName": "Dr Amira ElSawy",
+    "phone": "0122-333-4424",
+    "username": "dr.amira",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-123",
-    "fullName": "Dr Mai Abdelhalim",
-    "phone": "0120-222-3323"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Gynecology and Obstetrics",
     "departmentId": "DEPT-10",
     "consultationFee": 550.0,
@@ -1318,51 +1324,51 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "FRIDAY",
-        "startTime": "10:00",
-        "endTime": "16:00"
+        "startTime": "10:00:00",
+        "endTime": "16:00:00"
       }
-    ],
-    "username": "dr.amira",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-125",
+    "fullName": "Dr Ghada ElDeeb",
+    "phone": "0122-444-5525",
+    "username": "dr.ghada",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-124",
-    "fullName": "Dr Amira ElSawy",
-    "phone": "0122-333-4424"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Gynecology and Obstetrics",
     "departmentId": "DEPT-10",
     "consultationFee": 520.0,
@@ -1370,46 +1376,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "08:30",
-        "endTime": "14:30"
+        "startTime": "08:30:00",
+        "endTime": "14:30:00"
       }
-    ],
-    "username": "dr.ghada",
-    "passwordHash": "doc123",
-    "role": "DOCTOR",
-    "active": true,
-    "customPermissions": [],
-    "id": "D-125",
-    "fullName": "Dr Ghada ElDeeb",
-    "phone": "0122-444-5525"
+    ]
   },
   {
     "@type": "Doctor",
+    "id": "D-126",
+    "fullName": "Dr Hala ElMasry",
+    "phone": "0122-555-6626",
+    "username": "dr.hala",
+    "passwordHash": "doc123",
+    "role": "DOCTOR",
+    "active": false,
+    "customPermissions": [],
     "specialty": "Gynecology and Obstetrics",
     "departmentId": "DEPT-10",
     "consultationFee": 500.0,
@@ -1417,46 +1423,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       }
-    ],
-    "username": "dr.hala",
-    "passwordHash": "doc123",
-    "role": "DOCTOR",
-    "active": false,
-    "customPermissions": [],
-    "id": "D-126",
-    "fullName": "Dr Hala ElMasry",
-    "phone": "0122-555-6626"
+    ]
   },
   {
     "@type": "Doctor",
+    "id": "D-127",
+    "fullName": "Dr Magdy Sobhy",
+    "phone": "0127-666-7727",
+    "username": "dr.magdy",
+    "passwordHash": "doc123",
+    "role": "DOCTOR",
+    "active": true,
+    "customPermissions": [],
     "specialty": "Internal Medicine",
     "departmentId": "DEPT-11",
     "consultationFee": 480.0,
@@ -1464,51 +1470,51 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "FRIDAY",
-        "startTime": "10:00",
-        "endTime": "16:00"
+        "startTime": "10:00:00",
+        "endTime": "16:00:00"
       }
-    ],
-    "username": "dr.magdy",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-128",
+    "fullName": "Dr Samira Naguib",
+    "phone": "0127-777-8828",
+    "username": "dr.samira",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-127",
-    "fullName": "Dr Magdy Sobhy",
-    "phone": "0127-666-7727"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Internal Medicine",
     "departmentId": "DEPT-11",
     "consultationFee": 460.0,
@@ -1516,46 +1522,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       }
-    ],
-    "username": "dr.samira",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-129",
+    "fullName": "Dr Adel ElSherbiny",
+    "phone": "0155-888-9929",
+    "username": "dr.adel",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-128",
-    "fullName": "Dr Samira Naguib",
-    "phone": "0127-777-8828"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Urology",
     "departmentId": "DEPT-12",
     "consultationFee": 520.0,
@@ -1563,46 +1569,46 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "09:00",
-        "endTime": "17:00"
+        "startTime": "09:00:00",
+        "endTime": "17:00:00"
       }
-    ],
-    "username": "dr.adel",
+    ]
+  },
+  {
+    "@type": "Doctor",
+    "id": "D-130",
+    "fullName": "Dr Wael ElDesouky",
+    "phone": "0155-999-1130",
+    "username": "dr.wael",
     "passwordHash": "doc123",
     "role": "DOCTOR",
     "active": true,
     "customPermissions": [],
-    "id": "D-129",
-    "fullName": "Dr Adel ElSherbiny",
-    "phone": "0155-888-9929"
-  },
-  {
-    "@type": "Doctor",
     "specialty": "Urology",
     "departmentId": "DEPT-12",
     "consultationFee": 500.0,
@@ -1610,42 +1616,34 @@
     "workingSchedule": [
       {
         "dayOfWeek": "SATURDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "SUNDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "MONDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "TUESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "WEDNESDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       },
       {
         "dayOfWeek": "THURSDAY",
-        "startTime": "13:30",
-        "endTime": "19:30"
+        "startTime": "13:30:00",
+        "endTime": "19:30:00"
       }
-    ],
-    "username": "dr.wael",
-    "passwordHash": "doc123",
-    "role": "DOCTOR",
-    "active": true,
-    "customPermissions": [],
-    "id": "D-130",
-    "fullName": "Dr Wael ElDesouky",
-    "phone": "0155-999-1130"
+    ]
   }
 ]

@@ -5,7 +5,7 @@
     "patientId": "P-1791",
     "doctorId": "D-117",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T08:15:00",
+    "checkInTime": "2026-12-19T08:15",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -15,7 +15,7 @@
     "patientId": "P-1776",
     "doctorId": "D-106",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T08:54:00",
+    "checkInTime": "2026-12-19T08:54",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -25,7 +25,7 @@
     "patientId": "P-1234",
     "doctorId": "D-129",
     "priority": "HIGH",
-    "checkInTime": "2026-12-14T08:46:00",
+    "checkInTime": "2026-12-19T08:46",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -35,7 +35,7 @@
     "patientId": "P-1473",
     "doctorId": "D-110",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T09:17:00",
+    "checkInTime": "2026-12-19T09:17",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -45,7 +45,7 @@
     "patientId": "P-1900",
     "doctorId": "D-122",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T09:16:00",
+    "checkInTime": "2026-12-19T09:16",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -55,7 +55,7 @@
     "patientId": "P-1824",
     "doctorId": "D-111",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T10:24:00",
+    "checkInTime": "2026-12-19T10:24",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -65,7 +65,7 @@
     "patientId": "P-1862",
     "doctorId": "D-129",
     "priority": "HIGH",
-    "checkInTime": "2026-12-14T10:24:00",
+    "checkInTime": "2026-12-19T10:24",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -75,7 +75,7 @@
     "patientId": "P-1756",
     "doctorId": "D-106",
     "priority": "HIGH",
-    "checkInTime": "2026-12-14T11:12:00",
+    "checkInTime": "2026-12-19T11:12",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -85,7 +85,7 @@
     "patientId": "P-1737",
     "doctorId": "D-124",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T11:09:00",
+    "checkInTime": "2026-12-19T11:09",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -95,7 +95,7 @@
     "patientId": "P-1458",
     "doctorId": "D-101",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T12:18:00",
+    "checkInTime": "2026-12-19T12:18",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -105,7 +105,7 @@
     "patientId": "P-1735",
     "doctorId": "D-111",
     "priority": "URGENT",
-    "checkInTime": "2026-12-14T12:24:00",
+    "checkInTime": "2026-12-19T12:24",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -115,7 +115,7 @@
     "patientId": "P-1700",
     "doctorId": "D-109",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T12:53:00",
+    "checkInTime": "2026-12-19T12:53",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -125,7 +125,7 @@
     "patientId": "P-1812",
     "doctorId": "D-115",
     "priority": "HIGH",
-    "checkInTime": "2026-12-14T13:21:00",
+    "checkInTime": "2026-12-19T13:21",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -135,7 +135,7 @@
     "patientId": "P-1147",
     "doctorId": "D-127",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T13:25:00",
+    "checkInTime": "2026-12-19T13:25",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -145,7 +145,7 @@
     "patientId": "P-1694",
     "doctorId": "D-108",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T13:49:00",
+    "checkInTime": "2026-12-19T13:49",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -155,7 +155,7 @@
     "patientId": "P-1681",
     "doctorId": "D-120",
     "priority": "URGENT",
-    "checkInTime": "2026-12-14T13:53:00",
+    "checkInTime": "2026-12-19T13:53",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -165,7 +165,7 @@
     "patientId": "P-1826",
     "doctorId": "D-124",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T13:43:00",
+    "checkInTime": "2026-12-19T13:43",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -175,7 +175,7 @@
     "patientId": "P-1583",
     "doctorId": "D-114",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T14:25:00",
+    "checkInTime": "2026-12-19T14:25",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -185,7 +185,7 @@
     "patientId": "P-1450",
     "doctorId": "D-129",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T14:20:00",
+    "checkInTime": "2026-12-19T14:20",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -195,7 +195,7 @@
     "patientId": "P-1442",
     "doctorId": "D-110",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T14:51:00",
+    "checkInTime": "2026-12-19T14:51",
     "status": "COMPLETED",
     "callAttempts": 1
   },
@@ -205,7 +205,7 @@
     "patientId": "P-1960",
     "doctorId": "D-111",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T15:49:00",
+    "checkInTime": "2026-12-19T15:49",
     "status": "IN_CONSULTATION",
     "callAttempts": 1
   },
@@ -215,7 +215,7 @@
     "patientId": "P-1514",
     "doctorId": "D-115",
     "priority": "URGENT",
-    "checkInTime": "2026-12-14T15:51:00",
+    "checkInTime": "2026-12-19T15:51",
     "status": "IN_CONSULTATION",
     "callAttempts": 1
   },
@@ -225,7 +225,7 @@
     "patientId": "P-1933",
     "doctorId": "D-123",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T15:51:00",
+    "checkInTime": "2026-12-19T15:51",
     "status": "IN_CONSULTATION",
     "callAttempts": 1
   },
@@ -235,7 +235,7 @@
     "patientId": "P-1325",
     "doctorId": "D-116",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T16:23:00",
+    "checkInTime": "2026-12-19T16:23",
     "status": "IN_CONSULTATION",
     "callAttempts": 1
   },
@@ -245,7 +245,7 @@
     "patientId": "P-1621",
     "doctorId": "D-114",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T16:48:00",
+    "checkInTime": "2026-12-19T16:48",
     "status": "CALLED",
     "callAttempts": 1
   },
@@ -255,8 +255,8 @@
     "patientId": "P-1650",
     "doctorId": "D-116",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T16:49:00",
-    "status": "CALLED",
+    "checkInTime": "2026-12-19T16:49",
+    "status": "NO_RESPONSE",
     "callAttempts": 1
   },
   {
@@ -265,7 +265,7 @@
     "patientId": "P-1510",
     "doctorId": "D-128",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T16:44:00",
+    "checkInTime": "2026-12-19T16:44",
     "status": "WAITING",
     "callAttempts": 0
   },
@@ -275,7 +275,7 @@
     "patientId": "P-1997",
     "doctorId": "D-115",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T17:17:00",
+    "checkInTime": "2026-12-19T17:17",
     "status": "WAITING",
     "callAttempts": 0
   },
@@ -285,7 +285,7 @@
     "patientId": "P-1698",
     "doctorId": "D-114",
     "priority": "NORMAL",
-    "checkInTime": "2026-12-14T17:45:00",
+    "checkInTime": "2026-12-19T17:45",
     "status": "WAITING",
     "callAttempts": 0
   },
@@ -295,7 +295,7 @@
     "patientId": "P-1265",
     "doctorId": "D-115",
     "priority": "HIGH",
-    "checkInTime": "2026-12-14T17:47:00",
+    "checkInTime": "2026-12-19T17:47",
     "status": "WAITING",
     "callAttempts": 0
   }
