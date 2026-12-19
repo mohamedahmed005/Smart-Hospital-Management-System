@@ -1,14 +1,14 @@
 package com.careflow.pattern.observer;
 
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class DefaultEventPublisher implements HospitalEventPublisher {
-    private final List<HospitalEventListener> listeners = new CopyOnWriteArrayList<>();
+    private final Set<HospitalEventListener> listeners = ConcurrentHashMap.newKeySet();
 
     @Override
     public void subscribe(HospitalEventListener listener) {
-        if (listener != null && !listeners.contains(listener)) {
+        if (listener != null) {
             listeners.add(listener);
         }
     }
@@ -26,7 +26,11 @@ public class DefaultEventPublisher implements HospitalEventPublisher {
             return;
         }
         for (HospitalEventListener listener : listeners) {
-            listener.onHospitalEvent(event);
+            try {
+                listener.onHospitalEvent(event);
+            } catch (RuntimeException ex) {
+                System.err.println("Listener failed to handle event " + event + ": " + ex.getMessage());
+            }
         }
     }
 }

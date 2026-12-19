@@ -23,7 +23,6 @@ The project is organized around a layered architecture, JSON-based local persist
 - [Project structure](#project-structure)
 - [UML documentation](#uml-documentation)
 - [Security and privacy](#security-and-privacy)
-- [License](#license)
 
 ## Highlights
 
@@ -255,6 +254,3 @@ The `docs/uml/` directory contains Draw.io diagrams for the domain model, packag
 
 CareFlow includes role-based authorization concepts, but a local desktop application is not a substitute for a production security review. For any deployment with real patient information, use appropriate access controls, secure storage, backups, audit procedures, and applicable privacy safeguards. Never commit real credentials or patient records to a public repository.
 
-## License
-
-No license file is included. Add a license that reflects your intended use before publishing or redistributing the project.
