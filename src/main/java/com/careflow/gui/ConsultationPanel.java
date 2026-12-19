@@ -4,7 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
-import java.awt.HeadlessException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -223,7 +222,8 @@ public class ConsultationPanel extends JPanel {
             List<Consultation> history = facade.getPatientConsultations(patient.getId());
             renderPatientSummaryAndHistory(patient, history);
             JOptionPane.showMessageDialog(this, "Consultation started for " + appointmentId);
-        } catch (HeadlessException ex) {
+        } catch (RuntimeException ex) {
+            // IllegalArgumentException (not found) / IllegalStateException (not checked in yet) / HospitalException
             showValidationError("Could not start consultation: " + ex.getMessage());
         }
     }
@@ -254,6 +254,8 @@ public class ConsultationPanel extends JPanel {
             pendingTests.add(test);
             testsListModel.addElement(test.getTestName() + " — " + UiTheme.money(test.getFee()));
         } catch (NumberFormatException ex) {
+            showValidationError("Fee must be a valid number (e.g. 150.0).");
+        } catch (IllegalArgumentException ex) {
             showValidationError("Invalid test request: " + ex.getMessage());
         }
     }
@@ -298,6 +300,8 @@ public class ConsultationPanel extends JPanel {
             pendingRxItems.add(item);
             rxListModel.addElement(item.getMedicationId() + " (" + item.getDosage() + ") x" + item.getPrescribedQty());
         } catch (NumberFormatException ex) {
+            showValidationError("Quantity must be a whole number (e.g. 10).");
+        } catch (IllegalArgumentException ex) {
             showValidationError("Invalid prescription item: " + ex.getMessage());
         }
     }
@@ -308,6 +312,14 @@ public class ConsultationPanel extends JPanel {
                 : appointmentIdField.getText().trim();
         if (aptId.isBlank()) {
             showValidationError("Please load or start an appointment first.");
+            return;
+        }
+        if (symptomsField.getText().isBlank()) {
+            showValidationError("Symptoms are required.");
+            return;
+        }
+        if (diagnosisField.getText().isBlank()) {
+            showValidationError("Diagnosis is required.");
             return;
         }
         try {
@@ -339,7 +351,10 @@ public class ConsultationPanel extends JPanel {
             activeAppointmentId = null;
 
             JOptionPane.showMessageDialog(this, "Consultation completed: " + completed.getConsultationId());
-        } catch (HeadlessException | NumberFormatException ex) {
+        } catch (NumberFormatException ex) {
+            showValidationError("Heart rate and SpO2 must be whole numbers, and temperature must be a number.");
+        } catch (RuntimeException ex) {
+            // vitals.validate() / builder / appointment state errors
             showValidationError("Could not complete visit: " + ex.getMessage());
         }
     }
