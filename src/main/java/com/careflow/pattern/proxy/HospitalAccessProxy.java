@@ -90,6 +90,12 @@ public class HospitalAccessProxy implements IHospitalFacade {
     }
 
     @Override
+public void activateUser(String userId) {
+    verifyPermission(Permission.MANAGE_USERS);
+    realFacade.activateUser(userId);
+}
+
+    @Override
     public List<User> getAllUsers() {
         verifyPermission(Permission.MANAGE_USERS);
         return realFacade.getAllUsers();

@@ -102,6 +102,11 @@ public class HospitalSystemFacade implements IHospitalFacade {
     }
 
     @Override
+public void activateUser(String userId) {
+    authService.activateUser(userId);
+}
+
+    @Override
     public List<User> getAllUsers() {
         return authService.getAllUsers();
     }

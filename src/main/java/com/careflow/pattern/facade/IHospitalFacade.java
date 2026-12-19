@@ -1,15 +1,36 @@
 package com.careflow.pattern.facade;
 
-import com.careflow.model.*;
-import com.careflow.pattern.factory.Report;
-import com.careflow.pattern.factory.ReportGenerator;
-import com.careflow.pattern.strategy.QueueOrderingStrategy;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+
+import com.careflow.model.ActivityLogEntry;
+import com.careflow.model.Appointment;
+import com.careflow.model.Consultation;
+import com.careflow.model.DashboardSummary;
+import com.careflow.model.Department;
+import com.careflow.model.DispenseRecord;
+import com.careflow.model.Doctor;
+import com.careflow.model.Invoice;
+import com.careflow.model.Medication;
+import com.careflow.model.Patient;
+import com.careflow.model.PaymentMethod;
+import com.careflow.model.Permission;
+import com.careflow.model.Prescription;
+import com.careflow.model.PrescriptionItem;
+import com.careflow.model.QueueEntry;
+import com.careflow.model.QueuePriority;
+import com.careflow.model.TestRequest;
+import com.careflow.model.User;
+import com.careflow.model.VitalSigns;
+import com.careflow.model.WorkingHours;
+import com.careflow.pattern.factory.Report;
+import com.careflow.pattern.factory.ReportGenerator;
+import com.careflow.pattern.strategy.QueueOrderingStrategy;
+
 
 public interface IHospitalFacade {
     User login(String username, String password);
@@ -18,6 +39,7 @@ public interface IHospitalFacade {
     void createUser(User user);
     void updateUser(User user);
     void deactivateUser(String userId);
+    void activateUser(String userId);
     List<User> getAllUsers();
     void updateUserPermissions(String userId, Set<Permission> permissions);
     Patient registerPatient(Patient patient);

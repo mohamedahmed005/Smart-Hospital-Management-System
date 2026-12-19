@@ -1,12 +1,13 @@
 package com.careflow.service;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+
 import com.careflow.model.Permission;
 import com.careflow.model.User;
 import com.careflow.model.UserRole;
 import com.careflow.repository.Repository;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
 
 public class AuthService {
     private final Repository<User, String> userRepo;
@@ -109,6 +110,13 @@ public class AuthService {
         user.deactivate();
         userRepo.save(user);
     }
+
+    public void activateUser(String userId) {
+    User user = userRepo.findById(userId)
+            .orElseThrow(() -> new IllegalArgumentException("User not found: " + userId));
+    user.setActive(true);
+    userRepo.save(user);
+}
 
     public List<User> getAllUsers() {
         return userRepo.findAll();

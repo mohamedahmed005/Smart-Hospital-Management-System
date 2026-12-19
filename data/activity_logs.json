@@ -3712,5 +3712,17 @@
     "eventType": "QUEUE_UPDATED",
     "description": "Queue policy changed to Priority First",
     "timestamp": "2026-12-19T13:50:03.910056800"
+  },
+  {
+    "entryId": "LOG-6E9E6CD5",
+    "eventType": "CONSULTATION_COMPLETED",
+    "description": "Completed consultation CONS-BFEAE2BA",
+    "timestamp": "2026-12-19T20:17:10.126489800"
+  },
+  {
+    "entryId": "LOG-E6806C13",
+    "eventType": "CONSULTATION_COMPLETED",
+    "description": "Completed consultation CONS-23107CF8",
+    "timestamp": "2026-12-19T20:22:32.263039600"
   }
 ]

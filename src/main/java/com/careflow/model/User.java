@@ -46,6 +46,10 @@ public abstract class User extends Person {
         return customPermissions;
     }
 
+    public void setActive(boolean active) {
+    this.active = active;
+}
+
     public void setUsername(String username) {
     if (username == null || username.isBlank()) {
         throw new IllegalArgumentException("Username cannot be null or empty.");

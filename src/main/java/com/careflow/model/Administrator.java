@@ -8,15 +8,12 @@ public class Administrator extends User {
 
     private int adminLevel;
 
-
-
     public Administrator(String id, String fullName, String phone, String username, String passwordHash, int adminLevel) {
         super(id, fullName, phone, username, passwordHash, UserRole.ADMINISTRATOR);
         setAdminLevel(adminLevel);
     }
 
     protected Administrator() {
-        // Default constructor for serialization
     }
 
     public void setAdminLevel(int adminLevel) {
@@ -32,6 +29,10 @@ public class Administrator extends User {
 
     @Override
     public Set<Permission> getAllowedPermissions() {
-       return EnumSet.allOf(Permission.class);
+        Set<Permission> custom = getCustomPermissions();
+        if (custom != null && !custom.isEmpty()) {
+            return EnumSet.copyOf(custom);
+        }
+        return EnumSet.allOf(Permission.class);
     }
 }

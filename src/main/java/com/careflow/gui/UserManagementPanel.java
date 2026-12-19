@@ -1,13 +1,18 @@
 package com.careflow.gui;
 
-import com.careflow.model.Accountant;
-import com.careflow.model.Administrator;
-import com.careflow.model.Permission;
-import com.careflow.model.Pharmacist;
-import com.careflow.model.Receptionist;
-import com.careflow.model.User;
-import com.careflow.model.UserRole;
-import com.careflow.pattern.facade.IHospitalFacade;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -27,20 +32,15 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.EnumMap;
-import java.util.EnumSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+
+import com.careflow.model.Accountant;
+import com.careflow.model.Administrator;
+import com.careflow.model.Permission;
+import com.careflow.model.Pharmacist;
+import com.careflow.model.Receptionist;
+import com.careflow.model.User;
+import com.careflow.model.UserRole;
+import com.careflow.pattern.facade.IHospitalFacade;
 
 public class UserManagementPanel extends JPanel {
 
@@ -139,11 +139,13 @@ public class UserManagementPanel extends JPanel {
         JButton addUserBtn = UiTheme.secondaryButton("+ Add User", this::onAddUser);
         JButton editUserBtn = UiTheme.secondaryButton("Edit User", this::onEditUser);
         JButton permissionsBtn = UiTheme.secondaryButton("Manage Permissions", this::onManagePermissions);
+        JButton activateBtn = UiTheme.secondaryButton("Activate", this::onActivateUser);
         JButton deactivateBtn = UiTheme.secondaryButton("Deactivate", this::onDeactivateUser);
 
         actionBar.add(addUserBtn);
         actionBar.add(editUserBtn);
         actionBar.add(permissionsBtn);
+        actionBar.add(activateBtn);
         actionBar.add(deactivateBtn);
         cardPanel.add(actionBar, BorderLayout.SOUTH);
 
@@ -353,9 +355,13 @@ public class UserManagementPanel extends JPanel {
             return;
         }
 
-        Set<Permission> current = selected.getCustomPermissions() != null
-                ? selected.getCustomPermissions()
-                : Collections.emptySet();
+        Set<Permission> current = EnumSet.noneOf(Permission.class);
+        if (selected.getAllowedPermissions() != null) {
+            current.addAll(selected.getAllowedPermissions());
+        }
+        if (selected.getCustomPermissions() != null) {
+            current.addAll(selected.getCustomPermissions());
+        }
 
         JPanel panel = new JPanel(new GridLayout(0, 2, 6, 4));
         Map<Permission, JCheckBox> checkBoxes = new EnumMap<>(Permission.class);
@@ -391,9 +397,44 @@ public class UserManagementPanel extends JPanel {
         }
     }
 
+    private void onActivateUser() {
+        User selected = getSelectedUser();
+        if (selected == null) {
+            return;
+        }
+        if (selected.isActive()) {
+            statusLabel.setText("User " + selected.getUsername() + " is already active.");
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(
+                this,
+                "Activate user \"" + selected.getFullName() + "\" (" + selected.getId() + ")?",
+                "Confirm Activation",
+                JOptionPane.YES_NO_OPTION
+        );
+        if (confirm != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+            facade.activateUser(selected.getId());
+            JOptionPane.showMessageDialog(this, "User activated.");
+            refreshUsers();
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this,
+                    "Error activating user: " + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
     private void onDeactivateUser() {
         User selected = getSelectedUser();
         if (selected == null) {
+            return;
+        }
+        if (!selected.isActive()) {
+            statusLabel.setText("User " + selected.getUsername() + " is already inactive.");
             return;
         }
 
